@@ -33,29 +33,36 @@ body:not(.notes) tr.evidence{display:none}td,th{padding:11px 14px}
 [data-policy="水位限制"]{color:#275380;background:#e8f1fc}
 [data-policy="静态分区"],[data-policy="每路限宽"]{color:#884113;background:#fff0da}
 [data-policy="动态借用"]{color:#67449b;background:#f1eafa}
+.policies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px;margin:16px 0 8px}
+.policies p{margin:0;font-size:14px}.policies b{display:block;width:max-content;padding:1px 7px;border-radius:4px;margin-bottom:5px}
 #matrix{margin-top:23px;border-top:1px solid var(--rule);padding-top:14px}
 @media print{#sharing{overflow:visible}#sharing table{min-width:0;font-size:8pt}#sharing :is(td,th){padding:4px}#matrix{break-before:page}}
 </style>
 <header id="top"><nav><b>uArchTest　/　SMT</b><a href="experiments.html">实验图解</a><a href="docs/matrix.md">Markdown 表格</a><a href="docs/sources.md">资料与版本</a></nav></header>
 <main>
 <div class="intro"><h1>Zen 4、Zen 5 与香山的 SMT 结构对比</h1>
-<p><b>Zen 4 和 Zen 5 的 18 项共享策略完全一致。</b>XS-GEM5 的整数和浮点 IQ、PRF 默认竞争共享，LQ、SQ、ROB 可动态借用。</p></div>
-<div class="sectionHead"><h2>双线程资源共享</h2><small>AMD #57647 表 4 · #58455 表 10　/　<a href="docs/xs-model.md">XS-GEM5 75a7284</a> 普通 SMT2，未开 SpMT　·　<a href="data/figures/sharing.png">单张图</a>　·　<a href="#matrix">跳到分部件对比 ↓</a></small></div>
+<p><b>另一线程只在忙等，能把资源让给我吗？</b> 本机 Zen 4 上，另一线程用 PAUSE 忙等时，简单指令的分发速度能达到单跑的约 95%，但 ROB 和写队列仍只能用一半。</p></div>
+<div class="sectionHead"><h2>双线程资源共享 · 两代 AMD 手册的 18 项分类相同</h2><small>AMD #57647 表 4 · #58455 表 10　/　<a href="docs/xs-model.md">XS-GEM5 75a7284</a> 普通 SMT2，未开 SpMT　·　<a href="data/figures/sharing.png">单张图</a>　·　<a href="#matrix">跳到分部件对比 ↓</a></small></div>
 <div id="sharing" tabindex="0" role="region" aria-label="资源共享对照，窄屏可横向滚动">@@SHARING@@</div>
-<p class="muted"><b>竞争共享</b>按需分配，<b>水位限制</b>给每线程设占用上限，<b>静态分区</b>只允许使用自己的分区。<b>动态借用</b>按对侧占用和预留量设限。箭头表示双活且对侧占用很低时，减少对侧预留前后的上限。</p>
-<p class="muted">≈ 仅供功能对照。L3 取默认策略。Dispatch 比较带宽，竞争共享无法说明同拍能选几个线程。两张 AMD 表均未单列 Rename。香山 RTL 尚未实现 SMT。</p>
+<div class="policies">
+<p><b data-policy="竞争共享">竞争共享</b>另一线程用得少，我可以用完空余资源。</p>
+<p><b data-policy="水位限制">水位限制</b>我可以多拿，达到自己的上限就得停。</p>
+<p><b data-policy="静态分区">静态分区</b>另一线程的份额空着，我也不能借。</p>
+<p><b data-policy="动态借用">动态借用</b>给另一线程留位置，它停顿时可能少留一些。</p>
+</div>
+<p class="muted">以 XS 的 352 项 ROB 为例，另一线程用得很少时，通常给它留 72 项，我最多用 280 项。某些停顿下只留 64 项，我就能用到 288 项。箭头两端都是双线程活跃，≈ 只作功能对照。</p>
 <div id="matrix"><h2>分部件对比</h2>
-<p class="muted">香山 RTL 仅列单线程参数。窗口 N 表示首次持续变慢的填充条数，默认按单跑 → 同核 PAUSE 排列。</p>
+<p class="muted">AMD 默认采用手册描述，L3 按默认策略列出。两张表都未单列 Rename。香山 RTL 尚未实现 SMT，仅列单线程参数。</p>
 <div class="legend"><span class="tag">实测</span> 本机 EPYC 9684X <span class="tag" data-tag="外测">外测</span> 第三方不同机型 <span class="tag" data-tag="截图">截图</span> 同事 EPYC 9T25，未复跑 <span class="tag" data-tag="推算">推算</span> 算术参照</div>
 <div class="controls"><input id="query" type="search" placeholder="搜索 ROB、ITLB、4+4…" aria-label="搜索部件和证据">
 <button data-f="" aria-pressed="true">全部</button><button data-f="实测">本机实测</button><button data-f="外测">公开外测</button><button data-f="截图">同事截图</button><button data-f="待定">待定问题</button>
-<a href="#front">前端</a><a href="#mid">Midcore</a><a href="#lsu">LSU</a><label><input id="notes" type="checkbox"> 展开依据与待定项</label><output id="count" aria-live="polite"></output><button id="reset">重置</button></div>
+<a href="#front">前端</a><a href="#mid">Midcore</a><a href="#lsu">LSU</a><label><input id="notes" type="checkbox"> 显示出处与未确认项</label><output id="count" aria-live="polite"></output><button id="reset">重置</button></div>
 <div id="empty" hidden>没有匹配项，请更换关键词或重置筛选。</div>
-<section id="front"><div class="sectionHead"><span class="kicker">01</span><h2>前端 · 预测、翻译与解码</h2><small>取指 → Decoder 或 Op Cache → Op Queue</small></div>
+<section id="front"><div class="sectionHead"><span class="kicker">01</span><h2>前端 · 预测、翻译与解码</h2><small>返回栈各用各的，取指翻译会互相挤占。BPU 是否逐拍轮转仍未知。</small></div>
 @@TABLE0@@</section>
-<section id="mid"><div class="sectionHead"><span class="kicker">02</span><h2>Midcore · 重命名、分发、执行与退休</h2><small>分配 PRF 和 ROB → 进入调度器 → 就绪发射 → 顺序退休</small></div>
+<section id="mid"><div class="sectionHead"><span class="kicker">02</span><h2>Midcore · 重命名、分发、执行与退休</h2><small>Zen 4 平均每路发 3 个，也可能是轮流每次发 6 个。</small></div>
 @@TABLE1@@</section>
-<section id="lsu"><div class="sectionHead"><span class="kicker">03</span><h2>LSU · 读写队列、地址翻译与缓存</h2><small>地址就绪 → 访问数据 → 完成及顺序检查</small></div>
+<section id="lsu"><div class="sectionHead"><span class="kicker">03</span><h2>LSU · 读写队列、地址翻译与缓存</h2><small>两代 Zen 的写队列都静态分区。读队列和下游写合并缓冲允许竞争，但有上限。</small></div>
 @@TABLE2@@</section>
 </div>
 </main>
