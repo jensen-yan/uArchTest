@@ -1,4 +1,5 @@
 """Check each hart's actual progress at warmup and exit for the paired CI runs."""
+import argparse
 import json
 import re
 from pathlib import Path
@@ -9,8 +10,7 @@ from compare import check, read_csv, write_csv
 RESULT = Path(__file__).resolve().parent.parent / "results"
 
 
-def collect(arm):
-    src = RESULT / arm
+def collect(src):
     archive = Path(json.loads((src / "audit.json").read_text())["path"])
     rows = {}
     for point, row in read_csv(src / "points.csv").items():
@@ -38,7 +38,10 @@ def collect(arm):
 
 
 def main():
-    base, candidate = map(collect, ("base", "candidate"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, default=RESULT)
+    results = parser.parse_args().results
+    base, candidate = (collect(results / arm) for arm in ("base", "candidate"))
     check(base.keys() == candidate.keys() and len(base) == 148, "wrong point set")
     rows = {}
     for k, a in base.items():
@@ -47,7 +50,7 @@ def main():
                    for metric in ("cycles", "insts", "ipc", "ipc_t0", "ipc_t1")}
         rows[k] = {**changes, **{"base_"+n: v for n, v in a.items()},
                    **{"candidate_"+n: v for n, v in b.items()}}
-    write_csv(RESULT / "progress.csv", rows, "point")
+    write_csv(results / "progress.csv", rows, "point")
     pairs = list(rows.values())
     print("Both harts faster / slower:", *(sum(all(sign*r[f"ipc_t{t}_pct"] > 0 for t in (0, 1))
                                                   for r in pairs) for sign in (1, -1)))

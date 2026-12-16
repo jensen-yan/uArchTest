@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XS-GEM5 · 5+5 与双路共享 8、10 宽</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;padding:0 18px;max-width:1100px;background:#f5f7f9;color:#163347;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a,.up{color:#006e61}.down{color:#a6461a}h1,h2{line-height:1.32;margin:26px 0 12px}h1{font-size:clamp(22px,4vw,34px)}h2{font-size:20px}
+div{overflow-x:auto;background:white;border:1px solid #d5e0e5;border-radius:9px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}td,th{padding:8px 12px;border-bottom:1px solid #e7ecf0}th:first-child{text-align:left}thead{color:white;background:#163347}tbody tr:hover{background:#eff9f7}p{max-width:85ch}small{color:#476275}td:last-child{padding-right:20px}
+</style>
+<nav><a href="../index.html">结构对比</a>　/　<a href="README.md">实验说明</a>　/　<a href="results/three-way.csv">下载三组数据</a></nav>
+<h1>保持整核 10 宽，允许一路借用有多少收益？</h1>
+<p>XS-GEM5 · SPEC CPU2006 SMT 0.3c · 148 对同切片 A+A。共享策略在每级预留半宽，另一线程用不满时可以借用。执行端和提交宽度保持原配置。</p>
+<div><table><thead><tr><th>分数 / GHz</th><th>固定 5+5</th><th>共享 8</th><th>共享 10</th><th>8 对固定</th><th>10 对固定</th><th>10 对 8</th></tr></thead><tbody>@@SUMMARY@@</tbody></table></div>
+<h2>单路超过 5 条后，整核平均吞吐怎样变化？</h2>
+<div><table><thead><tr><th>条/拍</th><th>固定 5+5</th><th>共享 8</th><th>共享 10</th><th>单路 &gt;5</th><th>且另一路有输出</th><th>超过 5 的条数/拍</th></tr></thead><tbody>@@STAGES@@</tbody></table></div>
+<p><small>后三列仅统计共享 10，分母均含空拍。先在各程序内加权，再对 29 个程序取算术平均。借用的条数衡量带宽利用，性能还取决于后续堵塞、错路和退休。</small></p>
+<h2>29 个程序按共享 10 相对固定 5+5 的变化排序</h2>
+<div><table><thead><tr><th>分数 / GHz</th><th>固定 5+5</th><th>共享 8</th><th>共享 10</th><th>8 对固定</th><th>10 对固定</th><th>10 对 8</th></tr></thead><tbody>@@DETAILS@@</tbody></table></div>
+<p><small>各配置各跑一次。分数汇总使用几何平均，表中百分比由未舍入分数计算。A+B 未测。</small></p>
+</html>

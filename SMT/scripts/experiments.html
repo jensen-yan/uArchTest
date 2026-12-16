@@ -51,7 +51,7 @@ table{width:100%;border-spacing:0;border:1px solid var(--rule);border-radius:12p
 <div class="reading">
 <div><b>Zen 4　·　本机更像按拍选一路，整核 6 宽</b>两路同跑 XOR，本路接近一半的拍发满 6 个。换成两路普通 ADD，本路仍有约一半的拍在发，通常发 4 个。两组因另一线程获选而损失的槽位都约 2.98 个/拍。尚不能排除偶尔混发，也无法据此定位 Rename 的选择点。 <a href="data/summary/widths.csv">看宽度分布</a></div>
 <div><b>Zen 5　·　双路解码已确认，分发优先看同拍 4+4</b>AMD 明确两条解码管线各绑一个线程。结合同事在 EPYC 9T25 上报告的 Rename/Dispatch 4+4 保活轮询，优先考虑同拍双路。尚无逐拍计数排除交替发 8 个的可能。双活关闭 2-taken 也来自同事截图。 <a href="docs/sources.md">看证据出处</a></div>
-<div><b>XS-GEM5　·　从预测到直接分发都允许双路</b>模型允许同拍选两个 TID 做预测、启动取指，Decode、Rename 和直接分发各路上限为 5。一路空闲时另一路仍最多 5。普通 SMT 的 IQ 可共享，开启 <code>--enable-spmt</code> 后按队列归属线程。香山 RTL 尚未实现 SMT。 <a href="xs_fairness/README.md">看共享资源不足时的仲裁</a><p>另在 xs-dev 父提交上加了双路共享 8 宽。SPEC06 SMT 0.3c 相对同版 5+5 总分低 1.78%，INT 低 2.81%。<a href="xs_shared8/index.html">看 29 个程序与每级带宽分配</a></p></div>
+<div><b>XS-GEM5　·　从预测到直接分发都允许双路</b>模型允许同拍选两个 TID 做预测、启动取指，Decode、Rename 和直接分发各路上限为 5。一路空闲时另一路仍最多 5。普通 SMT 的 IQ 可共享，开启 <code>--enable-spmt</code> 后按队列归属线程。香山 RTL 尚未实现 SMT。 <a href="xs_fairness/README.md">看共享资源不足时的仲裁</a><p>另在 xs-dev 的同一基线上测了双路竞争。SPEC06 SMT 0.3c 的 A+A 相对固定 5+5，共享 10 总分高 0.29%，共享 8 低 1.78%。<a href="xs_shared10/index.html">三组对照</a> · <a href="xs_shared8/index.html">共享 8 分配明细</a></p></div>
 <div><b>Vera　·　双活时大部分管线按线程专用</b>两路可以每拍并行推进，但另一线程没用的执行资源通常仍留给它。NVIDIA 另提供可选的向量带宽借用，默认关闭。与 XS SpMT 的相似处是资源隔离，具体端口和队列配置不能照搬。 <a href="https://docs.nvidia.com/dccpu/vera-perf-tuning-guide/vera-cpu-and-superchip.html#spatial-multithreading-mode">官方说明</a> · <a href="https://chipsandcheese.com/p/nvidias-olympus-core-pushing-server">外测</a></div>
 </div></div>
 <div id="probes"><div class="sectionHead"><h2>Zen 4 前端 · 同一段代码平移 16 B，为何慢了近三成？</h2><small>node037　/　T1 固定在同一地址跑 PAUSE 循环</small></div>

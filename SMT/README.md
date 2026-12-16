@@ -8,7 +8,7 @@
 
 **同一拍能走几个 hart？** 本机 Zen 4 的 XOR 分发很像一拍给一路整批 6 个，双方都忙时平均各 3 个。Zen 5 的双路解码已有官方说明，同事报告 Rename/Dispatch 也能 4+4，当前优先按双 hart 并行理解。XS-GEM5 明确允许同拍 5+5。Vera 的两路也能并发，大部分管线按线程专用。看[逐拍示意与前端测试优先级](experiments.html#parallel)。
 
-**XS-GEM5 双路共享 8 宽实验**　另在 xs-dev 的 `76ca58e81a` 上比较两路竞争 8 宽和原有 5+5。SPEC06 SMT 0.3c 的 148 个切片全部完成，总分下降 1.78%。Dispatch 发满 8 条的周期里，88.3% 是 4+4，8.9% 是 8+0 或 0+8。[切换程序与流水级](xs_shared8/index.html) · [实现和结果](xs_shared8/README.md)
+**XS-GEM5 双路竞争实验**　在 xs-dev 的 `76ca58e81a` 上，以固定 5+5 为基线，SPEC06 SMT 0.3c 同切片 A+A 的共享 10 宽总分高 0.29%，共享 8 宽低 1.78%。三组各完成 148 个切片。[三组对照](xs_shared10/index.html) · [共享 10 的收益和限制](xs_shared10/README.md) · [共享 8 的带宽分配](xs_shared8/index.html)
 
 ## 1　前端 · 两条线程能否各自连续供给？
 

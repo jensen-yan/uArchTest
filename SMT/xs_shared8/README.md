@@ -2,6 +2,8 @@
 
 [回到 SMT 图解](../experiments.html#parallel) · [基线归档与计分](analysis/README.md) · [改动补丁](shared8.patch) · [本地检查](smoke.csv)
 
+后续补测了[共享 10 与固定 5+5 的同宽对照](../xs_shared10/README.md)。
+
 ## 先看结果
 
 **双路共享 8 宽没有追平 5+5。** SPEC06 SMT 0.3c 两边都跑完 148 个切片，29 个程序中 23 个下降、6 个上升。基线中整核退休 IPC 超过 8 的切片共 11 个，换成共享 8 宽后全部变慢，降幅 7.49% 到 13.55%。

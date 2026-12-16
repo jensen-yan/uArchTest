@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XS-GEM5 · 5+5 与双路共享 8、10 宽</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;padding:0 18px;max-width:1100px;background:#f5f7f9;color:#163347;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a,.up{color:#006e61}.down{color:#a6461a}h1,h2{line-height:1.32;margin:26px 0 12px}h1{font-size:clamp(22px,4vw,34px)}h2{font-size:20px}
+div{overflow-x:auto;background:white;border:1px solid #d5e0e5;border-radius:9px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}td,th{padding:8px 12px;border-bottom:1px solid #e7ecf0}th:first-child{text-align:left}thead{color:white;background:#163347}tbody tr:hover{background:#eff9f7}p{max-width:85ch}small{color:#476275}td:last-child{padding-right:20px}
+</style>
+<nav><a href="../index.html">结构对比</a>　/　<a href="README.md">实验说明</a>　/　<a href="results/three-way.csv">下载三组数据</a></nav>
+<h1>保持整核 10 宽，允许一路借用有多少收益？</h1>
+<p>XS-GEM5 · SPEC CPU2006 SMT 0.3c · 148 对同切片 A+A。共享策略在每级预留半宽，另一线程用不满时可以借用。执行端和提交宽度保持原配置。</p>
+<div><table><thead><tr><th>分数 / GHz</th><th>固定 5+5</th><th>共享 8</th><th>共享 10</th><th>8 对固定</th><th>10 对固定</th><th>10 对 8</th></tr></thead><tbody><tr><th>总体</th><td>29.082</td><td>28.563</td><td>29.168</td><td class="down">-1.78%</td><td class="up">+0.29%</td><td class="up">+2.12%</td></tr>
+<tr><th>INT</th><td>29.920</td><td>29.079</td><td>29.987</td><td class="down">-2.81%</td><td class="up">+0.22%</td><td class="up">+3.12%</td></tr>
+<tr><th>FP</th><td>28.505</td><td>28.205</td><td>28.603</td><td class="down">-1.05%</td><td class="up">+0.35%</td><td class="up">+1.41%</td></tr></tbody></table></div>
+<h2>单路超过 5 条后，整核平均吞吐怎样变化？</h2>
+<div><table><thead><tr><th>条/拍</th><th>固定 5+5</th><th>共享 8</th><th>共享 10</th><th>单路 &gt;5</th><th>且另一路有输出</th><th>超过 5 的条数/拍</th></tr></thead><tbody><tr><th>Decode</th><td>5.455</td><td>5.307</td><td>5.493</td><td>20.06%</td><td>1.08%</td><td>0.942</td></tr>
+<tr><th>Rename</th><td>5.380</td><td>5.242</td><td>5.411</td><td>11.36%</td><td>1.58%</td><td>0.460</td></tr>
+<tr><th>Dispatch</th><td>5.378</td><td>5.241</td><td>5.409</td><td>8.38%</td><td>2.48%</td><td>0.261</td></tr></tbody></table></div>
+<p><small>后三列仅统计共享 10，分母均含空拍。先在各程序内加权，再对 29 个程序取算术平均。借用的条数衡量带宽利用，性能还取决于后续堵塞、错路和退休。</small></p>
+<h2>29 个程序按共享 10 相对固定 5+5 的变化排序</h2>
+<div><table><thead><tr><th>分数 / GHz</th><th>固定 5+5</th><th>共享 8</th><th>共享 10</th><th>8 对固定</th><th>10 对固定</th><th>10 对 8</th></tr></thead><tbody><tr><th>sjeng</th><td>23.799</td><td>23.069</td><td>24.196</td><td class="down">-3.07%</td><td class="up">+1.67%</td><td class="up">+4.89%</td></tr>
+<tr><th>soplex</th><td>35.128</td><td>35.559</td><td>35.678</td><td class="up">+1.23%</td><td class="up">+1.57%</td><td class="up">+0.34%</td></tr>
+<tr><th>milc</th><td>43.256</td><td>43.259</td><td>43.920</td><td class="up">+0.01%</td><td class="up">+1.54%</td><td class="up">+1.53%</td></tr>
+<tr><th>tonto</th><td>23.124</td><td>22.410</td><td>23.475</td><td class="down">-3.09%</td><td class="up">+1.52%</td><td class="up">+4.75%</td></tr>
+<tr><th>gamess</th><td>24.622</td><td>22.563</td><td>24.885</td><td class="down">-8.36%</td><td class="up">+1.07%</td><td class="up">+10.29%</td></tr>
+<tr><th>gobmk</th><td>26.705</td><td>25.543</td><td>26.924</td><td class="down">-4.35%</td><td class="up">+0.82%</td><td class="up">+5.41%</td></tr>
+<tr><th>cactusADM</th><td>21.668</td><td>21.782</td><td>21.811</td><td class="up">+0.52%</td><td class="up">+0.66%</td><td class="up">+0.13%</td></tr>
+<tr><th>xalancbmk</th><td>39.771</td><td>39.439</td><td>40.019</td><td class="down">-0.84%</td><td class="up">+0.62%</td><td class="up">+1.47%</td></tr>
+<tr><th>gcc</th><td>28.343</td><td>27.806</td><td>28.471</td><td class="down">-1.89%</td><td class="up">+0.45%</td><td class="up">+2.39%</td></tr>
+<tr><th>sphinx3</th><td>27.910</td><td>28.607</td><td>28.037</td><td class="up">+2.50%</td><td class="up">+0.45%</td><td class="down">-1.99%</td></tr>
+<tr><th>bzip2</th><td>19.966</td><td>19.011</td><td>20.051</td><td class="down">-4.78%</td><td class="up">+0.43%</td><td class="up">+5.47%</td></tr>
+<tr><th>perlbench</th><td>25.235</td><td>24.074</td><td>25.337</td><td class="down">-4.60%</td><td class="up">+0.40%</td><td class="up">+5.24%</td></tr>
+<tr><th>GemsFDTD</th><td>42.229</td><td>41.896</td><td>42.351</td><td class="down">-0.79%</td><td class="up">+0.29%</td><td class="up">+1.08%</td></tr>
+<tr><th>povray</th><td>31.512</td><td>31.175</td><td>31.592</td><td class="down">-1.07%</td><td class="up">+0.25%</td><td class="up">+1.34%</td></tr>
+<tr><th>astar</th><td>43.125</td><td>40.995</td><td>43.218</td><td class="down">-4.94%</td><td class="up">+0.21%</td><td class="up">+5.42%</td></tr>
+<tr><th>namd</th><td>18.449</td><td>18.278</td><td>18.459</td><td class="down">-0.93%</td><td class="up">+0.06%</td><td class="up">+0.99%</td></tr>
+<tr><th>gromacs</th><td>27.221</td><td>27.101</td><td>27.231</td><td class="down">-0.44%</td><td class="up">+0.04%</td><td class="up">+0.48%</td></tr>
+<tr><th>h264ref</th><td>26.654</td><td>26.047</td><td>26.662</td><td class="down">-2.28%</td><td class="up">+0.03%</td><td class="up">+2.36%</td></tr>
+<tr><th>dealII</th><td>36.525</td><td>36.337</td><td>36.525</td><td class="down">-0.51%</td><td class="down">-0.00%</td><td class="up">+0.52%</td></tr>
+<tr><th>calculix</th><td>8.409</td><td>8.396</td><td>8.408</td><td class="down">-0.16%</td><td class="down">-0.01%</td><td class="up">+0.15%</td></tr>
+<tr><th>mcf</th><td>33.410</td><td>33.664</td><td>33.402</td><td class="up">+0.76%</td><td class="down">-0.02%</td><td class="down">-0.78%</td></tr>
+<tr><th>bwaves</th><td>51.044</td><td>51.000</td><td>51.026</td><td class="down">-0.09%</td><td class="down">-0.03%</td><td class="up">+0.05%</td></tr>
+<tr><th>omnetpp</th><td>26.369</td><td>26.328</td><td>26.356</td><td class="down">-0.15%</td><td class="down">-0.05%</td><td class="up">+0.11%</td></tr>
+<tr><th>lbm</th><td>49.611</td><td>49.025</td><td>49.574</td><td class="down">-1.18%</td><td class="down">-0.07%</td><td class="up">+1.12%</td></tr>
+<tr><th>hmmer</th><td>18.833</td><td>18.672</td><td>18.813</td><td class="down">-0.85%</td><td class="down">-0.10%</td><td class="up">+0.76%</td></tr>
+<tr><th>zeusmp</th><td>27.590</td><td>27.654</td><td>27.540</td><td class="up">+0.23%</td><td class="down">-0.18%</td><td class="down">-0.41%</td></tr>
+<tr><th>leslie3d</th><td>30.056</td><td>29.971</td><td>29.949</td><td class="down">-0.28%</td><td class="down">-0.36%</td><td class="down">-0.07%</td></tr>
+<tr><th>wrf</th><td>24.012</td><td>22.827</td><td>23.806</td><td class="down">-4.94%</td><td class="down">-0.86%</td><td class="up">+4.29%</td></tr>
+<tr><th>libquantum</th><td>74.772</td><td>69.932</td><td>73.455</td><td class="down">-6.47%</td><td class="down">-1.76%</td><td class="up">+5.04%</td></tr></tbody></table></div>
+<p><small>各配置各跑一次。分数汇总使用几何平均，表中百分比由未舍入分数计算。A+B 未测。</small></p>
+</html>

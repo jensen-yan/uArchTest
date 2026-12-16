@@ -1,0 +1,19 @@
+{
+  "system.cpu.decodeWidth": {
+    "base": "5",
+    "candidate": "10"
+  },
+  "system.cpu.renameWidth": {
+    "base": "5",
+    "candidate": "10"
+  },
+  "system.cpu.smtSharedPreDispatch": {
+    "base": null,
+    "candidate": "true"
+  },
+  "system.mem_ctrls.configFile": {
+    "base": "/nfs/home/cirunner/actions-runner-gem5/node031-2/_work/GEM5/GEM5/ext/dramsim3/xiangshan_configs/xiangshan_DDR4_8Gb_x8_3200_8ch.ini",
+    "candidate": "/nfs/home/cirunner/actions-runner-gem5/node028-2/_work/GEM5/GEM5/ext/dramsim3/xiangshan_configs/xiangshan_DDR4_8Gb_x8_3200_8ch.ini",
+    "same_file_content": true
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check and weight lane splits from one shared-8 SPEC06 SMT 0.3c archive."""
+"""Check and weight lane splits from one shared-width SPEC06 SMT 0.3c archive."""
 import argparse
 import json
 import math
@@ -10,12 +10,12 @@ from tempfile import TemporaryDirectory
 from compare import (HIST, MEANS, add_means, check, config, histogram, inputs, read_csv,
                      roi_stats, run, sha, write_csv)
 
-PAIRS = [(a, b) for a in range(9) for b in range(9 - a)]
-REQUIRED = {"system.cpu.smtSharedPreDispatch": "true",
-            "system.cpu.decodeWidth": "8", "system.cpu.renameWidth": "8"}
+
+def pairs(width):
+    return [(a, b) for a in range(width + 1) for b in range(width + 1 - a)]
 
 
-def split(folder, stats, stage, cycles):
+def split(folder, stats, stage, cycles, width=8):
     widths, threads = HIST[stage]
     prefix = widths.split(".")[0] + ".smtLaneSplit::"
     counts = {}
@@ -23,17 +23,17 @@ def split(folder, stats, stage, cycles):
         if not name.startswith(prefix) or name == prefix + "total":
             continue
         suffix = name[len(prefix):]
-        check(suffix.isdigit() and int(suffix) <= 80, f"{folder}: invalid {name}")
-        a, b = divmod(int(suffix), 9)
+        check(suffix.isdigit() and int(suffix) < (width + 1) ** 2, f"{folder}: invalid {name}")
+        a, b = divmod(int(suffix), width + 1)
         n = int(value)
-        check((a, b) not in counts and n >= 0 and (not n or 0 < a + b <= 8),
+        check((a, b) not in counts and n >= 0 and (not n or 0 < a + b <= width),
               f"{folder}: invalid {name} = {n} for {a}+{b}")
         counts[a, b] = n
     busy = sum(counts.values())
     check(0 <= busy <= cycles and cycles > 0 and int(stats.get(prefix + "total", busy)) == busy,
           f"{folder}: bad {stage} nonempty cycle count")
     counts[0, 0] = cycles - busy
-    projected = ([0] * 9, [0] * 3)
+    projected = ([0] * (width + 1), [0] * 3)
     for (a, b), n in counts.items():
         if n:
             projected[0][a + b] += n
@@ -42,17 +42,19 @@ def split(folder, stats, stage, cycles):
         observed = histogram(folder, stats, name, cycles, len(bins) - 1)
         for i, n in enumerate(bins):
             check(n == observed[i], f"{folder}: {name}::{i} = {observed[i]}, lane split gives {n}")
-    return {f"{stage}_{a}_{b}": counts.get((a, b), 0) for a, b in PAIRS}
+    return {f"{stage}_{a}_{b}": counts.get((a, b), 0) for a, b in pairs(width)}
 
 
-def normalized(row):
+def normalized(row, width=8):
     cycles = float(row["cycles"])
     result = {}
     for stage in HIST:
-        bins = {(a, b): float(row[f"{stage}_{a}_{b}"]) for a, b in PAIRS}
+        bins = {(a, b): float(row[f"{stage}_{a}_{b}"]) for a, b in pairs(width)}
         check(cycles > 0 and math.isclose(sum(bins.values()), cycles), f"bad weighted {stage} count")
-        result[f"{stage}_4_4_pct"] = 100 * bins[4, 4] / cycles
-        for a, b in ((8, 0), (7, 1), (6, 2), (5, 3)):
+        half = width // 2
+        result[f"{stage}_{half}_{half}_pct"] = 100 * bins[half, half] / cycles
+        for b in range(half):
+            a = width - b
             result[f"{stage}_{a}_{b}_pct"] = 100 * (bins[a, b] + bins[b, a]) / cycles
         for k in (4, 5):
             over = [(a, b, n) for (a, b), n in bins.items() if max(a, b) > k]
@@ -63,7 +65,9 @@ def normalized(row):
     return result
 
 
-def analyze(d, out, proc):
+def analyze(d, out, proc, width):
+    required = {"system.cpu.smtSharedPreDispatch": "true",
+                "system.cpu.decodeWidth": str(width), "system.cpu.renameWidth": str(width)}
     meta, expected = inputs(d)
     profile = d / "cluster.json"
     points, common = {}, None
@@ -71,7 +75,7 @@ def analyze(d, out, proc):
         folder = d / "spec_all" / point
         cfg, _ = config(folder / "m5out/config.ini", point)
         if common is None:
-            check(REQUIRED.items() <= cfg.items(), f"{folder}: expected shared-8 configuration")
+            check(required.items() <= cfg.items(), f"{folder}: expected shared-{width} configuration")
             common = cfg
         check(cfg == common, f"{folder}: config differs within run")
         stats = roi_stats(folder)
@@ -82,7 +86,7 @@ def analyze(d, out, proc):
         row = dict(bmk=workload.split("_", 1)[0], workload=workload, point=number,
                    cycles=cycles, ipc=insts / cycles)
         for stage in HIST:
-            row.update(split(folder, stats, stage, cycles))
+            row.update(split(folder, stats, stage, cycles, width))
         points[point] = row
     write_csv(out / "points.csv", points, "")
     with TemporaryDirectory(dir=out) as t:
@@ -94,13 +98,13 @@ def analyze(d, out, proc):
     weighted = read_csv(out / "weighted.csv")
     check(set(weighted) == {r["bmk"] for r in points.values()} and len(weighted) == 29
           and set(scores) == set(weighted) | set(MEANS), "benchmark list mismatch")
-    metrics = {b: normalized(row) for b, row in weighted.items()}
+    metrics = {b: normalized(row, width) for b, row in weighted.items()}
     add_means(metrics, scores)
     write_csv(out / "metrics.csv", metrics)
     audit = {"path": str(d), "metadata": meta, "processor": str(proc),
              "processor_sha256": sha(proc / "simpoint_cpt/compute_weighted.py"),
              "cluster_sha256": sha(profile), "slices": len(points), "benchmarks": len(weighted),
-             "cpu": REQUIRED}
+             "cpu": required}
     (out / "audit.json").write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
     print(f"{d.name}: {len(points)} points, {len(weighted)} benchmarks. Overall averages:")
     for stage in HIST:
@@ -111,6 +115,7 @@ def analyze(d, out, proc):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("candidate", type=Path)
+    p.add_argument("--width", type=int, choices=(8, 10), default=8)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--proc", type=Path, default=Path(os.environ.get("GEM5_DATA_PROC_HOME")
                                                     or Path.home() / "workspace/gem5_data_proc"))
@@ -118,7 +123,7 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     check(not any(out.iterdir()), f"use an empty output directory: {out}")
-    analyze(args.candidate.resolve(), out, args.proc.resolve())
+    analyze(args.candidate.resolve(), out, args.proc.resolve(), args.width)
 
 
 if __name__ == "__main__":

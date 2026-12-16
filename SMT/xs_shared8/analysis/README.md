@@ -68,3 +68,5 @@ taskset -c 104-159 python3 -B SMT/xs_shared8/analysis/lane_split.py "$candidate"
 例如同一拍 `6+2` 对单路 4 宽和 5 宽分别多送 2 条、1 条。缩减单路带宽后，一部分指令可能在后续周期重新分配，因此超出条数不能直接换算为 IPC 收益。
 
 在本目录执行 `python3 -B -m unittest -v test_lane_split` 可验证稀疏桶、反向组合、空拍、异常计数、重复数据和两种直方图的核对。另已用基线 `cluster.json` 和 148 个合成切片验证提取、加权及汇总流程，独立计算的 29 个 benchmark 和总体 `4+4` 占比一致。
+
+同一脚本也支持[共享 10 宽](../../xs_shared10/README.md)。指定 `--width 10` 时使用 `11 × T0 + T1`，每级有 66 个合法组合，满宽分成 5+5 至 10+0 六类。进度脚本可通过 `--results` 指向另一组输出。

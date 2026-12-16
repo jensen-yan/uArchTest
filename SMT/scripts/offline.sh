@@ -34,3 +34,8 @@ python3 age/analyze.py build/age-check
 cmp build/age-check/points.csv age/data/points.csv
 cmp build/age-check/extra.csv age/data/extra.csv
 python3 scripts/accept.py
+(cd frontend_delivery && python3 windows.py --lookups --report data/windows/lookups --check-sources &&
+    python3 windows.py --report data/windows/sources --check-sources &&
+    python3 windows.py --edges --report data/windows/edges --check-sources)
+(cd xs_shared8/analysis && python3 -m unittest test_lane_split)
+python3 scripts/overview.py --check

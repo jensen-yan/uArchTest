@@ -1,0 +1,29 @@
+{
+  "benchmarks": 29,
+  "cluster_sha256": "5652253de7aa081608882b83ee6e0e26992a1b6bffa27c83e8b3196f504cf67a",
+  "cpu": {
+    "system.cpu.decodeWidth": "10",
+    "system.cpu.renameWidth": "10",
+    "system.cpu.smtSharedPreDispatch": "true"
+  },
+  "metadata": {
+    "benchmark_type": "gcc12-spec06-smt-0.3c",
+    "branch": "codex/smt-shared10-20261216",
+    "checkpoint_root": "/nfs/home/share/xuyan/spec06_gcc12.2.0_rv64gcb_base_intFppOff_for_qemu_dual_core_disable_timer_QEMU_archgroup_2024-11-11-15-46/checkpoint-0-0-0",
+    "commit": "f9b50f108478876651bd4c6010c1b0c3f53e7ec0",
+    "commit_short": "f9b50f1084",
+    "config_name": "smt_idealkmhv3",
+    "config_path": "configs/example/smt_idealkmhv3.py",
+    "coverage": "Scorable 148/148 selected workloads.",
+    "distributed_servers": "node003,node004,node005,node006,node007,node008,node020,node021,node022,node023,node024,node025,node026,node027,node028,node029,node034,node036,node037,node038,node039,node040,node041,node042",
+    "extra_args": "--smt-shared-10 --mem-size=16GB",
+    "ref_so": "/nfs/home/share/gem5_ci/ref/releases/af9d4ce51fc2-gem5-r4-multi16g-zfa-cbo-sstc/multi/riscv64-nemu-interpreter-so",
+    "run_number": "2751",
+    "timestamp": "20261216_120411",
+    "workflow_run_id": "49713957726"
+  },
+  "path": "/nfs/home/share/gem5_ci/performance_data/gcc12-spec06-smt-0.3c/20261216_120411_f9b50f1084_smt_idealkmhv3_run2751",
+  "processor": "/nfs/home/yanyue/workspace/gem5_data_proc",
+  "processor_sha256": "3021d801f38c3f5cf1815f39dbd469b803ef43112d0c07c1b72aee77adf7ae34",
+  "slices": 148
+}

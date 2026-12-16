@@ -1,4 +1,4 @@
-"""Synthetic checks for the sparse shared-8 vectors and their projections."""
+"""Synthetic checks for the sparse shared-width vectors and their projections."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -7,11 +7,11 @@ from compare import HIST, roi_stats
 from lane_split import normalized, split
 
 
-def synthetic_stats(pairs, stage="decode"):
+def synthetic_stats(pairs, stage="decode", width=8):
     widths, threads = HIST[stage]
     prefix = widths.split(".")[0] + ".smtLaneSplit::"
-    stats = {prefix + str(a * 9 + b): n for (a, b), n in pairs.items() if (a or b) and n}
-    by_width, by_threads = [0] * 9, [0] * 3
+    stats = {prefix + str(a * (width + 1) + b): n for (a, b), n in pairs.items() if (a or b) and n}
+    by_width, by_threads = [0] * (width + 1), [0] * 3
     for (a, b), n in pairs.items():
         by_width[a + b] += n
         by_threads[int(a > 0) + int(b > 0)] += n
@@ -44,6 +44,24 @@ class TestLaneSplit(unittest.TestCase):
             self.assertEqual(metrics[stage + "_both_gt5_pct"], 20)
             self.assertAlmostEqual(metrics[stage + "_excess4_per_cycle"], .96)
             self.assertAlmostEqual(metrics[stage + "_excess5_per_cycle"], .50)
+
+    def test_shared_ten(self):
+        pairs = {(0, 0): 35, (5, 5): 20, (8, 2): 10, (2, 8): 5,
+                 (0, 10): 10, (10, 0): 6, (1, 6): 4, (3, 4): 10}
+        row = {"cycles": 100}
+        for stage in HIST:
+            stats = synthetic_stats(pairs, stage, 10)
+            row.update(split("ten", stats, stage, 100, 10))
+            with self.assertRaises(ValueError):
+                split("wrong width", stats, stage, 100, 8)
+        metrics = normalized(row, 10)
+        for stage in HIST:
+            self.assertEqual(metrics[stage + "_5_5_pct"], 20)
+            self.assertEqual(metrics[stage + "_8_2_pct"], 15)
+            self.assertEqual(metrics[stage + "_10_0_pct"], 16)
+            self.assertEqual(metrics[stage + "_gt5_pct"], 35)
+            self.assertEqual(metrics[stage + "_both_gt5_pct"], 19)
+            self.assertAlmostEqual(metrics[stage + "_excess5_per_cycle"], 1.29)
 
     def test_idle(self):
         row = split("idle", synthetic_stats({(0, 0): 25}), "decode", 25)
