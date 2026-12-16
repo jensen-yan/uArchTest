@@ -1,6 +1,6 @@
 # 一个核心跑两条线程，哪些资源会分半？
 
-**[打开结构对比](index.html) · [实验图解](experiments.html) · [逐项对照表](docs/matrix.md) · [手册、公开实测与源码出处](docs/sources.md)**
+**[资源共享对照表](docs/matrix.md#资源共享) · [单张图](data/figures/sharing.png) · [打开结构对比](index.html) · [实验图解](experiments.html) · [逐项对照表](docs/matrix.md) · [手册、公开实测与源码出处](docs/sources.md)**
 
 本机 Zen 4 最能说明问题的是同核另一条线程只跑 PAUSE 的情形。此时目标线程的 XOR 分发已经恢复到单跑的 **95%**，但 ROB 和 store 窗口仍只有单跑的**约一半**。让另一线程阻塞睡眠、确认同胞 CPU 空闲后，这两扇窗口才恢复。同一个核心里，每拍能走多少、能同时留下多少在途操作，受不同规则限制。
 
@@ -71,4 +71,4 @@
 
 [测量与筛选](docs/method.md) · [主实验原始记录](data/raw) · [汇总 CSV](data/summary) · [复核命令和历史仿真索引](docs/reproduction.md)
 
-首页由[逐项表](docs/matrix.md)和[对比模板](scripts/overview.html)生成，实验页由已归档 CSV 和[图解模板](scripts/experiments.html)生成。在 `SMT/` 执行 `python3 scripts/overview.py` 更新，追加 `--check` 只检查一致性。
+首页由[逐项表](docs/matrix.md)和[对比模板](scripts/overview.html)生成，实验页由已归档 CSV 和[图解模板](scripts/experiments.html)生成。在 `SMT/` 执行 `python3 scripts/overview.py` 更新，追加 `--check` 只检查一致性。运行 `python3 scripts/sharing.py` 从同一张表导出 PNG，需要 Pillow、fontconfig 和思源黑体 CN。

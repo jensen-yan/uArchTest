@@ -9,6 +9,7 @@ from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ["前端", "Midcore", "LSU"]
+SHARING = "资源共享"
 
 
 def read_csv(name):
@@ -69,15 +70,32 @@ def sections():
     tables = {}
     for line in (ROOT / "docs/matrix.md").read_text().splitlines():
         if line.startswith("## "):
-            rows = tables[line[3:]] = []
-        elif line.startswith("| ") and not line.startswith("| 部件"):
+            heading = line[3:]
+            rows = tables[heading] = []
+        elif line.startswith("| ") and not line.startswith(("| 部件", "| 资源 |")):
             cells = [x.strip() for x in line.strip("|").split("|")]
-            if len(cells) != 6 or not all(cells):
+            if len(cells) != (5 if heading == SHARING else 6) or not all(cells):
                 raise ValueError(line)
             rows.append(cells)
-    if list(tables) != STAGES:
+    if list(tables) != [SHARING, *STAGES]:
         raise ValueError("unexpected matrix headings")
-    return tables.values()
+    sharing = tables[SHARING]
+    if len({row[0] for row in sharing}) != 18 or len(sharing) != 18:
+        raise ValueError("expected 18 distinct AMD resources")
+    return tables
+
+
+def sharing_table(rows):
+    out = ['<table aria-label="双线程资源共享策略"><thead><tr>']
+    for heading in ("资源", "Zen 4", "Zen 5", "XS-GEM5 SMT2", "XS 的对应结构与限制"):
+        out.append(f'<th scope="col">{heading}</th>')
+    out.append('</tr></thead><tbody>')
+    for name, z4, z5, xs, note in rows:
+        out.append(f'<tr><th scope="row">{escape(name)}</th>')
+        for policy in (z4, z5, xs):
+            out.append(f'<td data-policy="{escape(policy.lstrip("≈ "))}">{escape(policy)}</td>')
+        out.append(f'<td>{escape(note)}</td></tr>')
+    return ''.join(out).replace('</tr>', '</tr>\n') + '</tbody></table>'
 
 
 def markup(s):
@@ -106,8 +124,11 @@ def render(page="overview"):
     result = (ROOT / f"scripts/{page}.html").read_text()
     if "@@DATA@@" in result:
         result = result.replace("@@DATA@@", json.dumps(charts(), ensure_ascii=False))
-    for i, rows in enumerate(sections()):
-        result = result.replace(f"@@TABLE{i}@@", table(rows))
+    if "@@SHARING@@" in result:
+        tables = sections()
+        result = result.replace("@@SHARING@@", sharing_table(tables[SHARING]))
+        for i, stage in enumerate(STAGES):
+            result = result.replace(f"@@TABLE{i}@@", table(tables[stage]))
     if "@@" in result:
         raise ValueError("template placeholder")
     for href in re.findall('href="([^"]+)"', result.split("<script>", 1)[0]):
@@ -131,4 +152,5 @@ if __name__ == "__main__":
                 raise SystemExit(f"Run python3 scripts/overview.py to refresh {filename}")
         else:
             target.write_text(html)
-        print(f'{filename}: {html.count("<tbody ")} rows, local links OK')
+        nrows = html.count('scope="row"')
+        print(f'{filename}: {nrows} rows, local links OK')

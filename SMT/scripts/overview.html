@@ -11,7 +11,7 @@ button,select,input{font:inherit;font-size:14px;color:inherit;border:1px solid #
 .sectionHead{margin:33px 0 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.sectionHead small{margin-left:auto}.controls{gap:7px;position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--rule)}.controls output{margin-left:auto;font-size:14px}.controls a{padding:4px 6px;font-weight:650;font-size:14px}.controls a:first-of-type{margin-left:5px}
 section{scroll-margin-top:75px}table{width:100%;border-spacing:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:white;table-layout:fixed;font-size:14px}td,th{padding:14px 15px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th{font-weight:700}thead{background:var(--ink);color:white}thead th:first-child{width:14%}thead th:nth-child(2),thead th:nth-child(3){width:24%}td+td,th+td{border-left:1px solid #eef2f4}tbody th{color:#153d55}tbody+tbody tr:first-child>*{border-top:1px solid #cddade}tbody:hover tr:first-child{background:#fbfdfc}.note{padding:8px 15px 10px 14%;background:#f7fafa}.note strong{margin:0 4px}.note:before{content:"↳";color:var(--green);margin-right:5px}details{margin:20px 0;background:white;border:1px solid var(--rule);border-radius:10px;padding:14px 20px}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}footer{padding:25px 0 50px}footer p{margin:12px 0}.back{float:right}#empty{padding:20px} [hidden]{display:none!important}
 @media(max-width:1060px){.controls{position:static}section{scroll-margin-top:12px}.walk a,td,th{padding:12px}.walk strong{font-size:17px}.feature,.panel{gap:16px;padding:18px}}
-@media(max-width:840px){.walk,.feature,.panel,.reading{grid-template-columns:1fr}.walk a+a{border-left:0}.walk a{padding:14px 18px}.intro p{font-size:16px}nav{gap:12px}nav b{width:100%}.chart{padding:13px}.sectionHead small{margin-left:0}.controls input{width:100%}table,tbody,tr,td,th{display:block}thead{display:none}tbody th{background:var(--ink);color:white;font-size:16px}td:not(.note){display:block;border-bottom:1px solid #e6edef}td:not(.note):before{content:attr(data-label);display:block;color:var(--sub);font-size:13px;font-weight:650}.note{padding:12px}.bar{grid-template-columns:78px 1fr 51px;gap:6px}.reading{gap:10px}.feature,.panel{padding:14px}h2{font-size:23px}}
+@media screen and (max-width:840px){.walk,.feature,.panel,.reading{grid-template-columns:1fr}.walk a+a{border-left:0}.walk a{padding:14px 18px}.intro p{font-size:16px}nav{gap:12px}nav b{width:100%}.chart{padding:13px}.sectionHead small{margin-left:0}.controls input{width:100%}section :is(table,tbody,tr,td,th){display:block}section thead{display:none}section tbody th{background:var(--ink);color:white;font-size:16px}section td:not(.note){display:block;border-bottom:1px solid #e6edef}section td:not(.note):before{content:attr(data-label);display:block;color:var(--sub);font-size:13px;font-weight:650}.note{padding:12px}.bar{grid-template-columns:78px 1fr 51px;gap:6px}.reading{gap:10px}.feature,.panel{padding:14px}h2{font-size:23px}}
 @media print{body{background:white;font-size:10pt}main,footer{width:100%}header,.controls,.back,button{display:none}.sectionHead{break-after:avoid}tbody,.feature,.panel,.walk,.reading{break-inside:avoid}table{font-size:9pt}td,th{padding:6px}.note{font-size:8pt;padding:4px}*{print-color-adjust:exact}a{text-decoration:none;color:inherit}thead{display:table-header-group}table{display:table}tbody{display:table-row-group}tr{display:table-row}td:not(.note),td,th{display:table-cell}td:not(.note):before{content:none}}
 .intro{padding:22px 0 0}.intro h1{font-size:clamp(24px,2.7vw,38px);margin:0 0 8px}.intro p{font-size:15px}
 .sectionHead{margin:15px 0 10px}.sectionHead h2{font-size:21px}
@@ -19,11 +19,33 @@ section{scroll-margin-top:75px}table{width:100%;border-spacing:0;border:1px soli
 .controls label{white-space:nowrap;font-size:14px}#matrix{scroll-margin-top:8px}
 body:not(.notes) tr.evidence{display:none}td,th{padding:11px 14px}
 
+#sharing{overflow-x:auto;margin:14px 0 8px}
+#sharing table{line-height:1.4;min-width:850px}
+#sharing :is(td,th){padding:5px 12px;vertical-align:middle}
+#sharing th:first-child{width:26%}
+#sharing thead th:is(:nth-child(2),:nth-child(3)){width:11%}
+#sharing thead th:nth-child(4){width:15%}
+#sharing tr+tr>*{border-top:1px solid #e8edef}
+#sharing tr:hover{background:#f5f8fb}
+#sharing :is([data-policy],thead th:not(:first-child,:last-child)){text-align:center;font-weight:650}
+[data-policy]{color:var(--sub);background:#f3f6f7}
+[data-policy="竞争共享"]{color:#086155;background:#e5f5ef}
+[data-policy="水位限制"]{color:#275380;background:#e8f1fc}
+[data-policy="静态分区"],[data-policy="每路限宽"]{color:#884113;background:#fff0da}
+[data-policy="动态借用"]{color:#67449b;background:#f1eafa}
+#matrix{margin-top:23px;border-top:1px solid var(--rule);padding-top:14px}
+@media print{#sharing{overflow:visible}#sharing table{min-width:0;font-size:8pt}#sharing :is(td,th){padding:4px}#matrix{break-before:page}}
 </style>
 <header id="top"><nav><b>uArchTest　/　SMT</b><a href="experiments.html">实验图解</a><a href="docs/matrix.md">Markdown 表格</a><a href="docs/sources.md">资料与版本</a></nav></header>
-<main id="matrix">
+<main>
 <div class="intro"><h1>Zen 4、Zen 5 与香山的 SMT 结构对比</h1>
-<p>AMD 两列默认取自优化手册。XS-GEM5 为普通 SMT2 模型，香山 RTL 尚未实现 SMT，仅列单线程参数。窗口 N 表示首次持续变慢的填充条数，默认按单跑 → 同核 PAUSE 排列。</p></div>
+<p><b>Zen 4 和 Zen 5 的 18 项共享策略完全一致。</b>XS-GEM5 的整数和浮点 IQ、PRF 默认竞争共享，LQ、SQ、ROB 可动态借用。</p></div>
+<div class="sectionHead"><h2>双线程资源共享</h2><small>AMD #57647 表 4 · #58455 表 10　/　<a href="docs/xs-model.md">XS-GEM5 75a7284</a> 普通 SMT2，未开 SpMT　·　<a href="data/figures/sharing.png">单张图</a>　·　<a href="#matrix">跳到分部件对比 ↓</a></small></div>
+<div id="sharing" tabindex="0" role="region" aria-label="资源共享对照，窄屏可横向滚动">@@SHARING@@</div>
+<p class="muted"><b>竞争共享</b>按需分配，<b>水位限制</b>给每线程设占用上限，<b>静态分区</b>只允许使用自己的分区。<b>动态借用</b>按对侧占用和预留量设限。箭头表示双活且对侧占用很低时，减少对侧预留前后的上限。</p>
+<p class="muted">≈ 仅供功能对照。L3 取默认策略。Dispatch 比较带宽，竞争共享无法说明同拍能选几个线程。两张 AMD 表均未单列 Rename。香山 RTL 尚未实现 SMT。</p>
+<div id="matrix"><h2>分部件对比</h2>
+<p class="muted">香山 RTL 仅列单线程参数。窗口 N 表示首次持续变慢的填充条数，默认按单跑 → 同核 PAUSE 排列。</p>
 <div class="legend"><span class="tag">实测</span> 本机 EPYC 9684X <span class="tag" data-tag="外测">外测</span> 第三方不同机型 <span class="tag" data-tag="截图">截图</span> 同事 EPYC 9T25，未复跑 <span class="tag" data-tag="推算">推算</span> 算术参照</div>
 <div class="controls"><input id="query" type="search" placeholder="搜索 ROB、ITLB、4+4…" aria-label="搜索部件和证据">
 <button data-f="" aria-pressed="true">全部</button><button data-f="实测">本机实测</button><button data-f="外测">公开外测</button><button data-f="截图">同事截图</button><button data-f="待定">待定问题</button>
@@ -35,6 +57,7 @@ body:not(.notes) tr.evidence{display:none}td,th{padding:11px 14px}
 @@TABLE1@@</section>
 <section id="lsu"><div class="sectionHead"><span class="kicker">03</span><h2>LSU · 读写队列、地址翻译与缓存</h2><small>地址就绪 → 访问数据 → 完成及顺序检查</small></div>
 @@TABLE2@@</section>
+</div>
 </main>
 <footer id="refs"><a class="back" href="#top">回到顶部 ↑</a>AMD #57647 / #58455　·　XS-GEM5 75a7284　·　香山 RTL b2e4568f　·　<a href="docs/sources.md">版本和页码</a>　·　<a href="experiments.html">查看实验</a></footer>
 <script>
@@ -42,7 +65,7 @@ const el=id=>document.getElementById(id);
 function showNotes(on){el('notes').checked=on;document.body.classList.toggle('notes',on)}
 el('notes').onchange=()=>{showNotes(el('notes').checked);apply()};
 let filter='';
-const rows=[...document.querySelectorAll('tbody')],buttons=[...document.querySelectorAll('[data-f]')];
+const rows=[...document.querySelectorAll('section tbody')],buttons=[...document.querySelectorAll('[data-f]')];
 function apply(){
  let n=0,q=el('query').value.toLowerCase().replace(/\s+/g,'');
  for(const r of rows){

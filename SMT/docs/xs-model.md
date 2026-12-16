@@ -30,6 +30,10 @@ git -C "$repo" show "$rev:src/cpu/o3/rob.cc" | nl -ba | sed -n '360,439p'
 
 单线程脚本也会改变其他条件。其 ROB 默认 160 个 hybrid 压缩项，每组上限 8，SMT 默认 352 个未压缩项，每组 1。SMT 下即使脚本填了 `numRABEntries=352`，Rename 构造时仍给 RAB 传入零容量，Decode fusion compaction 也不生效。研究配额时优先在同一 SMT 配置内变更一个参数，单线程脚本适合另作整机参照。见 `rename.cc:70–75,676–683`、`decode.cc:84–103`。
 
+[资源共享总表](matrix.md#资源共享)中的 IQ 按默认策略归类。`configs/common/xiangshan.py:1284–1307` 将 `--smt-iq-policy` 默认设为 Dynamic，三类预留默认均为零。`issue_queue.cc:1420–1451` 仅在选择 Watermark 时按 TID 查预留，普通模式仍受每个 IQ 的总量、入队端口和重放队列限制。PRF 的 Dynamic 默认值见 `BaseO3CPU.py:435` 和 `free_list.cc:168–206`。
+
+缓存和翻译按同核两线程能否竞争条目归类。Classic 缓存见 `configs/example/idealkmhv3.py:137–189`、`configs/common/CacheConfig.py:245–342`，ITB、DTB 和可选 STB 见 `src/arch/riscv/RiscvMMU.py:51–65`。L1D 的 16 个 MSHR 共用，`src/mem/cache/mshr_queue.hh:237–257` 中的分类区分需求请求和指令预取，未按线程分配。MSHR 只跟踪缓存未命中等在途请求，不能覆盖 AMD 表中 Memory Request Buffers 可能包含的所有结构。SBuffer 也只用于对比写合并和占用限制。
+
 ## ROB、LQ、SQ 的借用究竟增加多少
 
 假设 T0 申请资源，T1 是可能让出预留的线程，称为 donor。设队列总量为 `C`，两线程已用量为 `u0`、`u1`。当前 SMT2 的 `DynamicBorrowing` 等价于下面的分配边界，交换线程编号后仍成立。
