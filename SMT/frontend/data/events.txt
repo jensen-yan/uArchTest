@@ -1,0 +1,26 @@
+perf version 6.8.12
+perf list --details
+
+ex_ret_near_ret
+default_core/event=0xc8/
+
+ex_ret_near_ret_mispred
+default_core/event=0xc9/
+
+ex_ret_brn
+default_core/event=0xc2/
+
+ex_ret_brn_misp
+default_core/event=0xc3/
+
+ex_ret_brn_tkn
+default_core/event=0xc4/
+
+bp_l1_tlb_miss_l2_tlb_hit
+default_core/event=0x84/
+
+bp_l1_tlb_miss_l2_tlb_miss.all
+default_core/event=0x85,umask=0xf/
+
+bp_l1_tlb_fetch_hit.if4k
+default_core/event=0x94,umask=0x1/

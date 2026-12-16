@@ -1,0 +1,9 @@
+test,model,curves,clean,majority,median,observations,disagree
+long,period4,20,19,20,20,872,1
+long,period5,20,0,0,0,872,321
+long,six,20,0,0,0,872,369
+long,fixed,20,4,4,4,872,225
+nop,position,20,5,8,8,680,99
+nop,count_nop,20,2,4,4,680,131
+nop,skip,20,15,16,16,680,35
+nop,fixed,20,0,0,0,680,303

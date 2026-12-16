@@ -1,0 +1,74 @@
+{
+  "accepted": 776,
+  "attempts": 1007,
+  "min_median_max": {
+    "active_peer_cpu_over_observation": [
+      0.9987868601452066,
+      0.9999509823560785,
+      1.0012457207618566
+    ],
+    "dram_fills_per_pair": [
+      1.99859619140625,
+      2.000030517578125,
+      2.00018310546875
+    ],
+    "ghz": [
+      3.4551667238268022,
+      3.666550246020738,
+      3.6847460054892758
+    ],
+    "insns_excess": [
+      264,
+      289.0,
+      321
+    ],
+    "ns_per_pair": [
+      124.19223022460938,
+      137.5205535888672,
+      275.8388366699219
+    ],
+    "settled_to_target_ms": [
+      3.622333,
+      4.9120615,
+      6.892087
+    ],
+    "sleep_peer_busy_ns": [
+      0,
+      0.0,
+      0
+    ]
+  },
+  "peer_states": {
+    "A": 1176,
+    "S": 1152
+  },
+  "phases": 2328,
+  "physical_cores": {
+    "96": 102,
+    "97": 126,
+    "98": 76,
+    "99": 98,
+    "100": 132,
+    "101": 112,
+    "102": 130
+  },
+  "reasons": {
+    "cpu_busy": 5,
+    "frequency": 1,
+    "peer_busy": 51,
+    "peer_switch": 11,
+    "sibling_not_idle": 80,
+    "target_switch_or_fault": 28,
+    "unpaired": 81
+  },
+  "rejected": 231,
+  "reversed_pairs": 388,
+  "sha256": {
+    "host.json": "5b0ee9c191f8df839b2402b084168ca4f0403bbb878504def1651f2d54468ba8",
+    "objdump.txt.gz": "1c81d68b2db07f561ab8e0bb690a11aeb82229fdc244e36f637a45bd3434ac76",
+    "samples.jsonl.gz": "723c3000aecb974417ac1bac6a75b9ea163608a6d43206f25e372c728ed3c3bc"
+  },
+  "threshold_ns": 185,
+  "threshold_sensitive_170_to_200": 1,
+  "verified_loops": 194
+}

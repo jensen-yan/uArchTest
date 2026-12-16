@@ -1,0 +1,33 @@
+{
+  "launched": 2365,
+  "accepted": 1024,
+  "rejected": 1341,
+  "configs": 128,
+  "pairs": 512,
+  "rejection_tags": {
+    "cpu_busy": 224,
+    "peer_cycles": 24,
+    "peer_switch": 116,
+    "peer_window": 3,
+    "sibling_busy": 375,
+    "switch": 278,
+    "unpaired": 528
+  },
+  "observed_cores": [
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    89,
+    90,
+    91,
+    92,
+    94,
+    95
+  ],
+  "raw_sha256": "7561c4288ca7931c1c6b8718f5c11cdce42f64aeefceafdbb95c921f5d3ef849"
+}

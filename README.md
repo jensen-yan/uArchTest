@@ -16,6 +16,8 @@ memory, clock, and coherency behavior.
 - `InstructionRate`: ISA instruction throughput and latency tests.
 - `CoreClockChecker`: per-core clock and optional MSR/RAPL power checks.
 - `CoherencyLatency`: pthread-based core-to-core cache-line handoff latency.
+- [`SMT`](SMT/README.md): Zen 4 sibling-thread resource sharing, dispatch and
+  scheduling probes, with a [Zen 4 / Zen 5 / XS comparison table](SMT/docs/matrix.md) and archived results.
 
 ## Prerequisites
 

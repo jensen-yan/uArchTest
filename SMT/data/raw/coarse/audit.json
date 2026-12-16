@@ -1,0 +1,38 @@
+{
+  "plan": "coarse",
+  "host": "node037.bosccluster.com",
+  "started": "2026-12-15T04:21:04.723578+00:00",
+  "last": "2026-12-15T04:41:03.609158+00:00",
+  "cases": 2065,
+  "repeats": 4,
+  "expected": 8260,
+  "accepted": 8260,
+  "attempts": 8780,
+  "reject_flags": {
+    "sibling": 205,
+    "busy": 177,
+    "a_switch": 81,
+    "b_switch": 54,
+    "sibling_ticks": 77,
+    "a_freq": 3,
+    "b_freq": 1
+  },
+  "target_cores": 95,
+  "llcs": 12,
+  "same_core_swaps": 3633,
+  "swap_pairs": 4130,
+  "ghz_min_med_max": [
+    3.26749,
+    3.62923,
+    3.6601
+  ],
+  "sha256": {
+    "build/probe": "3acf31196bbb7df2c6ccb02ca22f132cf653e7ab62277c7e12adc4a81f40de23",
+    "native/generate.py": "2ec372677e0a7f264dbfde7cc686dbddf1a2fef294fd3635f741557d301962e7",
+    "native/probe.c": "eb9794263cdb6117051d6c78efc17b62fc9ee819fe3963d923fbe9f1a8c8a3c4"
+  },
+  "archive_sha256": {
+    "manifest.json.gz": "1efffe85240f74e375546d82abf17e6067efcee9074aff0d39e02bb675e22a75",
+    "samples.jsonl.gz": "529581ef41fe5fe17bd2fbba1ad8628616845897d13f84715723a929ba470c14"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "batch": "fairness",
+  "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+  "original_binary_sha256": "c27eb8ce58ac446b5fc1cc18654aa92f1a4a994deace79d508e1a49876394360",
+  "binary_sha256": "500999f5b308dc819d9e2c54c4a1148f5df4bbe98fda9dfbd44b5d96f0726699",
+  "cases": 10,
+  "tables": {
+    "summary": {
+      "rows": 10,
+      "changed": 0,
+      "first": [],
+      "original_sha256": "d1a914f1b950d113f9406b375ad1582679583dec4d0a1c1b06c3566379a062da",
+      "rerun_sha256": "d1a914f1b950d113f9406b375ad1582679583dec4d0a1c1b06c3566379a062da"
+    },
+    "arbitration": {
+      "rows": 30,
+      "changed": 0,
+      "first": [],
+      "original_sha256": "313973f2a8df9d40d3ea133c2899721800f4bb3a5ab5dec74f96f9dfa52f27e3",
+      "rerun_sha256": "313973f2a8df9d40d3ea133c2899721800f4bb3a5ab5dec74f96f9dfa52f27e3"
+    },
+    "examples": {
+      "rows": 17,
+      "changed": 0,
+      "first": [],
+      "original_sha256": "2ace213cbaa5972965fbbbb05ddfebf4a5f87845d60b9f23966b230912fada54",
+      "rerun_sha256": "2ace213cbaa5972965fbbbb05ddfebf4a5f87845d60b9f23966b230912fada54"
+    }
+  },
+  "elf_file_symbol_check": {
+    "loop-0.elf": {
+      "rerun_sha256": "bd8fc84999ddf2486d7d15a4d8b486c394845bb7357ff55ed4b2756a64737aa3",
+      "restored_sha256": "65013d7b312549dbb74613fdab699bbd38339d12d724ff9255b8270dd7624b5f",
+      "file_symbol_offset": 4705
+    },
+    "loop-64.elf": {
+      "rerun_sha256": "599756db3b68a2d144bb30761c1bbcf86bf69e560a8e999ad08c60cad901781a",
+      "restored_sha256": "2fbf50d54eb19786c01a628d0afc4a810d6576c1cc71dde63bf6dc8bf9de4858",
+      "file_symbol_offset": 4705
+    }
+  }
+}

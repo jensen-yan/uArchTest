@@ -1,0 +1,33 @@
+--- a/src/cpu/o3/commit.cc
++++ b/src/cpu/o3/commit.cc
+@@ -2844,6 +2844,22 @@
+                 smtBorrowPriority(info[1]) < smtBorrowPriority(info[0])));
+         }
+     }
++    if (debug::ROB && numThreads == 2 && !rob->isHybrid()) {
++        unsigned n[2], valid[2] = {}, enabled[2];
++        for (unsigned t = 0; t < 2; ++t) {
++            n[t] = t ? std::min<unsigned>(fixedbuffer[t].size(), renameWidth) : window;
++            enabled[t] = commitStatus[t] != ROBSquashing && commitStatus[t] != TrapPending;
++            for (unsigned j = 0; j < n[t]; ++j)
++                valid[t] += !fixedbuffer[t][j].inst->isSquashed();
++        }
++        const auto &info = robInfoFromIEW->iewInfo;
++        DPRINTF(ROB, "XSREQ %u %u %u %u %u %u %u %u %u %u %u %u %u\n",
++                rob->getThreadEntries(0), rob->getThreadEntries(1),
++                n[0], n[1], valid[0], valid[1], enabled[0], enabled[1],
++                unsigned(borrowingDonorCycles[0] != 0), unsigned(borrowingDonorCycles[1] != 0),
++                unsigned(robTurn), unsigned(smtBorrowPriority(info[1]) < smtBorrowPriority(info[0])),
++                unsigned(smtBorrowPriority(info[1]) == smtBorrowPriority(info[0])));
++    }
+     if (primary_tid == InvalidThreadID) {
+         DPRINTF(Commit, "No instructions from Rename stage.\n");
+         return;
+@@ -2895,6 +2911,7 @@
+             continue;
+         }
+ 
++        DPRINTF(ROB, "XSGRANT %u\n", unsigned(tid));
+         if (rob->isHybrid()) {
+             assert(tid == 0 && insts_to_process == hybrid_window);
+             assert(commitStatus[tid] != ROBSquashing &&

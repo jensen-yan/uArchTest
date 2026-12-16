@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMT 结构对比 · Zen 4 / Zen 5 / 香山</title>
+<style>
+:root{--ink:#172e40;--sub:#475d6c;--rule:#d8e2e5;--green:#076f65;--amber:#a34c1b;--blue:#3767a0;--pale:#ecf5f3;--bg:#f4f7f8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.7 system-ui,"Source Han Sans CN","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,nav,footer{width:min(1392px,94%);margin:auto}header{background:#122e40;color:white}nav,.flex,.controls,.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{padding:13px 0;gap:24px}nav b{margin-right:auto;letter-spacing:1px}a{color:var(--green);text-underline-offset:4px}nav a{color:#e0eeee;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.025em}h1{font-size:clamp(28px,3.2vw,48px);margin:10px 0 16px}h2{font-size:27px}h3{font-size:19px}p+p{margin-top:10px}small,.muted,.note,figcaption{font-size:13px;color:var(--sub)}.kicker{font:700 13px ui-monospace,monospace;letter-spacing:1.6px;color:var(--green)}.intro{padding:34px 0 22px}.intro p{font-size:17px;max-width:1000px}
+button,select,input{font:inherit;font-size:14px;color:inherit;border:1px solid #b8ccd1;border-radius:7px;background:white;padding:6px 12px;cursor:pointer}select{font-weight:600}input{cursor:text;min-width:0;width:206px}button:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.legend{font-size:14px;gap:9px;margin:12px 0}.tag,.note strong,.key{display:inline-block;font-size:12px;line-height:1.6;font-weight:650;padding:1px 6px;border-radius:4px;background:#def3ee;color:#086155;vertical-align:1px}.tag[data-tag="外测"],.tag[data-tag="AMD 演讲"]{color:#275380;background:#e6eef9}.tag[data-tag="截图"]{background:#f1eafa;color:#764597}.tag[data-tag="推算"],.note strong{color:#8b4616;background:#fff0d9}
+.sectionHead{margin:33px 0 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.sectionHead small{margin-left:auto}.controls{gap:7px;position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--rule)}.controls output{margin-left:auto;font-size:14px}.controls a{padding:4px 6px;font-weight:650;font-size:14px}.controls a:first-of-type{margin-left:5px}
+section{scroll-margin-top:75px}table{width:100%;border-spacing:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:white;table-layout:fixed;font-size:14px}td,th{padding:14px 15px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th{font-weight:700}thead{background:var(--ink);color:white}thead th:first-child{width:14%}thead th:nth-child(2),thead th:nth-child(3){width:24%}td+td,th+td{border-left:1px solid #eef2f4}tbody th{color:#153d55}tbody+tbody tr:first-child>*{border-top:1px solid #cddade}tbody:hover tr:first-child{background:#fbfdfc}.note{padding:8px 15px 10px 14%;background:#f7fafa}.note strong{margin:0 4px}.note:before{content:"↳";color:var(--green);margin-right:5px}details{margin:20px 0;background:white;border:1px solid var(--rule);border-radius:10px;padding:14px 20px}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}footer{padding:25px 0 50px}footer p{margin:12px 0}.back{float:right}#empty{padding:20px} [hidden]{display:none!important}
+@media(max-width:1060px){.controls{position:static}section{scroll-margin-top:12px}.walk a,td,th{padding:12px}.walk strong{font-size:17px}.feature,.panel{gap:16px;padding:18px}}
+@media(max-width:840px){.walk,.feature,.panel,.reading{grid-template-columns:1fr}.walk a+a{border-left:0}.walk a{padding:14px 18px}.intro p{font-size:16px}nav{gap:12px}nav b{width:100%}.chart{padding:13px}.sectionHead small{margin-left:0}.controls input{width:100%}table,tbody,tr,td,th{display:block}thead{display:none}tbody th{background:var(--ink);color:white;font-size:16px}td:not(.note){display:block;border-bottom:1px solid #e6edef}td:not(.note):before{content:attr(data-label);display:block;color:var(--sub);font-size:13px;font-weight:650}.note{padding:12px}.bar{grid-template-columns:78px 1fr 51px;gap:6px}.reading{gap:10px}.feature,.panel{padding:14px}h2{font-size:23px}}
+@media print{body{background:white;font-size:10pt}main,footer{width:100%}header,.controls,.back,button{display:none}.sectionHead{break-after:avoid}tbody,.feature,.panel,.walk,.reading{break-inside:avoid}table{font-size:9pt}td,th{padding:6px}.note{font-size:8pt;padding:4px}*{print-color-adjust:exact}a{text-decoration:none;color:inherit}thead{display:table-header-group}table{display:table}tbody{display:table-row-group}tr{display:table-row}td:not(.note),td,th{display:table-cell}td:not(.note):before{content:none}}
+.intro{padding:22px 0 0}.intro h1{font-size:clamp(24px,2.7vw,38px);margin:0 0 8px}.intro p{font-size:15px}
+.sectionHead{margin:15px 0 10px}.sectionHead h2{font-size:21px}
+.controls{padding:8px 0}.controls input[type=checkbox]{width:auto;accent-color:var(--green)}
+.controls label{white-space:nowrap;font-size:14px}#matrix{scroll-margin-top:8px}
+body:not(.notes) tr.evidence{display:none}td,th{padding:11px 14px}
+
+</style>
+<header id="top"><nav><b>uArchTest　/　SMT</b><a href="experiments.html">实验图解</a><a href="docs/matrix.md">Markdown 表格</a><a href="docs/sources.md">资料与版本</a></nav></header>
+<main id="matrix">
+<div class="intro"><h1>Zen 4、Zen 5 与香山的 SMT 结构对比</h1>
+<p>AMD 两列默认取自优化手册。XS-GEM5 为普通 SMT2 模型，香山 RTL 尚未实现 SMT，仅列单线程参数。窗口 N 表示首次持续变慢的填充条数，默认按单跑 → 同核 PAUSE 排列。</p></div>
+<div class="legend"><span class="tag">实测</span> 本机 EPYC 9684X <span class="tag" data-tag="外测">外测</span> 第三方不同机型 <span class="tag" data-tag="截图">截图</span> 同事 EPYC 9T25，未复跑 <span class="tag" data-tag="推算">推算</span> 算术参照</div>
+<div class="controls"><input id="query" type="search" placeholder="搜索 ROB、ITLB、4+4…" aria-label="搜索部件和证据">
+<button data-f="" aria-pressed="true">全部</button><button data-f="实测">本机实测</button><button data-f="外测">公开外测</button><button data-f="截图">同事截图</button><button data-f="待定">待定问题</button>
+<a href="#front">前端</a><a href="#mid">Midcore</a><a href="#lsu">LSU</a><label><input id="notes" type="checkbox"> 展开依据与待定项</label><output id="count" aria-live="polite"></output><button id="reset">重置</button></div>
+<div id="empty" hidden>没有匹配项，请更换关键词或重置筛选。</div>
+<section id="front"><div class="sectionHead"><span class="kicker">01</span><h2>前端 · 预测、翻译与解码</h2><small>取指 → Decoder 或 Op Cache → Op Queue</small></div>
+<table><thead><tr><th scope="col">部件</th><th scope="col">Zen 4</th><th scope="col">Zen 5</th><th scope="col">XS-GEM5 · SMT2</th><th scope="col">香山 · RTL</th></tr></thead>
+<tbody data-filter="实测 待定"><tr><th scope="row">BPU 与取指仲裁</th>
+<td data-label="Zen 4"><span class="tag" data-tag="实测">实测</span> 两条热 JMP 链各约 0.50 taken/拍。需求不对称时一路可超过一半。BPU 是否逐拍轮转待定</td>
+<td data-label="Zen 5"><span class="tag" data-tag="AMD 演讲">AMD 演讲</span> 2-taken、双路 32 B 取指，明确每线程绑定一条解码管线</td>
+<td data-label="XS-GEM5 · SMT2">每拍最多预测两个 TID，各启动一个取指目标。预测表按理想双读建模</td>
+<td data-label="香山 · RTL">尚未实现 SMT</td>
+</tr><tr class="evidence"><td class="note" colspan="5"><a href="frontend/README.md">热链对照</a>。<strong>待定</strong> 预测一条路径上的两个 taken、同时预测两条路径、同时读取两个线程的取指目标是三个问题。退休速率不能定位是哪一级选了 TID。</td></tr></tbody>
+<tbody data-filter="实测 待定"><tr><th scope="row">代码布局与供给</th>
+<td data-label="Zen 4"><span class="tag" data-tag="实测">实测</span> 热跳转段跨 64 B 行时，Op Cache 命中事件数增加，吞吐下降。仅跨行内 32 B 中点未见该损失</td>
+<td data-label="Zen 5">暂无同条件数据</td>
+<td data-label="XS-GEM5 · SMT2">无对应的 x86 Op Cache 路径</td>
+<td data-label="香山 · RTL">尚未实现 SMT</td>
+</tr><tr class="evidence"><td class="note" colspan="5"><a href="frontend_delivery/README.md">同页平移</a>。<strong>待定</strong> 原 32 B 步长混入了跨行。计数不能确定物理条目数或仲裁位置。</td></tr></tbody>
+<tbody data-filter="外测 待定"><tr><th scope="row">分支目标 BTB</th>
+<td data-label="Zen 4">L1 1536，L2 7680。间接目标表 3072。<span class="tag" data-tag="外测">外测</span> 8 B 间距时 L1 可追踪 3072 个目标，L2 测得约 8192</td>
+<td data-label="Zen 5">L1 16K，L2 8K。间接目标表 3072</td>
+<td data-label="XS-GEM5 · SMT2">uBTB 64，双活各 32。多张预测表启用 TID 分区</td>
+<td data-label="香山 · RTL">uBTB 32，主 BTB 8192 项、4 路</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.22–23 / 27–28。<strong>待定</strong> Zen 4 外测与手册的 L2 数字不同，线程隔离也未核实。XS 各级与 AMD 无一一对应关系。</td></tr></tbody>
+<tbody data-filter="实测 外测 截图 待定"><tr><th scope="row">每拍 taken</th>
+<td data-label="Zen 4">特定 BTB 配对可预测两次取指。<span class="tag" data-tag="实测">实测</span> 16 B 间隔 Jcc 单跑 0.992，双跑每路 0.496，合计约 0.993 条/拍</td>
+<td data-label="Zen 5">AMD 演讲给出每拍 2 次 taken 预测。<span class="tag" data-tag="外测">外测</span> Strix Point 短跳转可超 1 条/拍。<span class="tag" data-tag="截图">截图</span> 双活关闭 2-taken</td>
+<td data-label="XS-GEM5 · SMT2">双线程可同拍预测、取目标。PairTAGE 和 twoTaken 关闭</td>
+<td data-label="香山 · RTL">FetchPorts 2，MaxPredictionNum 1</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.22 / 27。<a href="frontend/README.md">短链</a>另测 38 组，单线程最高 0.999851。<strong>待定</strong> 缺少本机单线程超过 1 的基线，不能验证 SMT 关闭机制。预测和退休是不同计数点。</td></tr></tbody>
+<tbody data-filter="实测 截图"><tr><th scope="row">返回栈 RAS</th>
+<td data-label="Zen 4">每线程 32 项。<span class="tag" data-tag="实测">实测</span> 对侧持续嵌套 48 层，目标 32 → 33 层时每圈误预测约 0.001 → 1.001</td>
+<td data-label="Zen 5">每线程 52 项。<span class="tag" data-tag="截图">截图</span> RAS ×2</td>
+<td data-label="XS-GEM5 · SMT2">每线程提交栈 16、在途队列 32</td>
+<td data-label="香山 · RTL">提交栈 16、推测队列 32</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.22 / 28。<a href="frontend/README.md">对侧保持 32 层和连续调用对照</a>均支持每路独立深度。不能据此辨认物理阵列份数。两种 XS 结构不能相加成 48 层。</td></tr></tbody>
+<tbody data-filter=""><tr><th scope="row">预测失败代价</th>
+<td data-label="Zen 4">11–18 拍，常见 13</td>
+<td data-label="Zen 5">12–18 拍，常见 15</td>
+<td data-label="XS-GEM5 · SMT2">取决于检测、重定向和重新供给路径</td>
+<td data-label="香山 · RTL">未核统一代价</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.21 / 26。手册给出一般范围。本机没有单独测 SMT 增量。</td></tr></tbody>
+<tbody data-filter=""><tr><th scope="row">取指窗口跟踪</th>
+<td data-label="Zen 4">FIFO 96，SMT 48</td>
+<td data-label="Zen 5">FIFO 128，SMT 64</td>
+<td data-label="XS-GEM5 · SMT2">FTQ 共 64，双活各 32</td>
+<td data-label="香山 · RTL">FTQ 64，Resolve Queue 16</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.24 / 30。AMD 从取指跟到退休，一条缓存行可能需要多项。XS 按预测块记录，条目含义不同。</td></tr></tbody>
+<tbody data-filter=""><tr><th scope="row">L1 I-cache</th>
+<td data-label="Zen 4">竞争共享。32 KiB、8 路，32 B/拍</td>
+<td data-label="Zen 5">竞争共享。32 KiB、8 路，最多 2 × 32 B/拍</td>
+<td data-label="XS-GEM5 · SMT2">Classic 64 KiB，4 个 tag 读口</td>
+<td data-label="香山 · RTL">256 组 × 4 路 × 64 B，64 KiB</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.17 / 19、33。取指字节上限与解码条数不同。XS 的理想双读配置不代表 RTL 端口能力。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">ITLB</th>
+<td data-label="Zen 4">竞争共享。L1 全相联 64，L2 512 项、8 路。<span class="tag" data-tag="实测">实测</span> 对侧空闲、16、32 页时，本路分别到 65、49、33 页明显失误</td>
+<td data-label="Zen 5">竞争共享。L1 全相联 64，L2 2048 项、8 路。<span class="tag" data-tag="截图">截图</span> 64 项共享</td>
+<td data-label="XS-GEM5 · SMT2">共用 L1 ITB 48 项，需实际启用翻译</td>
+<td data-label="香山 · RTL">ITLB 48 路，取指翻译口 1</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.20 / 24。<a href="frontend/README.md">每页一个跳转站点</a>，门槛是 0.01 次 L1 miss/站点。对侧 64 页时本路仍到 12 页才越线。<strong>待定</strong> 替换算法和偏置。</td></tr></tbody>
+<tbody data-filter=""><tr><th scope="row">指令字节队列 IBQ</th>
+<td data-label="Zen 4">24 × 16 B，SMT 每路专用 12 项</td>
+<td data-label="Zen 5">每条解码管线 20 项，每项 16 B</td>
+<td data-label="XS-GEM5 · SMT2">FetchQueue 与 IBQ 单位不同</td>
+<td data-label="香山 · RTL">IBuffer 48 项，存放指令</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.26 / 33。IBQ 在解码前，不能与解码后的 Op Queue 合并计算。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">Decoder 解码</th>
+<td data-label="Zen 4">最多 4 条/拍。<span class="tag" data-tag="实测">实测</span> 同为解码器供给时两路 1.969 + 1.973 条 XOR/拍</td>
+<td data-label="Zen 5">单线程最多 4 条/拍。双活各绑定一条管线，4 + 4。<span class="tag" data-tag="截图">截图</span> 称为 MITE 4+4</td>
+<td data-label="XS-GEM5 · SMT2">Decode 每路最多 5，允许 5 + 5</td>
+<td data-label="香山 · RTL">DecodeWidth 8</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.26 / 33。<a href="decode/README.md">固定 1488 条 XOR，只改布局</a>。本机单跑解码器供给 3.935 条/拍。<strong>待定</strong> 两路都走 Decoder 时，能否在同拍各解一部分仍未知。同事的 MITE 是截图用语。</td></tr></tbody>
+<tbody data-filter="实测 待定"><tr><th scope="row">Op Cache</th>
+<td data-label="Zen 4">竞争共享。64 组 × 12 路，每项最多 9 macro-op，共 6.75K，最多 9 macro-op/拍。<span class="tag" data-tag="实测">实测</span> 单跑 5.964 条 XOR/拍</td>
+<td data-label="Zen 5">竞争共享。64 组 × 16 路，每项最多 6 条指令或融合指令，共 6K，最多 12 条/拍</td>
+<td data-label="XS-GEM5 · SMT2">未见同口径 x86 解码旁路</td>
+<td data-label="香山 · RTL">未作对应</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.26–27 / 34。<a href="decode/README.md">对侧换成 Op Cache</a>，目标仍由 Decoder 供给，从 1.969 增至 2.983，另一侧 2.988。两代容量单位不同。<strong>待定</strong> Op Cache 条目竞争与输出通路按 TID 分配要分开看。</td></tr></tbody>
+<tbody data-filter="待定"><tr><th scope="row">Op Queue</th>
+<td data-label="Zen 4">静态分区</td>
+<td data-label="Zen 5">静态分区</td>
+<td data-label="XS-GEM5 · SMT2">未作等价映射</td>
+<td data-label="香山 · RTL">未作等价映射</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.45 / 60。<strong>待定</strong> 每线程深度、分配粒度和释放点。上面的混跑结果显示供给与分发可错开，无法定位缓冲深度。</td></tr></tbody></table></section>
+<section id="mid"><div class="sectionHead"><span class="kicker">02</span><h2>Midcore · 重命名、分发、执行与退休</h2><small>分配 PRF 和 ROB → 进入调度器 → 就绪发射 → 顺序退休</small></div>
+<table><thead><tr><th scope="col">部件</th><th scope="col">Zen 4</th><th scope="col">Zen 5</th><th scope="col">XS-GEM5 · SMT2</th><th scope="col">香山 · RTL</th></tr></thead>
+<tbody data-filter="实测 外测 截图 待定"><tr><th scope="row">Rename 重命名</th>
+<td data-label="Zen 4"><span class="tag" data-tag="外测">外测</span> 整核 6 宽。<span class="tag" data-tag="实测">实测</span> T1 跑 PAUSE 时，T0 完成 3.701 条普通整数 ADD/拍，排除双活时恒限 3 条的解释</td>
+<td data-label="Zen 5">AMD 演讲给出整数 8 宽。<span class="tag" data-tag="外测">外测</span> 部分清零和 MOV 需双线程才满速。<span class="tag" data-tag="截图">截图</span> 与 Dispatch 一起描述为 4+4 保活轮询，无 ICount</td>
+<td data-label="XS-GEM5 · SMT2">Rename 每路最多 5，各级根据占用和停顿独立排序</td>
+<td data-label="香山 · RTL">RenameWidth 8，快照数 4</td>
+</tr><tr class="evidence"><td class="note" colspan="5"><a href="data/summary/rates.csv">ADD 吞吐</a>约束持续带宽，无法定位 RAT 端口。<a href="docs/xs-model.md">XS 选择逻辑</a>。<strong>待定</strong> AMD 是否使用在途指令数打分。Decoder 绑定、Rename 准入和分发是三个不同问题。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">Dispatch 分发</th>
+<td data-label="Zen 4">竞争共享。最多 6 macro-op/拍。<span class="tag" data-tag="实测">实测</span> XOR 单跑 5.907，双跑每路 2.973 op/拍，强烈支持按拍选一路整批分发</td>
+<td data-label="Zen 5">竞争共享。最多 8 macro-op/拍。<span class="tag" data-tag="截图">截图</span> 同事报告 Rename/Dispatch 4+4 保活轮询。优先按双 hart 同拍推进理解</td>
+<td data-label="XS-GEM5 · SMT2">直接派发每路最多 5，可 5 + 5</td>
+<td data-label="香山 · RTL">单线程 RenameWidth 8</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.33 / 39、42。<a href="data/summary/widths.csv">分发阈值</a>显示本路 49.74% 的拍有分发，49.21% 的拍至少发 6 个。排除固定 3+3。<strong>待定</strong> Zen 4 能否偶尔混发，Zen 5 的 4+4 在单边受阻时能否转移。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">平局与保活</th>
+<td data-label="Zen 4"><span class="tag" data-tag="实测">实测</span> XOR 同构平均连续分发 1.13 拍，混合流 1.33 拍。对侧 PAUSE 时目标 5.589，串行 ADD 时 4.429</td>
+<td data-label="Zen 5"><span class="tag" data-tag="截图">截图</span> 平局 50.00% ± 0.02%，推断硬件翻转位</td>
+<td data-label="XS-GEM5 · SMT2">Fetch 选目标可轮转。Decode、Rename、IEW、ROB 同分 T0 先，另一线程仍可前进</td>
+<td data-label="香山 · RTL">尚无双线程仲裁</td>
+</tr><tr class="evidence"><td class="note" colspan="5"><a href="docs/dispatch.md">连续分发</a>和<a href="dispatch_duty/README.md">相近活跃比例对照</a>。对侧约 34% 的拍有分发，换串行 ADD 或 LFENCE，目标分别 3.992 或 3.000。<strong>待定</strong> 看不到双方请求同时可发的拍，无法锁定平局算法。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">ROB 退休队列</th>
+<td data-label="Zen 4">静态分区。单线程 320，双活每路 160。<span class="tag" data-tag="实测">实测</span> 混合填充 N 为 318 → 158，异核为 318</td>
+<td data-label="Zen 5">静态分区。448 → 每路 224。<span class="tag" data-tag="截图">截图</span> ROB 218，称半切</td>
+<td data-label="XS-GEM5 · SMT2">未压缩 352。对侧低占用时常规上限 280，降低预留后 288</td>
+<td data-label="香山 · RTL">压缩 ROB 160，RAB 352</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.33–34 / 42。<a href="docs/rob.md">两种混排、16 条曲线 × 8 轮</a>全部复现。<a href="data/summary/rob_tail_cuts.csv">尾部对照</a>显示令牌等待可先出现。<strong>待定</strong> 218 的判据未知，不能用 224−218 反推固定开销。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">活跃与睡眠</th>
+<td data-label="Zen 4"><span class="tag" data-tag="实测">实测</span> N=200，PAUSE → 睡眠 → PAUSE，237.7 → 136.1 → 238.5 ns/圈</td>
+<td data-label="Zen 5"><span class="tag" data-tag="截图">截图</span> PAUSE 不回收配额，未提供逐资源切换曲线</td>
+<td data-label="XS-GEM5 · SMT2">无 x86 PAUSE 专用判断。队头停顿可影响预留</td>
+<td data-label="香山 · RTL">尚无双线程状态转换</td>
+</tr><tr class="evidence"><td class="note" colspan="5"><a href="activation/README.md">同一进程、同一对核往返</a>。N 是填充指令条数。确认对侧状态后等 3.65–6.81 ms 才计时，仅比较稳态。<strong>待定</strong> 硬件认定单活的条件和切换时延。</td></tr></tbody>
+<tbody data-filter="实测 外测 待定"><tr><th scope="row">提交与合并</th>
+<td data-label="Zen 4">每拍最多退休 8 项。<span class="tag" data-tag="实测">实测</span> MOV 的 N 为 632 → 313，NOP 为 1264 → 628。<span class="tag" data-tag="外测">外测</span> NOP 窗口约 1265</td>
+<td data-label="Zen 5">每拍最多退休 8 项。两代都允许相邻指令共用退休项</td>
+<td data-label="XS-GEM5 · SMT2">每个活跃线程最多 8 组，瞬时可达 8 + 8，上游持续供给有限</td>
+<td data-label="香山 · RTL">CommitWidth、RobCommitWidth、RabCommitWidth 均为 8</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.34 / 42。<a href="docs/resources.md">不同填充</a>中 NOP 步长为 4。<strong>待定</strong> AMD 两线程同拍如何提交。N 变大不能直接换算合并比例。</td></tr></tbody>
+<tbody data-filter="实测 外测 截图 待定"><tr><th scope="row">整数 PRF</th>
+<td data-label="Zen 4">水位限制。224 个，每路映射或临时占用最多 38。<span class="tag" data-tag="外测">外测</span> 可容纳 202 个整数加法结果。<span class="tag" data-tag="实测">实测</span> 独立 LEA 的 N 为 197 → 157</td>
+<td data-label="Zen 5">水位限制。240 个，每路最多映射或临时占用 40。<span class="tag" data-tag="截图">截图</span> PRF、IQ、LQ 合称 70%–90%</td>
+<td data-label="XS-GEM5 · SMT2">224，Dynamic 共用空闲表</td>
+<td data-label="香山 · RTL">224，4 个 bank</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.34 / 42。<a href="docs/resources.md">对侧 LEA 突发</a>从 0 增至 96，本路粗扫 160 → 108。<strong>待定</strong> 双活低压力时也可能先撞 ROB，无法据此算出整数水位。</td></tr></tbody>
+<tbody data-filter="实测 外测 截图 待定"><tr><th scope="row">标志与 Mask</th>
+<td data-label="Zen 4">标志另有约 108 个空闲寄存器。<span class="tag" data-tag="外测">外测</span> Mask 约 52 次重命名。<span class="tag" data-tag="实测">实测</span> KADDW 双方自异或 N 为睡眠 59、忙等 35，双方普通写满后为 47、29</td>
+<td data-label="Zen 5">标志可重命名余量 192。<span class="tag" data-tag="截图">截图</span> Mask PRF 静态半切</td>
+<td data-label="XS-GEM5 · SMT2">RISC-V 向量掩码与 x86 K 寄存器分开理解</td>
+<td data-label="香山 · RTL">v0Preg 22，vlPreg 32</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.34 / 42 仅给 flags 数。<a href="activation_limits/README.md">K 寄存器初始化</a>仅改 T1 也会改变睡眠读数。<strong>待定</strong> K 寄存器总量、半切和清零处理。</td></tr></tbody>
+<tbody data-filter="实测 外测 待定"><tr><th scope="row">浮点与向量 PRF</th>
+<td data-label="Zen 4">水位限制。<span class="tag" data-tag="实测">实测</span> T0 普通写 0 → 32 个 ZMM 后，VPADDQ 的 N 在忙等时 137 → 107，睡眠时 185 → 155</td>
+<td data-label="Zen 5">水位限制。AMD 演讲列 384 项。<span class="tag" data-tag="外测">外测</span> Strix Point 单用 YMM 约 380 个在途写，单用 ZMM 约 234 个</td>
+<td data-label="XS-GEM5 · SMT2">浮点 256，Dynamic。向量另计</td>
+<td data-label="香山 · RTL">浮点 256，vfPreg 128，VLEN 128 位</td>
+</tr><tr class="evidence"><td class="note" colspan="5"><a href="activation_limits/dose_data/edges.csv">写入数量对照</a>。移动版的在途写数量不能直接移用到 EPYC。<strong>待定</strong> 6 条一阶的变化有分组和初始映射影响。</td></tr></tbody>
+<tbody data-filter="实测 外测 待定"><tr><th scope="row">整数调度器 IQ</th>
+<td data-label="Zen 4">水位限制。4 个调度器，各最多接收 2 macro-op/拍。<span class="tag" data-tag="实测">实测</span> 等待冷读结果的 LEA，单跑、对侧 PAUSE、ADD、IMUL 时 N 为 92、77、68、25</td>
+<td data-label="Zen 5">水位限制。ALU、AGU 分开，合计最多接收 8 macro-op/拍。<span class="tag" data-tag="外测">外测</span> 报道 ALU 88、AGU 58 项</td>
+<td data-label="XS-GEM5 · SMT2">整数 3 × 18 + 3 × 20 项，Dynamic</td>
+<td data-label="香山 · RTL">IssueQueueSize 默认字段 20，具体队列另配</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.33 / 41。<a href="data/summary/dense_cuts.csv">细扫</a>中，对侧 IMUL 时依赖 MOV+ADD 和 IMUL 的 N 分别为 56 和 7。<strong>待定</strong> 分配路径与各队列的精确水位。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">发射年龄</th>
+<td data-label="Zen 4">等待较久的指令会及时获得服务。<span class="tag" data-tag="实测">实测</span> 前置依赖读从 0 增至 3 次，乘法额外代价 11.901 → 7.932 → 3.966 → 0.008 拍</td>
+<td data-label="Zen 5">AMD 演讲确认使用年龄矩阵。<span class="tag" data-tag="截图">截图</span> Oldest-First，老指令 +0.000 拍</td>
+<td data-label="XS-GEM5 · SMT2">每个端口从各自就绪候选按 ageCtr 选择</td>
+<td data-label="香山 · RTL">尚无跨线程发射</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.33 / 41。<a href="age/README.md">把 64 个 NOP 挪到乘法前</a>后代价回到 8.930 拍。<strong>待定</strong> 关键路径差值不能证明全局最老优先。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">整数执行端口</th>
+<td data-label="Zen 4">4 ALU、3 AGU，乘法在 ALU1。<span class="tag" data-tag="实测">实测</span> ADD 与 IMUL 各自单跑 3.882、0.994，同跑 0.827、0.670 条/拍</td>
+<td data-label="Zen 5">6 ALU、4 AGU，ALU0–2 支持乘法。<span class="tag" data-tag="截图">截图</span> 端口全共享</td>
+<td data-label="XS-GEM5 · SMT2">6 ALU，其中 2 个可乘、1 个可除。按操作类别共用 IQ</td>
+<td data-label="香山 · RTL">未核同口径端口表</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.33 / 41。<a href="docs/dispatch.md">同跑时 ADD 约 34.9% 的拍等调度器 1</a>。<strong>待定</strong> 看见竞争不能证明所有端口都能在两线程间自由切换。</td></tr></tbody>
+<tbody data-filter="实测 待定"><tr><th scope="row">浮点调度与执行</th>
+<td data-label="Zen 4">水位限制。调度 2 × 32，另有 NSQ 64。数据通路 256 位。<span class="tag" data-tag="实测">实测</span> 依赖向量加 N 为 129 → 91</td>
+<td data-label="Zen 5">水位限制。调度 3 × 38，NSQ 96。浮点派发 8、重命名 6 macro-op/拍，手册描述 512 位浮点访存路径</td>
+<td data-label="XS-GEM5 · SMT2">浮点 4 × 20，向量 4 × 16，Dynamic</td>
+<td data-label="香山 · RTL">未按同口径汇总</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.34 / 43。NSQ 是额外缓冲，不能直接当成就绪调度项。<strong>待定</strong> 子型号与指令宽度会影响结果，未测每个队列水位。</td></tr></tbody></table></section>
+<section id="lsu"><div class="sectionHead"><span class="kicker">03</span><h2>LSU · 读写队列、地址翻译与缓存</h2><small>地址就绪 → 访问数据 → 完成及顺序检查</small></div>
+<table><thead><tr><th scope="col">部件</th><th scope="col">Zen 4</th><th scope="col">Zen 5</th><th scope="col">XS-GEM5 · SMT2</th><th scope="col">香山 · RTL</th></tr></thead>
+<tbody data-filter=""><tr><th scope="row">访存吞吐</th>
+<td data-label="Zen 4">最多 3 次/拍，可全读，最多 2 写。128/256 位最多 2 读、1 写</td>
+<td data-label="Zen 5">最多 4 次/拍，可全读，最多 2 写。128–512 位最多 2 读，512 位最多 1 写</td>
+<td data-label="XS-GEM5 · SMT2">load 3 × 20 项，store 地址和数据各 2 × 16 项</td>
+<td data-label="香山 · RTL">标量 load/store 管线 3/2，向量 2/2</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.39 / 50。读写上限不能相加，队列个数也不保证同样的完成速率。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">LQ 未完成读</th>
+<td data-label="Zen 4">水位限制。最多 48 个未完成。<span class="tag" data-tag="实测">实测</span> 地址等第一条冷读，N 为 48 → 44</td>
+<td data-label="Zen 5">水位限制。最多 64 个未完成。<span class="tag" data-tag="截图">截图</span> 给出一组资源的 70%–90%，无单独 LQ 数值</td>
+<td data-label="XS-GEM5 · SMT2">LQ 共 120。对侧低占用时上限 66 或 72</td>
+<td data-label="香山 · RTL">虚拟 LQ 120，Replay 120</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.39 / 50。<a href="activation_limits/README.md">同进程切换</a>读数稳定。<strong>待定</strong> 地址依赖还会占调度资源，44 不是可独立确认的水位。</td></tr></tbody>
+<tbody data-filter="实测 待定"><tr><th scope="row">已完成读与热读</th>
+<td data-label="Zen 4">最多跟踪 88 个已完成读。<span class="tag" data-tag="实测">实测</span> 独立热读 N 为 135 → 115，同址、轮换 8 行、混合目标一致</td>
+<td data-label="Zen 5">手册未对已完成读单设上限</td>
+<td data-label="XS-GEM5 · SMT2">RARQ 96、RAWQ 56，Dynamic</td>
+<td data-label="香山 · RTL">RAR 96、RAW 56</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.39 / 50。<a href="docs/resources.md">对侧热读加压</a>，本路粗扫 116 → 108 → 92。<strong>待定</strong> 热读、等地址的读和顺序检查记录生命周期不同，不把 48 + 88 当作单一数组。</td></tr></tbody>
+<tbody data-filter="实测 截图 待定"><tr><th scope="row">SQ 存储队列</th>
+<td data-label="Zen 4">静态分区。STQ 64 项。<span class="tag" data-tag="实测">实测</span> 同址、8 行轮换、数据等前读均 N 为 65 → 33</td>
+<td data-label="Zen 5">静态分区。STQ 104 项。<span class="tag" data-tag="推算">推算</span> 均分 52。<span class="tag" data-tag="截图">截图</span> SQ 49</td>
+<td data-label="XS-GEM5 · SMT2">64 项，倍数 1。对侧低占用时上限 35 或 38</td>
+<td data-label="香山 · RTL">物理 64，倍数 2，StoreQueueSize 为 128</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.39 / 50。<a href="activation_limits/README.md">固定 N=48 往返</a>，同址 240.7 → 131.9 → 241.5 ns。33 表示 32 个填充仍快。<strong>待定</strong> 49 与 52 的差值来源未核。</td></tr></tbody>
+<tbody data-filter="待定"><tr><th scope="row">写合并与写缓冲</th>
+<td data-label="Zen 4">WCB 水位限制</td>
+<td data-label="Zen 5">WCB 水位限制</td>
+<td data-label="XS-GEM5 · SMT2">SBuffer 16，单线程最多 15，同线程同一行可合并</td>
+<td data-label="香山 · RTL">StoreBufferSize 16，阈值字段 9</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.45 / 60。<strong>待定</strong> AMD WCB 的精确水位和释放点。STQ 与写合并分开，XS SBuffer 只作功能参照。</td></tr></tbody>
+<tbody data-filter="待定"><tr><th scope="row">内存请求缓冲</th>
+<td data-label="Zen 4">水位限制</td>
+<td data-label="Zen 5">水位限制</td>
+<td data-label="XS-GEM5 · SMT2">Classic L1D 配置 16 MSHR</td>
+<td data-label="香山 · RTL">L1D nMissEntries 16</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.45 / 60。<strong>待定</strong> AMD 的请求缓冲规模、各线程上限和合并方式。不能用 D-cache MSHR 数直接换算。</td></tr></tbody>
+<tbody data-filter="待定"><tr><th scope="row">DTLB</th>
+<td data-label="Zen 4">竞争共享。L1 全相联 72，L2 3072 项、24 路</td>
+<td data-label="Zen 5">竞争共享。L1 全相联 96，L2 4096 项、16 路，另有 1 GiB 页 1024 项、4 路</td>
+<td data-label="XS-GEM5 · SMT2">DTB 48，另定义 STB 48</td>
+<td data-label="香山 · RTL">load 和 store TLB 的 NWays 均为 48</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.20 / 24。<strong>待定</strong> 本机没有做 DTLB 双线程容量曲线，不沿用 ITLB 的数据。</td></tr></tbody>
+<tbody data-filter=""><tr><th scope="row">L1 D-cache</th>
+<td data-label="Zen 4">竞争共享。32 KiB、8 路</td>
+<td data-label="Zen 5">竞争共享。48 KiB、12 路</td>
+<td data-label="XS-GEM5 · SMT2">Classic 64 KiB</td>
+<td data-label="香山 · RTL">DefaultConfig 64 KiB、4 路</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.17 / 20。两代整数命中常见 4 或 5 拍，视寻址等条件而定。未单测 SMT 命中延迟。</td></tr></tbody>
+<tbody data-filter=""><tr><th scope="row">L2 与 L3</th>
+<td data-label="Zen 4">竞争共享。L2 每核 1 MiB、8 路，L3 按配置最高 96 MiB</td>
+<td data-label="Zen 5">竞争共享。L2 每核 1 MiB、16 路，L3 按配置最高 96 MiB</td>
+<td data-label="XS-GEM5 · SMT2">脚本指定 L2 2 MB、L3 32 MB</td>
+<td data-label="香山 · RTL">DefaultConfig 指定 L2 2 MB、末级配置 32 MB</td>
+</tr><tr class="evidence"><td class="note" colspan="5">p.17、19、45 / 19、23、60。L3 按共享域看，非整机总量。Zen 4 的 L3 默认策略可受 QoS 配置影响。同 L3 异核对照用于排除核外干扰。</td></tr></tbody></table></section>
+</main>
+<footer id="refs"><a class="back" href="#top">回到顶部 ↑</a>AMD #57647 / #58455　·　XS-GEM5 75a7284　·　香山 RTL b2e4568f　·　<a href="docs/sources.md">版本和页码</a>　·　<a href="experiments.html">查看实验</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function showNotes(on){el('notes').checked=on;document.body.classList.toggle('notes',on)}
+el('notes').onchange=()=>{showNotes(el('notes').checked);apply()};
+let filter='';
+const rows=[...document.querySelectorAll('tbody')],buttons=[...document.querySelectorAll('[data-f]')];
+function apply(){
+ let n=0,q=el('query').value.toLowerCase().replace(/\s+/g,'');
+ for(const r of rows){
+   r.hidden=!r.dataset.filter.includes(filter)||!(el('notes').checked?r:r.firstElementChild).textContent.toLowerCase().replace(/\s+/g,'').includes(q);
+   if(!r.hidden)n++
+ }
+ for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.f===filter);
+ for(const s of document.querySelectorAll('section')){
+    s.hidden=!s.querySelector('tbody:not([hidden])');
+    document.querySelector('.controls a[href="#'+s.id+'"]').hidden=s.hidden
+ }
+ el('count').textContent=n+' / '+rows.length+' 项';el('empty').hidden=n>0
+}
+function change(){apply();if(el('matrix').getBoundingClientRect().top<0)el('matrix').scrollIntoView()}
+for(const b of buttons)b.onclick=()=>{filter=b.dataset.f;if(filter==='待定')showNotes(true);change()};
+el('query').oninput=change;
+el('reset').onclick=()=>{filter='';el('query').value='';showNotes(false);change()};
+apply();
+</script>
+</html>

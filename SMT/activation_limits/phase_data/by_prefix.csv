@@ -1,0 +1,13 @@
+sweep,prefix,curves,points,observations,disagreements,vote_ties,majority_resolved,majority_matches,clean_matches,median_matches,majority_at_base
+two_point,0,17,34,272,1,0,17,17,16,17,17
+two_point,1,17,34,272,0,0,17,17,17,17,0
+two_point,2,17,34,272,0,0,17,17,17,17,0
+two_point,3,17,34,272,1,0,17,17,16,17,0
+two_point,4,17,34,272,1,0,17,17,16,17,0
+two_point,5,17,34,272,136,0,0,0,0,0,0
+wide,0,9,18,144,0,0,9,9,9,9,9
+wide,1,18,90,720,1,0,18,18,17,18,0
+wide,2,18,108,864,0,0,18,18,18,18,0
+wide,3,18,108,864,1,0,18,18,17,18,0
+wide,4,18,108,864,9,1,17,17,17,18,0
+wide,5,18,90,720,194,0,18,0,0,0,18

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一个核心，两条线程 · Zen 4 / Zen 5 / 香山</title>
+<style>
+:root{--ink:#172e40;--sub:#475d6c;--rule:#d8e2e5;--green:#076f65;--amber:#a34c1b;--blue:#3767a0;--pale:#ecf5f3;--bg:#f4f7f8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.7 system-ui,"Source Han Sans CN","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,nav,footer{width:min(1392px,94%);margin:auto}header{background:#122e40;color:white}nav,.flex,.controls,.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{padding:13px 0;gap:24px}nav b{margin-right:auto;letter-spacing:1px}a{color:var(--green);text-underline-offset:4px}nav a{color:#e0eeee;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.025em}h1{font-size:clamp(28px,3.2vw,48px);margin:10px 0 16px}h2{font-size:27px}h3{font-size:19px}p+p{margin-top:10px}small,.muted,.note,figcaption{font-size:13px;color:var(--sub)}.kicker{font:700 13px ui-monospace,monospace;letter-spacing:1.6px;color:var(--green)}.intro{padding:34px 0 22px}.intro p{font-size:17px;max-width:1000px}
+.walk,.feature,.panel,.reading{display:grid;border:1px solid var(--rule);border-radius:14px;background:white;overflow:hidden}.walk{grid-template-columns:repeat(3,1fr)}.walk a{color:inherit;text-decoration:none;padding:20px 24px;border-top:4px solid var(--tone);background:white}.walk a+a{border-left:1px solid var(--rule)}.walk a:hover{background:#f4fafa}.walk b{color:var(--tone);display:flex;justify-content:space-between;font-size:17px}.walk strong{display:block;margin:6px 0;font-size:20px}.walk p{color:var(--sub);font-size:14px}
+.feature,.panel{grid-template-columns:1fr 1.2fr;gap:32px;padding:26px;margin:18px 0}.feature{background:#e8f3f0;border-color:#c5dfda;align-items:center}.feature p,.panel p{margin:11px 0}.feature h2{font-size:22px}.chart{padding:18px 22px;border-radius:9px;background:white;min-width:0}.chart .flex{gap:8px;justify-content:space-between}button,select,input{font:inherit;font-size:14px;color:inherit;border:1px solid #b8ccd1;border-radius:7px;background:white;padding:6px 12px;cursor:pointer}select{font-weight:600}input{cursor:text;min-width:0;width:206px}button:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.bar{display:grid;grid-template-columns:88px 1fr 63px;align-items:center;gap:9px;font-size:14px;line-height:1.4;margin:11px 0}.bar b{text-align:right}.track{background:#eef2f4;border-radius:3px;overflow:hidden}.bar i{display:block;height:12px;background:var(--green);border-radius:3px}.chart small{display:block}.bars{margin:14px 0}.legend{font-size:14px;gap:9px;margin:12px 0}.tag,.note strong,.key{display:inline-block;font-size:12px;line-height:1.6;font-weight:650;padding:1px 6px;border-radius:4px;background:#def3ee;color:#086155;vertical-align:1px}.tag[data-tag="外测"],.tag[data-tag="AMD 演讲"]{color:#275380;background:#e6eef9}.tag[data-tag="截图"]{background:#f1eafa;color:#764597}.tag[data-tag="推算"],.note strong{color:#8b4616;background:#fff0d9}
+.reading{grid-template-columns:1fr 1fr;gap:25px;padding:20px 25px;font-size:14px}.reading b{display:block;margin-bottom:6px}.sectionHead{margin:33px 0 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.sectionHead small{margin-left:auto}.controls{gap:7px;position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--rule)}.controls output{margin-left:auto;font-size:14px}.controls a{padding:4px 6px;font-weight:650;font-size:14px}.controls a:first-of-type{margin-left:5px}
+section{scroll-margin-top:75px}.panel{grid-template-columns:1fr 1fr;align-items:center;margin-top:12px;background:#fff}.panel .chart{background:var(--bg)}.panel .bar{margin:7px 0}.panel .track{background:#e3eaee}.panel .chart small{margin-top:7px}.panel .bar i{height:10px}.chart h3{font-size:15px;margin-bottom:9px}.mini{display:flex;align-items:end;gap:3%;height:136px;margin:10px 0}.mini div{flex:1;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:3px;font-size:13px}.mini i{background:var(--blue);width:65%;border-radius:4px 4px 0 0}.mini span{color:var(--sub)}
+table{width:100%;border-spacing:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:white;table-layout:fixed;font-size:14px}td,th{padding:14px 15px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th{font-weight:700}thead{background:var(--ink);color:white}thead th:first-child{width:14%}thead th:nth-child(2),thead th:nth-child(3){width:24%}td+td,th+td{border-left:1px solid #eef2f4}tbody th{color:#153d55}tbody+tbody tr:first-child>*{border-top:1px solid #cddade}tbody:hover tr:first-child{background:#fbfdfc}.note{padding:8px 15px 10px 14%;background:#f7fafa}.note strong{margin:0 4px}.note:before{content:"↳";color:var(--green);margin-right:5px}details{margin:20px 0;background:white;border:1px solid var(--rule);border-radius:10px;padding:14px 20px}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}footer{padding:25px 0 50px}footer p{margin:12px 0}.back{float:right}#empty{padding:20px} [hidden]{display:none!important}
+.timing{display:grid;grid-template-columns:3.5em repeat(4,1fr);gap:5px;text-align:center;align-items:center;margin:12px 0;font-size:14px}
+.timing span{background:#eef2f4;border-radius:4px;line-height:2.2;color:#62717a}
+.timing .t0{background:var(--blue);color:white}.timing .t1{background:var(--green);color:white}
+#parallel .panel{align-items:start}#parallel .chart{background:#f5f8fa}
+#parallel h3{font-size:17px}#parallel .panel p{margin:5px 0;font-size:14px}
+#probes p{font-size:14px}#probes b{color:var(--green)}
+@media(max-width:1060px){.controls{position:static}section{scroll-margin-top:12px}.walk a,td,th{padding:12px}.walk strong{font-size:17px}.feature,.panel{gap:16px;padding:18px}}
+@media(max-width:840px){.walk,.feature,.panel,.reading{grid-template-columns:1fr}.walk a+a{border-left:0}.walk a{padding:14px 18px}.intro p{font-size:16px}nav{gap:12px}nav b{width:100%}.chart{padding:13px}.sectionHead small{margin-left:0}.controls input{width:100%}table,tbody,tr,td,th{display:block}thead{display:none}tbody th{background:var(--ink);color:white;font-size:16px}td:not(.note){display:block;border-bottom:1px solid #e6edef}td:not(.note):before{content:attr(data-label);display:block;color:var(--sub);font-size:13px;font-weight:650}.note{padding:12px}.bar{grid-template-columns:78px 1fr 51px;gap:6px}.reading{gap:10px}.feature,.panel{padding:14px}h2{font-size:23px}}
+@media print{body{background:white;font-size:10pt}main,footer{width:100%}header,.controls,.back,button{display:none}.sectionHead{break-after:avoid}tbody,.feature,.panel,.walk,.reading{break-inside:avoid}table{font-size:9pt}td,th{padding:6px}.note{font-size:8pt;padding:4px}*{print-color-adjust:exact}a{text-decoration:none;color:inherit}thead{display:table-header-group}table{display:table}tbody{display:table-row-group}tr{display:table-row}td:not(.note),td,th{display:table-cell}td:not(.note):before{content:none}}
+</style>
+<header id="top"><nav><b>uArchTest　/　SMT</b><a href="#parallel">同拍并行</a><a href="#probes">前端实测</a><a href="index.html">逐项对照</a><a href="#how">怎么看数字</a><a href="#refs">资料与版本</a><a href="README.md">Markdown ↗</a></nav></header>
+<main>
+<div class="intro">
+<div class="kicker">ZEN 4　/　ZEN 5　/　香山</div>
+<h1>一个核心，两条线程，哪些级能同拍推进？</h1>
+<p>看 SMT 要分开问三件事。某一级同拍能接收几个线程？一路停顿时，另一路能拿走多少带宽？已经进入流水线的指令能占多少队列空间？</p>
+</div>
+<div class="walk">
+<a style="--tone:#38669b" href="#front"><b>01　前端 <span>↘</span></b><strong>两路供给怎样互相影响？</strong><p>两路都走 Decoder 时，本路每拍完成 1.97 条 XOR。仅让对侧改走 Op Cache，本路升到 2.98 条。</p></a>
+<a style="--tone:#076f65" href="#mid"><b>02　Midcore <span>↘</span></b><strong>分发带宽能让，ROB 仍然分半</strong><p>对侧从空闲变成 PAUSE，XOR 分发从 5.91 降到 5.59 op/拍，混合填充的首个慢点却从 318 降到 158。</p></a>
+<a style="--tone:#a34c1b" href="#lsu"><b>03　LSU <span>↘</span></b><strong>写入上限固定，读取要看状态</strong><p>同一组双冷读实验，store 能放下的数量从 64 减至 32。热 load 的首慢点只从 135 降到 115，地址未就绪时则从 48 降到 44。</p></a>
+</div>
+<div id="parallel">
+<div class="sectionHead"><h2>同样平均各 4 个，每拍可以完全不同</h2><small>用同一条 8 宽通路举例 · 数字为每拍分发量，均为示意</small></div>
+<div class="panel">
+<div class="chart"><h3>每拍选一路 · 两边都有指令时就要选</h3>
+<div class="timing"><b>拍</b><b>0</b><b>1</b><b>2</b><b>3</b>
+<b>T0</b><span class="t0">8</span><span>0</span><span class="t0">8</span><span>0</span>
+<b>T1</b><span>0</span><span class="t1">8</span><span>0</span><span class="t1">8</span></div>
+<p>每路只有一半的拍在发。若上游每拍各解 4 个，两拍正好攒够一批。IQ 里已有两路的指令，执行端仍可同拍发射两路。</p></div>
+<div class="chart"><h3>同拍走两路 · 每路有自己的 4 个槽位</h3>
+<div class="timing"><b>拍</b><b>0</b><b>1</b><b>2</b><b>3</b>
+<b>T0</b><span class="t0">4</span><span class="t0">4</span><span class="t0">4</span><span class="t0">4</span>
+<b>T1</b><span class="t1">4</span><span class="t1">4</span><span class="t1">4</span><span class="t1">4</span></div>
+<p>两路每拍都在发。若各要 4 个物理寄存器，共享池只剩 4 个，仍需决定谁先拿。要判断能否借带宽，得让其中一路降低需求。</p></div>
+</div>
+<div class="reading">
+<div><b>Zen 4　·　本机更像按拍选一路，整核 6 宽</b>两路同跑 XOR，本路接近一半的拍发满 6 个。换成两路普通 ADD，本路仍有约一半的拍在发，通常发 4 个。两组因另一线程获选而损失的槽位都约 2.98 个/拍。尚不能排除偶尔混发，也无法据此定位 Rename 的选择点。 <a href="data/summary/widths.csv">看宽度分布</a></div>
+<div><b>Zen 5　·　双路解码已确认，分发优先看同拍 4+4</b>AMD 明确两条解码管线各绑一个线程。结合同事在 EPYC 9T25 上报告的 Rename/Dispatch 4+4 保活轮询，优先考虑同拍双路。尚无逐拍计数排除交替发 8 个的可能。双活关闭 2-taken 也来自同事截图。 <a href="docs/sources.md">看证据出处</a></div>
+<div><b>XS-GEM5　·　从预测到直接分发都允许双路</b>模型允许同拍选两个 TID 做预测、启动取指，Decode、Rename 和直接分发各路上限为 5。一路空闲时另一路仍最多 5。普通 SMT 的 IQ 可共享，开启 <code>--enable-spmt</code> 后按队列归属线程。香山 RTL 尚未实现 SMT。 <a href="xs_fairness/README.md">看共享资源不足时的仲裁</a><p>另在 xs-dev 父提交上加了双路共享 8 宽。SPEC06 SMT 0.3c 相对同版 5+5 总分低 1.78%，INT 低 2.81%。<a href="xs_shared8/index.html">看 29 个程序与每级带宽分配</a></p></div>
+<div><b>Vera　·　双活时大部分管线按线程专用</b>两路可以每拍并行推进，但另一线程没用的执行资源通常仍留给它。NVIDIA 另提供可选的向量带宽借用，默认关闭。与 XS SpMT 的相似处是资源隔离，具体端口和队列配置不能照搬。 <a href="https://docs.nvidia.com/dccpu/vera-perf-tuning-guide/vera-cpu-and-superchip.html#spatial-multithreading-mode">官方说明</a> · <a href="https://chipsandcheese.com/p/nvidias-olympus-core-pushing-server">外测</a></div>
+</div></div>
+<div id="probes"><div class="sectionHead"><h2>Zen 4 前端 · 同一段代码平移 16 B，为何慢了近三成？</h2><small>node037　/　T1 固定在同一地址跑 PAUSE 循环</small></div>
+<div class="panel"><div><h3>只改 T0 起点，分开看单跑和双活</h3>
+<p>每 32 B 放 8 条 2 B XOR 和一条 2 B 短跳转，跳过剩余字节。起点对齐时，18 B 有效代码都在同一个 32 B 块内。向后移 16 B，跳转就到了下一个块。单跑从 5.99 变成 5.94 条/拍，双活却从 5.64 降到 3.96。两种布局都几乎全由 Op Cache 供给。</p>
+<p><b>真正的区别在 64 B 行尾。</b> 原布局每隔一段就跨行。改成每 64 B 放一段，只跨行内中点时仍有 5.63 条/拍，每段跨行则降到 2.95，Op Cache 命中事件从约 1 次/段增至 2 次/段。</p>
+<p><b>损失集中在哪里？</b> 另用每 16 B 一组的 5 XOR + JMP 做槽位核对。T0 每拍少分发约 1.99 个 op，其中前端未供给的空槽增加 1.73，SMT 直接争用增加 0.26，后端变化很小。仅看 T1 分发了多少，解释不了全部损失。</p>
+<a href="frontend_delivery/README.md">实验和复现</a> · <a href="frontend_delivery/data/delivery.png">四幅图</a> · <a href="frontend_delivery/data/phase/summary.csv">逐偏移数据</a></div>
+<div class="chart"><div class="flex"><h3>双活保留了多少单跑吞吐？</h3><label>循环体　<select id="layoutCase"><option>8 × 2 B XOR + JMP</option><option>8 × 3 B XOR + JMP</option><option>条件分支 0x55</option><option>条件分支 0xaa</option></select></label></div>
+<div id="retained" aria-live="polite"></div>
+<small>起点偏移按地址模 32 B 分组。每组取 4 个实际地址的保留率中位数，单位为 %。T1 每条 PAUSE 后检查一次停止标志。</small>
+<p>切换两个条件分支输入。两者都走完 128 个站点，共 768 条主体指令、63 次 taken。只换哪些分支跳转，偏移 0 和 16 B 的快慢次序就会翻转。现有数据能说明供给对布局敏感，仍无法定位 BPU、取指或 Op Cache 的仲裁器。</p></div></div>
+<div class="panel"><div><h3>再平移 1 B，找出哪一条指令跨界</h3>
+<p>以下沿用原 32 B 步长，每两个块中只有一个块尾是行尾。把短 JMP 的首字节移动到块内第 30 字节（从 0 起算）。它占 30、31 两字节，刚好装下。再向后移 1 B，JMP 自身横跨边界，保留率就从 <b>94.2% 降到 62.1%</b>。两种 XOR 编码长度都能复现。</p>
+<p>继续向后移，JMP 完整落入下一块且没有指令被拆开时，回升到 66.7%。再移 1 B，最后的 XOR 跨界，又回落到 62.1%。改为每 768 条 PAUSE 检查一次，三档仍在。</p>
+<p>对侧改跑四条独立 ADD 链，2 B XOR 布局偏移 0 和 16 B 时都只剩约 3 条/拍。两路持续竞争时，布局效应会被其他瓶颈掩盖。<a href="frontend_delivery/data/boundary/summary.csv">边界原表</a></p></div>
+<div class="chart"><div class="flex"><h3>短 JMP 相对块首的位置与保留率（%）</h3><label>T1　<select id="peerCase"><option>1 条 PAUSE</option><option>768 条 PAUSE</option></select></label></div>
+<div id="jumpEdge" aria-live="polite"></div>
+<small>各点取 2 种 XOR 长度 × 2 个地址的保留率中位数。橙色为一条指令横跨 32 B 边界，蓝色为两条指令之间跨界，绿色为整体落在同一块内。</small></div></div>
+<div class="reading">
+<div><b>较容易 · Decoder 供给和取指字节带宽</b>固定目标走 Decoder，只把对侧从 Decoder 换到 Op Cache，目标从 1.97 提到 2.98 条 XOR/拍。下一步可改变指令长度和对齐，同时核对供给来源、L1I 和 ITLB 缺失。<a href="decode/README.md">已有布局对照</a>。<a href="https://chipsandcheese.com/p/disabling-zen-5s-op-cache-and-exploring">Zen 5 公开测试</a>中，关闭 Op Cache 后，4 B NOP 从单跑 4 IPC 到双跑合计 8 IPC，8 B NOP 却只测得每路约 16 B/拍。</div>
+<div><b>最难 · BPU 同拍预测几个线程，FTQ 如何入队</b>同一路预测两个 taken、两路各预测一个目标、两路同拍消费已缓存的目标，都会提高供给。退休吞吐会把这些阶段混在一起。本机短链单跑也未超过 1 taken/拍，不能据此判断 SMT 是否关掉 2-taken。精确到逐拍需要能区分预测与取指的事件或内部轨迹。</div>
+</div></div>
+<div class="feature" id="how">
+<div><div class="kicker">ZEN 4　·　同一进程内切换</div><h2>200 条填充测的是 ROB 窗口</h2>
+<p><b>冷读 A　→　N 条独立填充　→　冷读 B　→　LFENCE</b></p>
+<p>A 等内存时挡住顺序退休。只要 B 能提前发出，两段等待就能重叠。200 介于双活首慢点 158 和单跑首慢点 318 之间，足以让同一段代码随对侧状态在快慢两档间切换。</p>
+<small>N 的单位是指令条数。确认 T1 状态后 3.65–6.81 ms 才开始计时，ST ↔ MT 切换需要几拍仍未知。换到 157 / 158 和 317 / 318 看两处边界。<a href="activation/data/phases.csv">阶段中位数 ↗</a></small></div>
+<div class="chart"><div class="flex"><b>目标线程 T0 耗时 · ns/圈</b><label>填充 N　<select id="n"></select></label></div>
+<div id="phases" aria-live="polite"></div><small>同一 T1 先忙等、阻塞在 futex、再唤醒。各阶段共享 0–270 ns 的刻度。每个 N 取 8 个进程的阶段中位数。</small></div>
+</div>
+<div class="reading">
+<div><b>先分清手册中的三类规则</b>竞争共享允许按需争用全部空位。水位限制允许共享，同时规定单线程上限。静态分区在双活时划定份额，即使另一线程用得少也保留。RAS 的每线程可用深度单列。</div>
+<div><b>再分清项、条和每拍</b>手册的 320 / 160 描述退休跟踪容量。实测 318 / 158 只数两条冷读间让循环持续变慢的填充数 N。一个退休项可能跟踪多个操作。每拍的分发量还取决于哪一拍能发。</div>
+</div>
+<section id="front"><div class="sectionHead"><span class="kicker">01</span><h2>前端 · 预测、翻译与解码</h2><small>取指 → Decoder 或 Op Cache → Op Queue</small></div>
+<div class="panel"><div><h3>64 项 ITLB 会固定给每路 32 项吗？</h3><p>如果固定给 32 项，对侧只用 8 页时，本路也应在约 33 页失误。实际到 57 页才越过门槛。对侧用到 32 页后，本路才退到 33 页。对侧更大时，曲线又偏离简单的相减关系。</p><a href="frontend/README.md">看 RAS、ITLB 和跳转链</a>　<a href="decode/README.md">看解码来源</a></div>
+<div class="chart"><h3>本路首次明显失误的页数 N</h3><div id="itlb" class="mini"></div><small>横轴为对侧页数 M，0 表示空闲。每页 4 KiB，每站点 L1 ITLB miss ≥ 0.01。<a href="frontend/data/summary.csv">原表</a></small></div></div>
+</section>
+<section id="mid"><div class="sectionHead"><span class="kicker">02</span><h2>Midcore · 重命名、分发、执行与退休</h2><small>分配 PRF 和 ROB → 进入调度器 → 就绪发射 → 顺序退休</small></div>
+<div class="panel"><div><h3>两路平均各 3 个，是每拍固定 3+3 吗？</h3><p>两路同跑 XOR 时，本路 49.74% 的拍有分发，49.21% 的拍一次至少发 6 个。也就是说，本路拿到分发机会时几乎都能发满。T1 改跑串行 ADD，T0 又能拿到 4.43 op/拍。</p><a href="docs/dispatch.md">看周期分布</a>　<a href="docs/rob.md">看 ROB 拐点</a>　<a href="age/README.md">看乘法就绪时刻</a></div>
+<div class="chart"><h3>左列改变 T1，条长为 T0 的 XOR 流分发量</h3><div id="rates"></div><small>单位为 op/拍，满刻度 6。按本路计数，横条之间不相加。<a href="data/summary/widths.csv">原表</a></small></div></div>
+</section>
+<section id="lsu"><div class="sectionHead"><span class="kicker">03</span><h2>LSU · 读写队列、地址翻译与缓存</h2><small>地址就绪 → 访问数据 → 完成及顺序检查</small></div>
+<div class="panel"><div><h3>为什么同一条 load 能测出两种窗口？</h3><p>读热地址时，即使被更老的冷读挡住退休，也能先返回数据。地址要等冷读时，许多 load 还留在等待执行的阶段。两种写法占用的调度、跟踪资源不同。</p><a href="docs/resources.md">看对侧加压</a>　<a href="activation_limits/README.md">看睡眠与写寄存器对照</a></div>
+<div class="chart"><h3>首慢点 N　<span style="color:var(--blue)">■ 睡眠</span>　<span style="color:var(--amber)">■ PAUSE</span></h3><div id="ls"></div><small>同进程切换，按中位数判定。条长共用 0–140 的刻度。<a href="activation_limits/data/edges.csv">原表</a></small></div></div>
+</section>
+<details open><summary>香山模型中的 176、280、288 分别是什么？</summary>
+<p>普通 XS-GEM5 SMT2 给两条线程共用 352 个未压缩 ROB 项。176 是对半分的对照值。默认 T0 上限为 352 减去「T1 实占和预留中较大的一个」。T1 用得很少时，预留 72 得到 280。如果 T1 出现符合条件的队头停顿且满足输入门控，预留暂降到 64，得到 288。若 T1 已用 100，两种上限都是 252。</p>
+<p><span class="tag">仿真</span> 在单独的 RISC-V SE 程序中，N=280 时把固定预留改成允许降低预留，两条相邻 LD 同驻 ROB 的次数从 0/191 到 191/191。另一次 SQ 实验中，上限为 32，实占 29 时上游就可能阻塞。这解释了只凭计时读出物理容量的风险。</p>
+<a href="docs/xs-model.md">源码分析</a>　<a href="xs/README.md">ROB 仿真</a>　<a href="xs_lsq/README.md">LSQ 仿真</a></details>
+</main>
+<footer id="refs"><a class="back" href="#top">回到顶部 ↑</a><h2>资料与版本</h2>
+<p>AMD <a href="https://www.numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/57647_zen4_sog.pdf#page=45">Zen 4 #57647</a> 表 4 与 <a href="https://docs.amd.com/v/u/en-US/58455-Zen-5-Software-Optimization-Guide">Zen 5 #58455</a> 表 10，分别采用 2023 年 4 月版与 2024 年 8 月公开预览。分类覆盖 18 类资源。另参考 <a href="https://hc2024.hotchips.org/assets/program/conference/day2/24_HC2024.AMD.Cohen.Subramony.final.pdf">AMD Hot Chips 2024</a>。</p>
+<p>Chips and Cheese 的 <a href="https://chipsandcheese.com/p/amds-zen-4-part-1-frontend-and-execution-engine">Zen 4</a> 和 <a href="https://chipsandcheese.com/p/amds-strix-point-zen-5-hits-mobile">Zen 5 Strix Point</a> 是独立测量。截图来自 EPYC 9T25，缺测试代码和原始样本。未核表示本次材料未确认。</p>
+<p>本机 node037 · EPYC 9684X　/　XS-GEM5 75a7284 · smt_idealkmhv3　/　XiangShan b2e4568f · 源码默认值及 DefaultConfig 缓存配置</p>
+<a href="docs/sources.md">逐项出处</a>　<a href="docs/method.md">采样与筛选</a>　<a href="docs/reproduction.md">复核与历史仿真</a>　<a href="docs/matrix.md">Markdown 全表</a>
+</footer>
+<script>
+const data=@@DATA@@;
+const el=id=>document.getElementById(id);
+function bar(label,v,max,color='var(--green)',digits=0){
+ return '<div class="bar"><span>'+label+'</span><div class="track"><i style="width:'+100*v/max+'%;background:'+color+'"></i></div><b>'+v.toFixed(digits)+'</b></div>'
+}
+for(const n of Object.keys(data.times)) el('n').add(new Option(n,n,false,n==='200'));
+function update(){
+ const ns=data.times[el('n').value];
+ el('phases').innerHTML=ns.map((t,i)=>bar(['① PAUSE','② 睡眠','③ PAUSE'][i],t,270,i===1?'var(--blue)':'var(--amber)',1)).join('')
+}
+el('n').onchange=update;update();
+el('itlb').innerHTML=data.itlb.map(([m,n])=>'<div><b>'+n+'</b><i style="height:'+1.31*n+'px"></i><span>'+m+'</span></div>').join('');
+function updateLayout(){
+ const vals=data.phase[el('layoutCase').selectedIndex];
+ el('retained').innerHTML=vals.map((v,i)=>bar('偏移 '+8*i+' B',v,100,'var(--blue)',1)).join('');
+}
+el('layoutCase').onchange=updateLayout;updateLayout();
+function updateEdge(){
+ const vals=data.edge[el('peerCase').selectedIndex];
+ el('jumpEdge').innerHTML=vals.map((v,i)=>bar('+'+(29+i)+' B',v,100,i<2?'var(--green)':i===3?'var(--blue)':'var(--amber)',1)).join('');
+}
+el('peerCase').onchange=updateEdge;updateEdge();
+el('rates').innerHTML=data.rates.map(([s,v])=>bar(s,v,6,'var(--green)',3)).join('');
+el('ls').innerHTML=data.lsu.map(([name,s,a])=>bar(name,s,140,'var(--blue)')+bar('↳ PAUSE',a,140,'var(--amber)')).join('');
+</script>
+</html>

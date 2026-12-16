@@ -1,0 +1,14 @@
+perf version 6.8.12
+
+other:
+  de_no_dispatch_per_slot.backend_stalls
+       [In each cycle counts ops unable to dispatch because of back-end stalls]
+        default_core/event=0x1a0,umask=0x1e/
+  de_no_dispatch_per_slot.no_ops_from_frontend
+       [In each cycle counts dispatch slots left empty because the front-end
+        did not supply ops]
+        default_core/event=0x1a0,umask=0x1/
+  de_no_dispatch_per_slot.smt_contention
+       [In each cycle counts ops unable to dispatch because the dispatch cycle
+        was granted to the other SMT thread]
+        default_core/event=0x1a0,umask=0x60/

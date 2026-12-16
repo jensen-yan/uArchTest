@@ -1,0 +1,13 @@
+table,profile,rows,common_fields,changed_values,changed_fields
+rob,queues,6,19,0,
+rob,aligned,6,19,29,above_base_inserts cycles cycles_per_pair l3_miss_concurrency median_lead_cycles rob_full
+lsq,queues,15,34,0,
+lsq,aligned,15,34,107,blocked_rename_p50 direct_full_p50 direct_full_turns l3_misses longest_low_free_block_p50 low_free_turns max_before max_peak merged new_lines overlap peer_donor_cycles peer_reads second_in_p50 second_pop_p50 second_send_p50 state_cycles
+lsq,target-vs-fixed,5,43,0,
+lsq-events,queues,120,26,0,
+lsq-events,aligned,120,26,1225,before_first_pop blocked_rename direct_full first_cycle first_pop first_response first_send iq_or_bw longest_low_free_block low_free_block peak_before_cycle queue_first_pop queue_last_pop queue_peak request_overlap second_in second_pop second_response second_send
+lsq-events,target-vs-fixed,40,26,0,
+recovery,queues,4,15,0,
+recovery,aligned,4,15,9,above_280 finish_retire_p50 iq_full longest_gap_p50 second_ld_in_p50
+recovery-events,queues,96,29,0,
+recovery-events,aligned,96,29,858,above_280 finish_retire first_after_pause first_peer_exit gap_free gap_own gap_peer gap_start gate_cycle longest_gap near_cap no_insert_before_pause_retire pause_residence peer_at_gate peer_at_pause peer_free_delay readmit_after_peer_free second_ld_in second_ld_peer

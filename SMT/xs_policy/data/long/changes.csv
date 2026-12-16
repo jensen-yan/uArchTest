@@ -1,0 +1,13 @@
+pair,baseline,variant,t0_pct,t1_pct,mean_pct,worst_pct,total_ipc_pct
+weight-rng,half,fixed,10.0579,-0.0049,5.0265,-0.0049,7.6845
+weight-rng,fixed,borrow,0.0566,0.0,0.0283,0.0,0.0442
+weight-rng,borrow,low,0.0081,0.0,0.004,0.0,0.0063
+rng-weight,half,fixed,0.0049,10.0223,5.0136,0.0049,7.6547
+rng-weight,fixed,borrow,0.0,0.089,0.0445,0.0,0.0695
+rng-weight,borrow,low,0.0,0.0,0.0,0.0,-0.0032
+weight-walk,half,fixed,13.9896,-11.1543,1.4176,-11.1543,13.7062
+weight-walk,fixed,borrow,-0.0152,0.0,-0.0076,-0.0152,-0.015
+weight-walk,borrow,low,0.0,0.0,0.0,0.0,0.0
+walk-weight,half,fixed,-1.5564,11.3837,4.9136,-1.5564,11.2378
+walk-weight,fixed,borrow,-9.7497,2.3728,-3.6884,-9.7497,2.2505
+walk-weight,borrow,low,0.0,0.0,0.0,0.0,0.0

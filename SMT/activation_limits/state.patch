@@ -1,0 +1,73 @@
+--- state.c
++++ state.c
+@@ -18,6 +18,26 @@
+ static uint64_t peer_ns;
+ static clockid_t peer_clock;
+ static char status_file[96];
++static const char *treatments;
++static bool fp_probe;
++static char applied[3];
++
++extern void write_k(unsigned), clear_k(void), write_fp(unsigned), clear_fp(void);
++
++static void prepare_sleep(int j)
++{
++    if (j >= 2)
++        fail("too many sleeps");
++    char treatment = treatments[j];
++    applied[j] = treatment;
++    if (treatment == 'N') return;
++    if (treatment == 'X') {
++        if (fp_probe) clear_fp(); else clear_k();
++    } else {
++        unsigned v = treatment == 'W' ? 0x3517u : 0;
++        if (fp_probe) write_fp(v); else write_k(v);
++    }
++}
+ 
+ static void *peer_main(void *unused)
+ {
+@@ -30,6 +50,7 @@
+         if (cmd == QUIT)
+             break;
+         if (cmd == SLEEP) {
++            prepare_sleep(sleep_count);
+             if (syscall(SYS_futex, &command, FUTEX_WAIT_PRIVATE, SLEEP, NULL, NULL, 0))
+                 fail("futex wait");
+             ++sleep_count;
+@@ -149,11 +170,13 @@
+ 
+ int main(int argc, char **argv)
+ {
+-    if (argc != 8 || (strcmp(argv[4], "ASA") && strcmp(argv[4], "SAS")) ||
+-        (strcmp(argv[5], "mem") && strcmp(argv[5], "reg"))) {
+-        fprintf(stderr, "%s cpu sibling n ASA|SAS mem|reg seed kind\n", argv[0]);
++    if (argc != 8 || strcmp(argv[4], "SAS") || strlen(argv[5]) != 2 ||
++        strspn(argv[5], "NWZX") != 2) {
++        fprintf(stderr, "%s cpu sibling n SAS treatments seed kind\n", argv[0]);
+         return 2;
+     }
++    treatments = argv[5];
++    fp_probe = !strcmp(argv[7], "fp");
+     struct worker *w = jobs;
+     w->cpu = number(argv[1], CPU_SETSIZE-1);
+     peer_cpu = number(argv[2], CPU_SETSIZE-1);
+@@ -163,7 +186,7 @@
+         if (kernels[j].n == n && !strcmp(kernels[j].kind, argv[7]))
+             w->k = kernels + j;
+     for (size_t j = 0; j < ARRAY_SIZE(groups); ++j)
+-        if (!strcmp(groups[j].name, argv[5]))
++        if (!strcmp(groups[j].name, "reg"))
+             w->g = groups+j;
+     if (!w->k || !w->g || w->cpu == peer_cpu || !__builtin_cpu_supports("clflushopt") ||
+         !__builtin_cpu_supports("avx2") || !__builtin_cpu_supports("avx512dq"))
+@@ -232,7 +255,8 @@
+     int woke = request(QUIT);
+     if (pthread_join(other, NULL))
+         fail("join");
+-    printf("],\"last_woke\":%d,\"sleeps\":%d,\"cpu_ns\":%lu,\"peer_ns\":%lu}\n",
++    printf("],\"applied\":\"%s\",\"pmu\":\"reg\",", applied);
++    printf("\"last_woke\":%d,\"sleeps\":%d,\"cpu_ns\":%lu,\"peer_ns\":%lu}\n",
+            woke, sleep_count, now(CLOCK_THREAD_CPUTIME_ID) - start, peer_ns);
+     return 0;
+ }

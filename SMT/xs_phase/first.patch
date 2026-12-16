@@ -1,0 +1,62 @@
+--- a/src/cpu/o3/commit.cc
++++ b/src/cpu/o3/commit.cc
+@@ -101,9 +101,10 @@
+ // Commit instance. No checkpoint or CPU switching is supported by this probe.
+ namespace
+ {
+-enum class RobTrial { Off, Orig, Tie, RR, Local, Bucket, Lag, Flags, Gated, Burst };
++enum class RobTrial { Off, Orig, Flip, Tie, RR, Local, Bucket, Lag, Flags, Gated, Burst };
+ RobTrial robTrial = RobTrial::Off;
+ ThreadID robTurn = 0;
++unsigned flipCountdown = 0;
+ unsigned burstSize = 1;
+ unsigned burstUsed = 0;
+ }
+@@ -192,6 +193,12 @@
+         const std::string policy(setting);
+         if (policy == "orig") {
+             robTrial = RobTrial::Orig;
++        } else if (policy == "first" || policy == "flip2" ||
++                   policy == "flip4" || policy == "flip8" ||
++                   policy == "flip16" || policy == "flip64" ||
++                   policy == "flip256") {
++            robTrial = RobTrial::Flip;
++            flipCountdown = policy == "first" ? 1 : std::stoi(policy.substr(4));
+         } else if (policy == "tie") {
+             robTrial = RobTrial::Tie;
+         } else if (policy == "rr") {
+@@ -2796,7 +2803,23 @@
+         const auto &info = robInfoFromIEW->iewInfo;
+         // Change only the winner of a real two-way capacity conflict.
+         // Keep the original priority in the trace for counterfactual checks.
+-        if (robTrial == RobTrial::Burst) {
++        if (robTrial == RobTrial::Flip) {
++            // Flip one actual two-way capacity loss. Before and after, keep
++            // the original active_arbiter selection, including T0 on ties.
++            assert(primary_tid == static_cast<ThreadID>(
++                smtBorrowPriority(info[1]) < smtBorrowPriority(info[0])));
++            if (flipCountdown == 1) {
++                for (const auto t : active_tids) {
++                    const unsigned n = std::min<unsigned>(
++                        fixedbuffer[t].size(), renameWidth);
++                    for (unsigned i = 0; i < n; ++i) {
++                        fatal_if(fixedbuffer[t][i].inst->isSquashed(),
++                                 "Ambiguous capacity conflict in Flip trial");
++                    }
++                }
++                primary_tid = 1 - primary_tid;
++            }
++        } else if (robTrial == RobTrial::Burst) {
+             primary_tid = robTurn;
+             rotateOnLoss = burstUsed + 1 == burstSize;
+         } else if (robTrial != RobTrial::Orig) {
+@@ -2856,6 +2879,9 @@
+                          smtBorrowPriority(info[0]), smtBorrowPriority(info[1]),
+                          robTurn, primary_tid, static_cast<unsigned>(rotateOnLoss),
+                          used0, used1, info[0].robCount, info[1].robCount, burstUsed);
++                if (robTrial == RobTrial::Flip && flipCountdown > 0) {
++                    --flipCountdown;
++                }
+                 if (robTrial == RobTrial::Burst) {
+                     burstUsed = rotateOnLoss ? 0 : burstUsed + 1;
+                 }

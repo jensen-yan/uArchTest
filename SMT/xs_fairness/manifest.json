@@ -1,0 +1,98 @@
+{
+  "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+  "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "sha256": {
+    "gem5.opt": "c27eb8ce58ac446b5fc1cc18654aa92f1a4a994deace79d508e1a49876394360",
+    "run.py": "7b41532c9531af9663d2f40947952b6be8f78e29d6c0a8a7109afdb8968ca6ba",
+    "loop.S": "e8a10a8a8b919adfbad3e09b19084f430ab1fee401a0f03a9b2031cececbdc3b",
+    "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+    "loop-0.elf": "65013d7b312549dbb74613fdab699bbd38339d12d724ff9255b8270dd7624b5f",
+    "loop-64.elf": "2fbf50d54eb19786c01a628d0afc4a810d6576c1cc71dde63bf6dc8bf9de4858",
+    "loop-0.bin": "8ae596d1022169dbee08bf7d86c082bcb7da98a3bc5a7fc2094e97ef8b6a2419"
+  },
+  "ticks": 500,
+  "warm": 4000,
+  "cycles": 3000,
+  "cases": {
+    "large": {
+      "rob": 352,
+      "preg": 224,
+      "rr": false,
+      "skip_tid": -1,
+      "base": 0,
+      "donor": 0
+    },
+    "rob25": {
+      "rob": 25,
+      "preg": 224,
+      "rr": false,
+      "skip_tid": -1,
+      "base": 0,
+      "donor": 0
+    },
+    "rob32": {
+      "rob": 32,
+      "preg": 224,
+      "rr": false,
+      "skip_tid": -1,
+      "base": 0,
+      "donor": 0
+    },
+    "rob40": {
+      "rob": 40,
+      "preg": 224,
+      "rr": false,
+      "skip_tid": -1,
+      "base": 0,
+      "donor": 0
+    },
+    "preg86": {
+      "rob": 352,
+      "preg": 86,
+      "rr": false,
+      "skip_tid": -1,
+      "base": 0,
+      "donor": 0
+    },
+    "rob25_rr": {
+      "rob": 25,
+      "preg": 224,
+      "rr": true,
+      "skip_tid": -1,
+      "base": 0,
+      "donor": 0
+    },
+    "preg86_rr": {
+      "rob": 352,
+      "preg": 86,
+      "rr": true,
+      "skip_tid": -1,
+      "base": 0,
+      "donor": 0
+    },
+    "rob25_skip0": {
+      "rob": 25,
+      "preg": 224,
+      "rr": false,
+      "skip_tid": 0,
+      "base": 0,
+      "donor": 0
+    },
+    "rob25_skip1": {
+      "rob": 25,
+      "preg": 224,
+      "rr": false,
+      "skip_tid": 1,
+      "base": 0,
+      "donor": 0
+    },
+    "large_reserve": {
+      "rob": 352,
+      "preg": 224,
+      "rr": false,
+      "skip_tid": -1,
+      "base": 72,
+      "donor": 64
+    }
+  }
+}

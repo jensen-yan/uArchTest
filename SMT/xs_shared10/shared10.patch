@@ -1,0 +1,179 @@
+diff --git a/configs/common/Options.py b/configs/common/Options.py
+index 1ccf8c47a8..5a652a7953 100644
+--- a/configs/common/Options.py
++++ b/configs/common/Options.py
+@@ -674,8 +674,12 @@ def addFSOptions(parser):
+ 
+ def addXiangshanCommonOptions(parser):
+     # Xiangshan related options
+-    parser.add_argument("--smt-shared-8", action="store_true",
+-                        help="Share eight pre-dispatch lanes in smt_idealkmhv3")
++    shared_lanes = parser.add_mutually_exclusive_group()
++    for width in (8, 10):
++        shared_lanes.add_argument(
++            f"--smt-shared-{width}", action="store_const", const=width,
++            dest="smt_shared_width",
++            help=f"Share {width} pre-dispatch lanes in smt_idealkmhv3")
+     parser.add_argument("--enable-spmt", action="store_true", default=False,
+                         help="Enable strict two-thread SpMT resource partitioning")
+     parser.add_argument("--xiangshan-system", action="store_true",
+diff --git a/configs/example/smt_idealkmhv3.py b/configs/example/smt_idealkmhv3.py
+index 732b6cb1b7..541faba757 100644
+--- a/configs/example/smt_idealkmhv3.py
++++ b/configs/example/smt_idealkmhv3.py
+@@ -131,11 +131,11 @@ if __name__ == '__m5_main__':
+     setSharedLSQParams(args, test_sys)
+     setDualFrontendProbeParams(test_sys, ruby=args.ruby)
+     setTidPartitionedPredictorParams(test_sys)
+-    if args.smt_shared_8:
++    if args.smt_shared_width:
+         for cpu in test_sys.cpu:
+             cpu.smtSharedPreDispatch = True
+-            cpu.decodeWidth = 8
+-            cpu.renameWidth = 8
++            cpu.decodeWidth = args.smt_shared_width
++            cpu.renameWidth = args.smt_shared_width
+ 
+     root = Root(full_system=True, system=test_sys)
+ 
+diff --git a/src/cpu/o3/comm.hh b/src/cpu/o3/comm.hh
+index 840708bb5a..35ef4eed0e 100644
+--- a/src/cpu/o3/comm.hh
++++ b/src/cpu/o3/comm.hh
+@@ -621,7 +621,7 @@ struct StallSignals
+     bool blockDecode[MaxThreads];// rename to decode
+     bool blockRename[MaxThreads];// iew to rename (if iew is stalling, rename all threads would be stalled)
+     bool blockIEW[MaxThreads];// commit to iew
+-    // Shared-8 may leave a tail in the ROB input while IEW drains the
++    // Lane sharing may leave a tail in the ROB input while IEW drains the
+     // already allocated prefix. A trap or squash still blocks both.
+     bool allowRobDrain[MaxThreads]{};
+     unsigned lsqRenameLimit[MaxThreads]{};
+diff --git a/src/cpu/o3/cpu.cc b/src/cpu/o3/cpu.cc
+index b79b51ce66..5519aa5a21 100644
+--- a/src/cpu/o3/cpu.cc
++++ b/src/cpu/o3/cpu.cc
+@@ -160,14 +160,15 @@ CPU::CPU(const BaseO3CPUParams &params)
+ {
+     fatal_if(smtSharedPreDispatch &&
+              (params.numThreads != 2 || params.smtNumPreDispatchThreads != 2 ||
+-              params.decodeWidth != 8 || params.renameWidth != 8 ||
++              (params.decodeWidth != 8 && params.decodeWidth != 10) ||
++              params.renameWidth != params.decodeWidth ||
+               params.renameToROBDelay != 1 || params.renameToIEWDelay != 1 ||
+               params.decodeToRenameDelay != 1 || params.enableDispatchStage),
+-             "Shared-8 requires two SMT paths, equal widths of eight, "
++             "Shared lanes require two SMT paths, equal widths of 8 or 10, "
+              "one-cycle rename links and direct dispatch");
+ #if GEM5_ENABLE_MATRIX
+     fatal_if(smtSharedPreDispatch && params.enableMatrixBackend,
+-             "Shared-8 does not support the matrix backend");
++             "Lane sharing does not support the matrix backend");
+ #endif
+ 
+     if (!params.switched_out) {
+diff --git a/src/cpu/o3/decode.cc b/src/cpu/o3/decode.cc
+index dcc9d620cd..3d06bab854 100644
+--- a/src/cpu/o3/decode.cc
++++ b/src/cpu/o3/decode.cc
+@@ -225,7 +225,7 @@ Decode::DecodeStats::DecodeStats(CPU *cpu, const BaseO3CPUParams &params,
+       ADD_STAT(threadsDecodedPerCycle, statistics::units::Count::get(),
+                "Distinct SMT threads decoded in one cycle"),
+       ADD_STAT(smtLaneSplit, statistics::units::Cycle::get(),
+-               "Shared-8 nonempty cycles indexed by 9 * T0 lanes + T1 lanes"),
++               "Nonempty shared cycles indexed by (width + 1) * T0 + T1"),
+       ADD_STAT(instsDecodedPerCycle, statistics::units::Count::get(),
+                "Instructions decoded across all SMT threads in one cycle"),
+       ADD_STAT(squashedInsts, statistics::units::Count::get(),
+@@ -293,7 +293,7 @@ Decode::DecodeStats::DecodeStats(CPU *cpu, const BaseO3CPUParams &params,
+     controlMispred.prereq(controlMispred);
+     decodedInsts.prereq(decodedInsts);
+     threadsDecodedPerCycle.init(0, MaxThreads, 1).flags(statistics::pdf);
+-    smtLaneSplit.init(81).flags(statistics::nozero);
++    smtLaneSplit.init(121).flags(statistics::nozero);
+     instsDecodedPerCycle.init(0, MaxWidth, 1).flags(statistics::pdf);
+     squashedInsts.prereq(squashedInsts);
+     mispredictedByPC.flags(statistics::total);
+@@ -921,8 +921,10 @@ Decode::tick()
+ 
+     stats.threadsDecodedPerCycle.sample(decoded_threads_this_cycle);
+     if (cpu->smtSharedPreDispatch && decoded_this_cycle) {
+-        panic_if(decoded_this_cycle > 8, "Exceeded shared decode width");
+-        ++stats.smtLaneSplit[9 * t0_lanes + (decoded_this_cycle - t0_lanes)];
++        panic_if(decoded_this_cycle > decodeWidth,
++                 "Exceeded shared decode width");
++        const unsigned t1_lanes = decoded_this_cycle - t0_lanes;
++        ++stats.smtLaneSplit[(decodeWidth + 1) * t0_lanes + t1_lanes];
+     }
+     stats.instsDecodedPerCycle.sample(decoded_this_cycle);
+ 
+diff --git a/src/cpu/o3/iew.cc b/src/cpu/o3/iew.cc
+index 7dd0ab1690..66fb1f44f3 100644
+--- a/src/cpu/o3/iew.cc
++++ b/src/cpu/o3/iew.cc
+@@ -240,7 +240,7 @@ IEW::IEWStats::IEWStats(CPU *cpu)
+              "Number of branch mispredicts detected at execute",
+              predictedTakenIncorrect + predictedNotTakenIncorrect),
+     ADD_STAT(smtLaneSplit, statistics::units::Cycle::get(),
+-             "Shared-8 nonempty cycles indexed by 9 * T0 lanes + T1 lanes"),
++             "Nonempty shared cycles indexed by (width + 1) * T0 + T1"),
+     ADD_STAT(dispDist, statistics::units::Count::get(),
+              "Number of instructions dispatched in one cycle"),
+     ADD_STAT(dispatchThreadsPerCycle, statistics::units::Count::get(),
+@@ -347,7 +347,7 @@ IEW::IEWStats::IEWStats(CPU *cpu)
+         .flags(statistics::total);
+ 
+ 
+-    smtLaneSplit.init(81).flags(statistics::nozero);
++    smtLaneSplit.init(121).flags(statistics::nozero);
+     dispDist.init(0, MaxWidth, 1).flags(statistics::pdf);
+     dispatchThreadsPerCycle.init(0, MaxThreads, 1).flags(statistics::pdf);
+ 
+@@ -1784,8 +1784,10 @@ IEW::dispatchInsts()
+             iew_info.iqCount = scheduler->getIQInsts(tid);
+         }
+         if (cpu->smtSharedPreDispatch && dispatched_total) {
+-            panic_if(dispatched_total > 8, "Exceeded shared iew width");
+-            ++iewStats.smtLaneSplit[9 * t0_lanes + (dispatched_total - t0_lanes)];
++            panic_if(dispatched_total > renameWidth,
++                     "Exceeded shared iew width");
++            const unsigned t1_lanes = dispatched_total - t0_lanes;
++            ++iewStats.smtLaneSplit[(renameWidth + 1) * t0_lanes + t1_lanes];
+         }
+         if (!enableDispatchStage) {
+             iewStats.dispDist.sample(dispatched_total);
+diff --git a/src/cpu/o3/rename.cc b/src/cpu/o3/rename.cc
+index 2bbd4a702d..98698a9a69 100644
+--- a/src/cpu/o3/rename.cc
++++ b/src/cpu/o3/rename.cc
+@@ -137,7 +137,7 @@ Rename::RenameStats::RenameStats(CPU *cpu, Rename *rename)
+       ADD_STAT(threadsRenamedPerCycle, statistics::units::Count::get(),
+                "Distinct SMT threads renamed in one cycle"),
+       ADD_STAT(smtLaneSplit, statistics::units::Cycle::get(),
+-               "Shared-8 nonempty cycles indexed by 9 * T0 lanes + T1 lanes"),
++               "Nonempty shared cycles indexed by (width + 1) * T0 + T1"),
+       ADD_STAT(instsRenamedPerCycle, statistics::units::Count::get(),
+                "Instructions renamed across all SMT threads in one cycle"),
+       ADD_STAT(squashedInsts, statistics::units::Count::get(),
+@@ -208,7 +208,7 @@ Rename::RenameStats::RenameStats(CPU *cpu, Rename *rename)
+     threadsRenamedPerCycle
+         .init(0, rename->numPreDispatchThreads, 1)
+         .flags(statistics::pdf);
+-    smtLaneSplit.init(81).flags(statistics::nozero);
++    smtLaneSplit.init(121).flags(statistics::nozero);
+     instsRenamedPerCycle
+         .init(0, rename->aggregateRenameWidth, 1)
+         .flags(statistics::pdf);
+@@ -649,8 +649,10 @@ Rename::tick()
+ 
+     stats.threadsRenamedPerCycle.sample(threads_renamed);
+     if (cpu->smtSharedPreDispatch && renamed_this_cycle) {
+-        panic_if(renamed_this_cycle > 8, "Exceeded shared rename width");
+-        ++stats.smtLaneSplit[9 * t0_lanes + (renamed_this_cycle - t0_lanes)];
++        panic_if(renamed_this_cycle > renameWidth,
++                 "Exceeded shared rename width");
++        const unsigned t1_lanes = renamed_this_cycle - t0_lanes;
++        ++stats.smtLaneSplit[(renameWidth + 1) * t0_lanes + t1_lanes];
+     }
+     stats.instsRenamedPerCycle.sample(renamed_this_cycle);
+ 

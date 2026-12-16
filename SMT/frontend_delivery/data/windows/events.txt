@@ -1,0 +1,13 @@
+  op_cache_hit_miss.all_op_cache_accesses
+       [Op cache accesses of all types]
+        default_core/event=0x28f,umask=0x7/
+  op_cache_hit_miss.op_cache_hit
+       [Op cache hits]
+        default_core/event=0x28f,umask=0x3/
+  op_cache_hit_miss.op_cache_miss
+       [Op cache misses]
+        default_core/event=0x28f,umask=0x4/
+--
+  bp_l1_tlb_fetch_hit.all
+       [Instruction fetches that hit in the L1 ITLB for all page sizes]
+        default_core/event=0x94,umask=0x7/

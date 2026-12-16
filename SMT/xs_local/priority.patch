@@ -1,0 +1,114 @@
+--- a/src/cpu/o3/commit.cc
++++ b/src/cpu/o3/commit.cc
+@@ -101,9 +101,11 @@
+ // Commit instance. No checkpoint or CPU switching is supported by this probe.
+ namespace
+ {
+-enum class RobTrial { Off, Orig, Tie, RR };
++enum class RobTrial { Off, Orig, Tie, RR, Local, Bucket, Lag, Flags, Gated, Burst };
+ RobTrial robTrial = RobTrial::Off;
+ ThreadID robTurn = 0;
++unsigned burstSize = 1;
++unsigned burstUsed = 0;
+ }
+ 
+ void
+@@ -194,6 +196,20 @@
+             robTrial = RobTrial::Tie;
+         } else if (policy == "rr") {
+             robTrial = RobTrial::RR;
++        } else if (policy == "local") {
++            robTrial = RobTrial::Local;
++        } else if (policy == "bucket") {
++            robTrial = RobTrial::Bucket;
++        } else if (policy == "lag") {
++            robTrial = RobTrial::Lag;
++        } else if (policy == "flags") {
++            robTrial = RobTrial::Flags;
++        } else if (policy == "gated") {
++            robTrial = RobTrial::Gated;
++        } else if (policy == "burst4" || policy == "burst8" ||
++                   policy == "burst16" || policy == "burst32") {
++            robTrial = RobTrial::Burst;
++            burstSize = std::stoi(policy.substr(5));
+         } else {
+             fatal("Invalid XS_ROB_ARB policy: %s", setting);
+         }
+@@ -2697,11 +2713,13 @@
+     // Only change the order when both SMT2 windows cannot fit together.
+     // Preserve both existing canAllocate checks, including per-thread quotas.
+     bool trialPressure = false;
++    unsigned used0 = 0, used1 = 0;
+     if (robTrial != RobTrial::Off) {
+         const unsigned lanes1 =
+             std::min<unsigned>(fixedbuffer[1].size(), renameWidth);
+-        trialPressure = window && lanes1 &&
+-            rob->getThreadEntries(0) + rob->getThreadEntries(1) +
++        used0 = rob->getThreadEntries(0);
++        used1 = rob->getThreadEntries(1);
++        trialPressure = window && lanes1 && used0 + used1 +
+             window + lanes1 > rob->getTotalEntries();
+     }
+ 
+@@ -2758,7 +2776,7 @@
+         stallSig->iewBlockReason[i] = block ? block_reason : StallReason::NoStall;
+         if (active) {
+             active_tids.push_back(i);
+-            const auto score = trialPressure && robTrial == RobTrial::RR ?
++            const auto score = trialPressure && robTrial >= RobTrial::RR ?
+                 0ULL : smtBorrowPriority(robInfoFromIEW->iewInfo[i]);
+             const auto freeze = active_arbiter.observe(i, score);
+             if (numPreDispatchThreads == 1) {
+@@ -2776,11 +2794,31 @@
+     const bool trialContested = trialPressure && active_tids.size() == 2;
+     if (trialContested) {
+         const auto &info = robInfoFromIEW->iewInfo;
+-        rotateOnLoss = robTrial == RobTrial::RR ||
+-            (robTrial == RobTrial::Tie &&
+-             smtBorrowPriority(info[0]) == smtBorrowPriority(info[1]));
+-        if (rotateOnLoss) {
++        // Change only the winner of a real two-way capacity conflict.
++        // Keep the original priority in the trace for counterfactual checks.
++        if (robTrial == RobTrial::Burst) {
+             primary_tid = robTurn;
++            rotateOnLoss = burstUsed + 1 == burstSize;
++        } else if (robTrial != RobTrial::Orig) {
++            auto priority = [&](ThreadID t) -> uint64_t {
++                const unsigned used = t == 0 ? used0 : used1;
++                if (robTrial == RobTrial::RR) return 0;
++                if (robTrial == RobTrial::Tie) return smtBorrowPriority(info[t]);
++                if (robTrial == RobTrial::Local) return used;
++                if (robTrial == RobTrial::Bucket) return used >> 4;
++                if (robTrial == RobTrial::Lag) return info[t].robCount;
++                const unsigned flags = 2 * smtHasMemoryPressure(info[t]) +
++                                       smtHasBorrowThrottleStall(info[t]);
++                if (robTrial == RobTrial::Flags) return flags;
++                return (flags << 9) | used;
++            };
++            const uint64_t a = priority(0), b = priority(1);
++            rotateOnLoss = a == b;
++            primary_tid = rotateOnLoss ? robTurn : static_cast<ThreadID>(b < a);
++        } else {
++            // 'orig' retains active_arbiter.selected().
++            assert(primary_tid == static_cast<ThreadID>(
++                smtBorrowPriority(info[1]) < smtBorrowPriority(info[0])));
+         }
+     }
+     if (primary_tid == InvalidThreadID) {
+@@ -2813,9 +2851,14 @@
+                 // Under RR these scores are diagnostic only.
+                 const auto &info = robInfoFromIEW->iewInfo;
+                 DPRINTFV(debug::Commit || debug::ROB,
+-                         "XSARB p0=%llu p1=%llu next=%u first=%u rotate=%u\n",
++                         "XSARB p0=%llu p1=%llu next=%u first=%u rotate=%u "
++                         "u0=%u u1=%u lag0=%u lag1=%u burst=%u\n",
+                          smtBorrowPriority(info[0]), smtBorrowPriority(info[1]),
+-                         robTurn, primary_tid, static_cast<unsigned>(rotateOnLoss));
++                         robTurn, primary_tid, static_cast<unsigned>(rotateOnLoss),
++                         used0, used1, info[0].robCount, info[1].robCount, burstUsed);
++                if (robTrial == RobTrial::Burst) {
++                    burstUsed = rotateOnLoss ? 0 : burstUsed + 1;
++                }
+                 if (rotateOnLoss) {
+                     robTurn = tid;
+                 }

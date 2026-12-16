@@ -1,0 +1,15 @@
+{
+  "launched": 1957,
+  "accepted": 1216,
+  "rejected": 741,
+  "rejection_tags": {
+    "cpu_busy": 31,
+    "descheduled": 352,
+    "sibling_busy": 149,
+    "unpaired": 241
+  },
+  "configs": 152,
+  "matched_pairs": 608,
+  "observed_cores": 65,
+  "raw_sha256": "e23e46f10408d2add9f4a671db724ace5ebc74cd044eab8c8cd036b2a00be392"
+}

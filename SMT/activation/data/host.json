@@ -1,0 +1,82 @@
+{
+  "utc": "2026-12-15T05:27:01.103727+00:00",
+  "argv": [
+    "collect.py",
+    "data"
+  ],
+  "reps": 4,
+  "seed": 39271,
+  "controller": 103,
+  "socket": 1,
+  "pool": [
+    [
+      [
+        96,
+        288
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        97,
+        289
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        98,
+        290
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        99,
+        291
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        100,
+        292
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        101,
+        293
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        102,
+        294
+      ],
+      "96-103,288-295"
+    ]
+  ],
+  "smoke": false,
+  "hostname": "node037.bosccluster.com",
+  "kernel": "6.8.0-149-generic",
+  "cpuinfo": "processor\t: 96\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC 9684X 96-Core Processor\nstepping\t: 2\nmicrocode\t: 0xa101248\ncpu MHz\t\t: 3649.363\ncache size\t: 1024 KB\nphysical id\t: 1\nsiblings\t: 192\ncore id\t\t: 0\ncpu cores\t: 96\napicid\t\t: 256\ninitial apicid\t: 256\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin cppc amd_ibpb_ret arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid overflow_recov succor smca fsrm flush_l1d debug_swap ibpb_exit_to_user\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso tsa vmscape\nbogomips\t: 5099.98\nTLB size\t: 3584 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 52 bits physical, 57 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "nmi_watchdog": "1",
+  "source_sha256": {
+    "activation.c": "e81441de0aa0ab48fcdb4e828be69081587bc4f96c738643a02537d1c8279dab",
+    "Makefile": "b64edd9262c8cbbba1f036eb46a8ad0ed49adaf576692fb3743f13d3a1f4e960",
+    "plan.py": "6da5e24220e66375fe7f8d8a76c20526b4dc3d39796ea149d8106a56b252463f",
+    "quality.py": "92e100e8165504504b33d6b670d70f5a757ac63f4aaa6fb9e502aca6648d0296",
+    "collect.py": "2c6ae45e9c7399d39448ec843ca4684b4ae70aadcd42b4b6285df7ca1ab74d7f",
+    "verify.py": "7d2fd9ca37749685e015d54e924ae7d7c39cc0ce204775e7d4e22bbb188f1d8c",
+    "../native/generate.py": "2ec372677e0a7f264dbfde7cc686dbddf1a2fef294fd3635f741557d301962e7",
+    "../native/probe.c": "eb9794263cdb6117051d6c78efc17b62fc9ee819fe3963d923fbe9f1a8c8a3c4",
+    "../scripts/run.py": "d729cae1634da1a61089378b8bdbbf14a4852444b4da35625ad468e13cf3e393"
+  },
+  "binary_sha256": "d2e81dd17268e552d317b9ca4384e8e285a328d90543e364fddb6c25b0316524",
+  "pre_ms": 20,
+  "ticks_per_sec": 100
+}

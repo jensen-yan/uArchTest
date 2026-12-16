@@ -1,0 +1,126 @@
+--- dose.c
++++ dose.c
+@@ -19,20 +19,70 @@
+ static clockid_t peer_clock;
+ static char status_file[96];
+ 
++#include "setup.h"
++
++struct treatment {
++    initializer *fn;
++    unsigned value;
++    const char *code;
++};
++static struct treatment program[3][2];
++static char applied[19];
++static bool active_first;
++
++// The assembly gate preserves the probe arguments. Its initializer only
++// changes EDI, K or ZMM registers. There are no library calls before T0's loop.
++initializer *active_t0_fn = untouched;
++unsigned active_t0_value;
++kernel_fn *original_kernel;
++extern kernel_fn dose_gate;
++
++static bool parse(const char *s, bool fp, struct treatment *t)
++{
++    if (s[1] < '0' || s[1] > '9' || s[2] < '0' || s[2] > '9') return false;
++    int n = 10*(s[1]-'0') + (s[2]-'0');
++    if (n > (fp ? 32 : 8)) return false;
++    if (!(n ? (s[0]=='W' || s[0]=='Z') : (s[0]=='X' || s[0]=='N'))) return false;
++    t->code = s;
++    t->value = s[0] == 'W' ? 0x3517u : 0;
++    t->fn = s[0]=='N' ? untouched : fp ? init_fp[n] : init_mask[n];
++    return true;
++}
++
++static void prepare_peer(int i)
++{
++    if (i < 0 || i > 2) fail("bad peer phase");
++    struct treatment t = program[i][1];
++    memcpy(applied + 6*i + 3, t.code, 3);
++    t.fn(t.value);
++}
++
++static void prepare_target(int i)
++{
++    struct treatment t = program[i][0];
++    memcpy(applied + 6*i, t.code, 3);
++    active_t0_fn = t.fn;
++    active_t0_value = t.value;
++}
++
+ static void *peer_main(void *unused)
+ {
+     (void)unused;
+     bind_cpu(peer_cpu);
+     uint64_t start = now(CLOCK_THREAD_CPUTIME_ID), blocks = 0;
+     atomic_store(&peer_tid, (int)syscall(SYS_gettid));
++    int phase = -1;
++    if (active_first) prepare_peer(++phase);
+     for (;;) {
+         int cmd = atomic_load(&command);
+         if (cmd == QUIT)
+             break;
+         if (cmd == SLEEP) {
++            prepare_peer(++phase);
+             if (syscall(SYS_futex, &command, FUTEX_WAIT_PRIVATE, SLEEP, NULL, NULL, 0))
+                 fail("futex wait");
+             ++sleep_count;
++            if (atomic_load(&command) == ACTIVE) prepare_peer(++phase);
+         } else {
+             for (int i = 0; i < 256; ++i)
+                 _mm_pause();
+@@ -150,10 +200,15 @@
+ int main(int argc, char **argv)
+ {
+     if (argc != 8 || (strcmp(argv[4], "ASA") && strcmp(argv[4], "SAS")) ||
+-        (strcmp(argv[5], "mem") && strcmp(argv[5], "reg"))) {
+-        fprintf(stderr, "%s cpu sibling n ASA|SAS mem|reg seed kind\n", argv[0]);
++        strlen(argv[5]) != 18) {
++        fprintf(stderr, "%s cpu sibling n ASA|SAS phase_program seed kind\n", argv[0]);
+         return 2;
+     }
++    active_first = argv[4][0]=='A';
++    for (int i = 0; i < 3; ++i)
++        for (int j = 0; j < 2; ++j)
++            if (!parse(argv[5] + 6*i + 3*j, !strcmp(argv[7], "fp"), &program[i][j]))
++                return 2;
+     struct worker *w = jobs;
+     w->cpu = number(argv[1], CPU_SETSIZE-1);
+     peer_cpu = number(argv[2], CPU_SETSIZE-1);
+@@ -163,11 +218,15 @@
+         if (kernels[j].n == n && !strcmp(kernels[j].kind, argv[7]))
+             w->k = kernels + j;
+     for (size_t j = 0; j < ARRAY_SIZE(groups); ++j)
+-        if (!strcmp(groups[j].name, argv[5]))
++        if (!strcmp(groups[j].name, "reg"))
+             w->g = groups+j;
+     if (!w->k || !w->g || w->cpu == peer_cpu || !__builtin_cpu_supports("clflushopt") ||
+         !__builtin_cpu_supports("avx2") || !__builtin_cpu_supports("avx512dq"))
+         return 2;
++    struct kernel gated = *w->k;
++    original_kernel = gated.run;
++    gated.run = dose_gate;
++    w->k = &gated;
+     bind_cpu(w->cpu);
+     uint64_t start = now(CLOCK_THREAD_CPUTIME_ID);
+     pairs = 32768;
+@@ -193,6 +252,7 @@
+            w->cpu, peer_cpu, atomic_load(&peer_tid));
+     for (int i = 0; i < 3; ++i) {
+         char mode = argv[4][i];
++        prepare_target(i);
+         uint64_t t0 = now(RAW), before = atomic_load(&progress);
+         int woke = request(mode == 'A' ? ACTIVE : SLEEP);
+         while (mode == 'A' ? atomic_load(&progress) == before : observe().state != 'S') {
+@@ -232,7 +292,8 @@
+     int woke = request(QUIT);
+     if (pthread_join(other, NULL))
+         fail("join");
+-    printf("],\"last_woke\":%d,\"sleeps\":%d,\"cpu_ns\":%lu,\"peer_ns\":%lu}\n",
++    printf("],\"applied\":\"%s\",\"pmu\":\"reg\",", applied);
++    printf("\"last_woke\":%d,\"sleeps\":%d,\"cpu_ns\":%lu,\"peer_ns\":%lu}\n",
+            woke, sleep_count, now(CLOCK_THREAD_CPUTIME_ID) - start, peer_ns);
+     return 0;
+ }

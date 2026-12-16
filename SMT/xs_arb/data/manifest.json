@@ -1,0 +1,506 @@
+{
+  "binary_sha256": {
+    "stock": "500999f5b308dc819d9e2c54c4a1148f5df4bbe98fda9dfbd44b5d96f0726699",
+    "patched": "dcd3a587b3700ddf5036b42e5b1a933221fa86016b8776044abf62f72142f0c1"
+  },
+  "source_sha256": {
+    "xs_arb/run.py": "d3402fa2c8eeef6040635fd9c7a8054d81249076abfe8e31b4177f05fbfcfd42",
+    "xs_arb/analyze.py": "22c69f669970ece325c5929d06d96daed0d7c11e94d8864f94d8f9e1f6923e37",
+    "xs_arb/rob-admission.patch": "0d6697e710c9053b720a05859050017f32ac9a3c9c2b674a98379d18f71a695d",
+    "xs_fairness/run.py": "7b41532c9531af9663d2f40947952b6be8f78e29d6c0a8a7109afdb8968ca6ba",
+    "xs_fairness/analyze.py": "ae9bd38617ac896ad3a3a5b8bb004019261b9a252ca04164ecc985894b532f76",
+    "xs_policy/run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+    "xs_arb/pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+    "xs_policy/analyze.py": "0392b713c03247a9fda29e74e6eea08af29d57b74a2b64ec5af78d90f82a5b7d",
+    "xs_arb/collect.py": "7d62294fcee3451c267a2adbd12aa3d07c432cc032262d7150dcf43acdf28cd4"
+  },
+  "runs": {
+    "arb-final-arithmetic": {
+      "suite": "fairness",
+      "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+      "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "sha256": {
+        "run.py": "7b41532c9531af9663d2f40947952b6be8f78e29d6c0a8a7109afdb8968ca6ba",
+        "loop.S": "e8a10a8a8b919adfbad3e09b19084f430ab1fee401a0f03a9b2031cececbdc3b",
+        "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+        "loop-0.bin": "8ae596d1022169dbee08bf7d86c082bcb7da98a3bc5a7fc2094e97ef8b6a2419"
+      },
+      "ticks": 500,
+      "warm": 4000,
+      "cycles": 3000,
+      "cases": {
+        "rob25": {
+          "rob": 25,
+          "preg": 224,
+          "rr": false,
+          "skip_tid": -1,
+          "base": 0,
+          "donor": 0
+        },
+        "rob25_skip0": {
+          "rob": 25,
+          "preg": 224,
+          "rr": false,
+          "skip_tid": 0,
+          "base": 0,
+          "donor": 0
+        },
+        "rob25_skip1": {
+          "rob": 25,
+          "preg": 224,
+          "rr": false,
+          "skip_tid": 1,
+          "base": 0,
+          "donor": 0
+        },
+        "rob32": {
+          "rob": 32,
+          "preg": 224,
+          "rr": false,
+          "skip_tid": -1,
+          "base": 0,
+          "donor": 0
+        },
+        "rob40": {
+          "rob": 40,
+          "preg": 224,
+          "rr": false,
+          "skip_tid": -1,
+          "base": 0,
+          "donor": 0
+        },
+        "large_reserve": {
+          "rob": 352,
+          "preg": 224,
+          "rr": false,
+          "skip_tid": -1,
+          "base": 72,
+          "donor": 64
+        }
+      }
+    },
+    "arb-final-ctrl200": {
+      "suite": "pressure",
+      "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+      "ticks": 333,
+      "warm": 8192,
+      "cycles": 262144,
+      "pairs": [
+        "a200-b192",
+        "b192-a200"
+      ],
+      "policies": {
+        "borrow": [
+          72,
+          64
+        ]
+      },
+      "pcs": {
+        "a200": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66660,
+          "loop": 65856,
+          "loop_end": 67460
+        },
+        "b192": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 266052,
+          "loop": 265280,
+          "loop_end": 266820
+        }
+      },
+      "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "qemu": "qemu-riscv64 version 9.1.1",
+      "sha256": {
+        "pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+        "pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+        "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+        "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+        "a200.elf": "0404f63371f51cdf370826b0c18e89ec7cf27292a3ebddfc647c7e498e32fe0a",
+        "b192.elf": "300ba2ffdb9ef9e8a560cb55c4686a8f3f2b905807861099ead44004792dc19c"
+      }
+    },
+    "arb-final-policy": {
+      "suite": "policy",
+      "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+      "ticks": 333,
+      "warm": 8192,
+      "cycles": 65536,
+      "pairs": [
+        "weight-rng",
+        "rng-weight"
+      ],
+      "policies": {
+        "borrow": [
+          72,
+          64
+        ]
+      },
+      "pcs": {
+        "rng": {
+          "done_work": 657596,
+          "loop": 657472,
+          "loop_end": 657600
+        },
+        "weight": {
+          "done_work": 65896,
+          "loop": 65856,
+          "loop_end": 65900
+        }
+      },
+      "seed": 4427,
+      "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "qemu": "qemu-riscv64 version 9.1.1",
+      "sha256": {
+        "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+        "kernels.S": "ac4d133e52412a941a366ec81d8994322eb194556f89e0ccd894f6af94bb5a08",
+        "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+        "graph.bin": "e83c4791f76505e75ce75d35c82534db9db45031e58223060edaacf45d95a077",
+        "key.bin": "cf1a1e8436bde6bbe781b7164e3a93af7b2748d9a661daff9bc8ab0449328bbb",
+        "values.bin": "3e02c001def161ec4fbca4747e3a15b558e53b5c23fde4dc808d439c2326d628",
+        "rng.elf": "d64a87629dde27858ea2b006ca495a16ab944c2fa2cdc325d740382eaf9f175b",
+        "weight.elf": "955ecfb5e299efcc68c1575891dcf759e4a77fa5e8fe0e7d0d0f404c22b1769b"
+      }
+    },
+    "arb-final-reverse": {
+      "suite": "pressure",
+      "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+      "ticks": 333,
+      "warm": 8192,
+      "cycles": 262144,
+      "pairs": [
+        "b176-a176",
+        "b192-a192"
+      ],
+      "policies": {
+        "borrow": [
+          72,
+          64
+        ]
+      },
+      "pcs": {
+        "a176": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66564,
+          "loop": 65856,
+          "loop_end": 67268
+        },
+        "a192": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66628,
+          "loop": 65856,
+          "loop_end": 67396
+        },
+        "b176": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 265988,
+          "loop": 265280,
+          "loop_end": 266692
+        },
+        "b192": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 266052,
+          "loop": 265280,
+          "loop_end": 266820
+        }
+      },
+      "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "qemu": "qemu-riscv64 version 9.1.1",
+      "sha256": {
+        "pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+        "pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+        "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+        "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+        "a176.elf": "ff9bcc8e506caee63c2548b88b8108d4e8395974f390b0f243a0f613e99be0e8",
+        "a192.elf": "9c71fe7643a27a80a571b1f344a52a0b762773b04ea901a9db3a9952434afa26",
+        "b176.elf": "34fcc1f76792b6d74437415f3bcc57c9abdd587b4402e2cf27e905da5d41026e",
+        "b192.elf": "300ba2ffdb9ef9e8a560cb55c4686a8f3f2b905807861099ead44004792dc19c"
+      }
+    },
+    "arb-final-short": {
+      "suite": "pressure",
+      "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+      "ticks": 333,
+      "warm": 8192,
+      "cycles": 65536,
+      "pairs": [
+        "a176-b176",
+        "a192-b192",
+        "a184-b192",
+        "b192-a184",
+        "a200-b192",
+        "b192-a200"
+      ],
+      "policies": {
+        "borrow": [
+          72,
+          64
+        ]
+      },
+      "pcs": {
+        "a176": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66564,
+          "loop": 65856,
+          "loop_end": 67268
+        },
+        "a184": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66596,
+          "loop": 65856,
+          "loop_end": 67332
+        },
+        "a192": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66628,
+          "loop": 65856,
+          "loop_end": 67396
+        },
+        "a200": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66660,
+          "loop": 65856,
+          "loop_end": 67460
+        },
+        "b176": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 265988,
+          "loop": 265280,
+          "loop_end": 266692
+        },
+        "b192": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 266052,
+          "loop": 265280,
+          "loop_end": 266820
+        }
+      },
+      "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "qemu": "qemu-riscv64 version 9.1.1",
+      "sha256": {
+        "pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+        "pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+        "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+        "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+        "a176.elf": "ff9bcc8e506caee63c2548b88b8108d4e8395974f390b0f243a0f613e99be0e8",
+        "a184.elf": "89f21de3c930c7722a8a81998fb6fa1c44839bc635e28f18b215f42affeaaf91",
+        "a192.elf": "9c71fe7643a27a80a571b1f344a52a0b762773b04ea901a9db3a9952434afa26",
+        "a200.elf": "0404f63371f51cdf370826b0c18e89ec7cf27292a3ebddfc647c7e498e32fe0a",
+        "b176.elf": "34fcc1f76792b6d74437415f3bcc57c9abdd587b4402e2cf27e905da5d41026e",
+        "b192.elf": "300ba2ffdb9ef9e8a560cb55c4686a8f3f2b905807861099ead44004792dc19c"
+      }
+    },
+    "arb-reserve-a176-b176": {
+      "suite": "pressure",
+      "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+      "ticks": 333,
+      "warm": 8192,
+      "cycles": 262144,
+      "pairs": [
+        "a176-b176"
+      ],
+      "policies": {
+        "borrow": [
+          72,
+          64
+        ],
+        "fixed": [
+          72,
+          72
+        ],
+        "half": [
+          176,
+          176
+        ]
+      },
+      "pcs": {
+        "a176": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66564,
+          "loop": 65856,
+          "loop_end": 67268
+        },
+        "b176": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 265988,
+          "loop": 265280,
+          "loop_end": 266692
+        }
+      },
+      "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "qemu": "qemu-riscv64 version 9.1.1",
+      "sha256": {
+        "pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+        "pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+        "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+        "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+        "a176.elf": "ff9bcc8e506caee63c2548b88b8108d4e8395974f390b0f243a0f613e99be0e8",
+        "b176.elf": "34fcc1f76792b6d74437415f3bcc57c9abdd587b4402e2cf27e905da5d41026e"
+      }
+    },
+    "arb-reserve-a184-b192": {
+      "suite": "pressure",
+      "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+      "ticks": 333,
+      "warm": 8192,
+      "cycles": 262144,
+      "pairs": [
+        "a184-b192"
+      ],
+      "policies": {
+        "borrow": [
+          72,
+          64
+        ],
+        "fixed": [
+          72,
+          72
+        ],
+        "half": [
+          176,
+          176
+        ]
+      },
+      "pcs": {
+        "a184": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66596,
+          "loop": 65856,
+          "loop_end": 67332
+        },
+        "b192": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 266052,
+          "loop": 265280,
+          "loop_end": 266820
+        }
+      },
+      "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "qemu": "qemu-riscv64 version 9.1.1",
+      "sha256": {
+        "pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+        "pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+        "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+        "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+        "a184.elf": "89f21de3c930c7722a8a81998fb6fa1c44839bc635e28f18b215f42affeaaf91",
+        "b192.elf": "300ba2ffdb9ef9e8a560cb55c4686a8f3f2b905807861099ead44004792dc19c"
+      }
+    },
+    "arb-reserve-a192-b192": {
+      "suite": "pressure",
+      "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+      "ticks": 333,
+      "warm": 8192,
+      "cycles": 262144,
+      "pairs": [
+        "a192-b192"
+      ],
+      "policies": {
+        "borrow": [
+          72,
+          64
+        ],
+        "fixed": [
+          72,
+          72
+        ],
+        "half": [
+          176,
+          176
+        ]
+      },
+      "pcs": {
+        "a192": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66628,
+          "loop": 65856,
+          "loop_end": 67396
+        },
+        "b192": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 266052,
+          "loop": 265280,
+          "loop_end": 266820
+        }
+      },
+      "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "qemu": "qemu-riscv64 version 9.1.1",
+      "sha256": {
+        "pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+        "pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+        "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+        "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+        "a192.elf": "9c71fe7643a27a80a571b1f344a52a0b762773b04ea901a9db3a9952434afa26",
+        "b192.elf": "300ba2ffdb9ef9e8a560cb55c4686a8f3f2b905807861099ead44004792dc19c"
+      }
+    },
+    "arb-reserve-b192-a184": {
+      "suite": "pressure",
+      "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+      "ticks": 333,
+      "warm": 8192,
+      "cycles": 262144,
+      "pairs": [
+        "b192-a184"
+      ],
+      "policies": {
+        "borrow": [
+          72,
+          64
+        ],
+        "fixed": [
+          72,
+          72
+        ],
+        "half": [
+          176,
+          176
+        ]
+      },
+      "pcs": {
+        "a184": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 66596,
+          "loop": 65856,
+          "loop_end": 67332
+        },
+        "b192": {
+          "list_a": 4194304,
+          "list_b": 4329472,
+          "load_b": 266052,
+          "loop": 265280,
+          "loop_end": 266820
+        }
+      },
+      "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "qemu": "qemu-riscv64 version 9.1.1",
+      "sha256": {
+        "pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+        "pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+        "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+        "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+        "a184.elf": "89f21de3c930c7722a8a81998fb6fa1c44839bc635e28f18b215f42affeaaf91",
+        "b192.elf": "300ba2ffdb9ef9e8a560cb55c4686a8f3f2b905807861099ead44004792dc19c"
+      }
+    }
+  }
+}

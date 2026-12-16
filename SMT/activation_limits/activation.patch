@@ -1,0 +1,31 @@
+--- activation.c
++++ activation.c
+@@ -149,9 +149,9 @@
+ 
+ int main(int argc, char **argv)
+ {
+-    if (argc != 7 || (strcmp(argv[4], "ASA") && strcmp(argv[4], "SAS")) ||
+-        (strcmp(argv[5], "check") && strcmp(argv[5], "rob"))) {
+-        fprintf(stderr, "%s cpu sibling n ASA|SAS check|rob seed\n", argv[0]);
++    if (argc != 8 || (strcmp(argv[4], "ASA") && strcmp(argv[4], "SAS")) ||
++        (strcmp(argv[5], "mem") && strcmp(argv[5], "reg"))) {
++        fprintf(stderr, "%s cpu sibling n ASA|SAS mem|reg seed kind\n", argv[0]);
+         return 2;
+     }
+     struct worker *w = jobs;
+@@ -160,13 +160,13 @@
+     int n = number(argv[3], 384);
+     w->seed = number(argv[6], 2147483647);
+     for (size_t j = 0; j < ARRAY_SIZE(kernels); ++j)
+-        if (kernels[j].n == n && !strcmp(kernels[j].kind, "rob"))
++        if (kernels[j].n == n && !strcmp(kernels[j].kind, argv[7]))
+             w->k = kernels + j;
+     for (size_t j = 0; j < ARRAY_SIZE(groups); ++j)
+         if (!strcmp(groups[j].name, argv[5]))
+             w->g = groups+j;
+     if (!w->k || !w->g || w->cpu == peer_cpu || !__builtin_cpu_supports("clflushopt") ||
+-        !__builtin_cpu_supports("avx2"))
++        !__builtin_cpu_supports("avx2") || !__builtin_cpu_supports("avx512dq"))
+         return 2;
+     bind_cpu(w->cpu);
+     uint64_t start = now(CLOCK_THREAD_CPUTIME_ID);

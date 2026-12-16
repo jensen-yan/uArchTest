@@ -1,0 +1,40 @@
+{
+  "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+  "ticks": 333,
+  "warm": 98304,
+  "cycles": 262144,
+  "policies": {
+    "fixed": [
+      72,
+      72
+    ]
+  },
+  "sha256": {
+    "xs_jitter/jitter.py": "39122985e5e5a88486c9b6aa09143f65c62aaffb4f2323b80946306d3f51c4bf",
+    "xs_arb/pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+    "xs_arb/pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+    "xs_arb/run.py": "d3402fa2c8eeef6040635fd9c7a8054d81249076abfe8e31b4177f05fbfcfd42",
+    "xs_policy/run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+    "xs_arb/rob-admission.patch": "0d6697e710c9053b720a05859050017f32ac9a3c9c2b674a98379d18f71a695d",
+    "xs_local/priority.patch": "b5000d3266f34b61668192e538c74875f57b573b0d27f15cfed5230e274b3730",
+    "patched": "6d5b22a60d86758e720f0d94349303f64da4e21b3cb7c336a6a4e05c9aaddf29",
+    "stock": "500999f5b308dc819d9e2c54c4a1148f5df4bbe98fda9dfbd44b5d96f0726699",
+    "se": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+    "xs_jitter/mixed.py": "df92cde707920e20c37aa7a48d60591c3690dc7cc149eb9e18a28200d078ed68"
+  },
+  "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "qemu": "qemu-riscv64 version 9.1.1",
+  "python": "3.12.3",
+  "partial": false,
+  "checked_runs": 92,
+  "guests": 18,
+  "cases": 22,
+  "stock": 4,
+  "analysis_sha256": {
+    "check.py": "6b334b490a6b58765533f1758936612a352227700831b895fc862845f08b902a",
+    "replay.cc": "dc93a1431386d1123cfbfd605186949c8e2e1be772d9824f92a171093b4bf4e1"
+  },
+  "raw_manifest_sha256": "deed9293ea13211ffb0cdf9314f4b7b2aeec8ae9dc00313540d099bf018a859d",
+  "points_sha256": "5e6f32a567dd7dda5076368da4ef91abc8fa42c78ec6a25aed529a810d4f3b6d",
+  "guests_sha256": "dd178a46731e580ea22c36d0933420f7c0611f5451db950eaea3fdda5ab2a2e6"
+}

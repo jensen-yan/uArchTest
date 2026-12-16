@@ -1,0 +1,9 @@
+run,case,mode,cycles,t0,t1,retired,ipc,peak_rob,run_retries,conflicts,won0,ties,ties_won0,rotations,different,t0_pct,t1_pct,ipc_pct,trace_sha256
+arb-final-policy,weight-rng-borrow,stock,65536,3094,5056,47555,0.725632,338,0,,,,,,,0.0,0.0,0.0,2a7e3f1983cff20d97775022d521d63308c4600a6cb21555de0cfc52dd7c7ef9
+arb-final-policy,rng-weight-borrow,stock,65536,5056,3093,47544,0.725464,338,0,,,,,,,0.0,0.0,0.0,64f5621712c2b1fa9cba2375b7ae559e03dea638e599be9c287c7e8900d30dbe
+arb-final-policy,weight-rng-borrow,orig,65536,3094,5056,47555,0.725632,338,0,0,0,0,0,0,0,0.0,0.0,0.0,2a7e3f1983cff20d97775022d521d63308c4600a6cb21555de0cfc52dd7c7ef9
+arb-final-policy,rng-weight-borrow,orig,65536,5056,3093,47544,0.725464,338,0,0,0,0,0,0,0,0.0,0.0,0.0,64f5621712c2b1fa9cba2375b7ae559e03dea638e599be9c287c7e8900d30dbe
+arb-final-policy,weight-rng-borrow,tie,65536,3094,5056,47555,0.725632,338,0,0,0,0,0,0,0,0.0,0.0,0.0,2a7e3f1983cff20d97775022d521d63308c4600a6cb21555de0cfc52dd7c7ef9
+arb-final-policy,rng-weight-borrow,tie,65536,5056,3093,47544,0.725464,338,0,0,0,0,0,0,0,0.0,0.0,0.0,64f5621712c2b1fa9cba2375b7ae559e03dea638e599be9c287c7e8900d30dbe
+arb-final-policy,weight-rng-borrow,rr,65536,3094,5056,47555,0.725632,338,0,0,0,0,0,0,0,0.0,0.0,0.0,2a7e3f1983cff20d97775022d521d63308c4600a6cb21555de0cfc52dd7c7ef9
+arb-final-policy,rng-weight-borrow,rr,65536,5056,3093,47544,0.725464,338,0,0,0,0,0,0,0,0.0,0.0,0.0,64f5621712c2b1fa9cba2375b7ae559e03dea638e599be9c287c7e8900d30dbe

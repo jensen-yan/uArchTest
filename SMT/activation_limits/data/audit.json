@@ -1,0 +1,122 @@
+{
+  "accepted": 1728,
+  "attempts": 2168,
+  "midpoint_triples": {
+    "fp": {
+      "both_switched": 12,
+      "count": 12,
+      "n": 128
+    },
+    "kmov": {
+      "both_switched": 12,
+      "count": 12,
+      "n": 38
+    },
+    "kor": {
+      "both_switched": 12,
+      "count": 12,
+      "n": 38
+    },
+    "ld": {
+      "both_switched": 12,
+      "count": 12,
+      "n": 124
+    },
+    "lddep": {
+      "both_switched": 12,
+      "count": 12,
+      "n": 46
+    },
+    "mask": {
+      "both_switched": 12,
+      "count": 12,
+      "n": 38
+    },
+    "st": {
+      "both_switched": 12,
+      "count": 12,
+      "n": 48
+    },
+    "st8": {
+      "both_switched": 12,
+      "count": 12,
+      "n": 48
+    },
+    "stdep": {
+      "both_switched": 12,
+      "count": 12,
+      "n": 48
+    }
+  },
+  "min_median_max": {
+    "active_peer_cpu_over_observation": [
+      0.9985207354109785,
+      0.9999650095217799,
+      1.0011711693653358
+    ],
+    "dram_fills_per_pair": [
+      1.998504638671875,
+      2.000030517578125,
+      2.000518798828125
+    ],
+    "ghz": [
+      3.210053477145857,
+      3.6258863712091394,
+      3.656459221568807
+    ],
+    "insns_excess": [
+      250,
+      254.0,
+      283
+    ],
+    "ns_per_pair": [
+      125.55392456054688,
+      235.09332275390625,
+      353.0049133300781
+    ],
+    "settled_to_target_ms": [
+      3.645822,
+      5.240515,
+      7.313795
+    ],
+    "sleep_peer_busy_ns": [
+      0,
+      0.0,
+      0
+    ]
+  },
+  "peer_states": {
+    "A": 2592,
+    "S": 2592
+  },
+  "phases": 5184,
+  "physical_cores": {
+    "96": 168,
+    "97": 224,
+    "98": 226,
+    "99": 262,
+    "100": 276,
+    "101": 268,
+    "102": 304
+  },
+  "reasons": {
+    "cpu_busy": 10,
+    "frequency": 13,
+    "peer_busy": 51,
+    "peer_switch": 31,
+    "peer_time": 2,
+    "sibling_not_idle": 133,
+    "target_switch_or_fault": 66,
+    "unpaired": 161
+  },
+  "rejected": 440,
+  "reversed_pairs": 864,
+  "sha256": {
+    "host.json": "21aff39376b32fede04aeaa5a2bce92e4deb64312b96a0c88b302f5ee9438a7d",
+    "objdump.txt.gz": "5bdef9ed1d435c77149b5bf7a097398f53b17b6dfbe7dee6dea3e68c54ed7034",
+    "samples.jsonl.gz": "7417079fac1ad56eacdbe90de66d5d55e4eaed117140467752cf9c68444f4095"
+  },
+  "threshold_ns": 185,
+  "threshold_sensitive_170_to_200": 4,
+  "verified_loops": 144
+}

@@ -1,0 +1,24 @@
+perf version 6.8.12
+
+other:
+  de_src_op_disp.all
+       [Ops dispatched from any source]
+        default_core/event=0xaa,umask=0x7/
+  de_src_op_disp.decoder
+       [Ops fetched from instruction cache and dispatched]
+        default_core/event=0xaa,umask=0x1/
+  de_src_op_disp.loop_buffer
+       [Ops dispatched from loop buffer]
+        default_core/event=0xaa,umask=0x4/
+  de_src_op_disp.op_cache
+       [Ops fetched from op cache and dispatched]
+        default_core/event=0xaa,umask=0x2/
+
+cache:
+  ic_tag_hit_miss.instruction_cache_miss
+       [Instruction cache misses]
+        default_core/event=0x18e,umask=0x18/
+/sys/bus/event_source/devices/cpu/format/event config:0-7,32-35
+/sys/bus/event_source/devices/cpu/format/umask config:8-15
+/sys/bus/event_source/devices/cpu/format/cmask config:24-31
+/sys/bus/event_source/devices/cpu/format/edge config:18

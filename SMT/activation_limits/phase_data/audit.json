@@ -1,0 +1,101 @@
+{
+  "accepted": 2904,
+  "attempts": 3571,
+  "by_sweep": {
+    "two_point": {
+      "count": 85,
+      "majority": 68,
+      "median": 68,
+      "strict": 66
+    },
+    "wide": {
+      "count": 90,
+      "majority": 71,
+      "median": 72,
+      "strict": 69
+    }
+  },
+  "clean_cuts": 175,
+  "curves": 201,
+  "matching_predictions": 166,
+  "median_cuts": 184,
+  "min_median_max": {
+    "active_peer_cpu_over_observation": [
+      0.9992011679831644,
+      0.9999546821393475,
+      1.0012627818875681
+    ],
+    "dram_fills_per_pair": [
+      1.99835205078125,
+      2.0,
+      2.000274658203125
+    ],
+    "ghz": [
+      3.221718286048297,
+      3.629428101648662,
+      3.65925901092664
+    ],
+    "insns_excess": [
+      264,
+      269.0,
+      322
+    ],
+    "ns_per_pair": [
+      125.5657958984375,
+      232.45693969726562,
+      442.6254577636719
+    ],
+    "settled_to_target_ms": [
+      3.642743,
+      5.2098955,
+      7.348215
+    ],
+    "sleep_peer_busy_ns": [
+      0,
+      0.0,
+      0
+    ]
+  },
+  "outside_disagreements": 344,
+  "outside_observations": 5808,
+  "peer_states": {
+    "A": 4216,
+    "S": 4496
+  },
+  "phases": 8712,
+  "physical_cores": {
+    "96": 302,
+    "97": 358,
+    "98": 410,
+    "99": 436,
+    "100": 412,
+    "101": 482,
+    "102": 504
+  },
+  "prefix_1_to_5": {
+    "curves": 175,
+    "disagreements": 343,
+    "matches": 140,
+    "observations": 5392
+  },
+  "reasons": {
+    "cpu_busy": 18,
+    "frequency": 17,
+    "peer_busy": 92,
+    "peer_switch": 40,
+    "peer_time": 1,
+    "sibling_not_idle": 176,
+    "target_switch_or_fault": 101,
+    "unpaired": 285
+  },
+  "rejected": 667,
+  "reversed_pairs": 1452,
+  "sha256": {
+    "host.json": "f05b38652003d2016b081633627c418e4feb1644d3c2fa9f2fedb9a3c9fc6da3",
+    "objdump.txt.gz": "db541ca42a3d022fd8a571db5bd0072d0a0d57893ac11a1be7d9b01e3a8ee6d4",
+    "samples.jsonl.gz": "0c86beddff0acdca75addcf1b007567f08ce934d6ab4b94ea5b5104bcae3070a"
+  },
+  "threshold_ns": 185,
+  "threshold_sensitive_170_to_200": 6,
+  "verified_loops": 1661
+}

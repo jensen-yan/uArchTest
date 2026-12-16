@@ -1,0 +1,632 @@
+From e3596179cf0d355c0a33f56b24c6f62f5fe30110 Mon Sep 17 00:00:00 2001
+From: Yan Yue <1131531947@qq.com>
+Date: Tue, 15 Dec 2026 18:12:33 +0800
+Subject: [PATCH] cpu-o3: Probe dual-thread sharing of eight pre-dispatch lanes
+
+Keep both paths eligible and lend unused slots across threads at each stage. Guard ROB and LSQ admission and record per-cycle thread splits for the opt-in smt_idealkmhv3 experiment.
+---
+ configs/common/Options.py         |  2 ++
+ configs/example/smt_idealkmhv3.py |  5 ++++
+ src/cpu/o3/BaseO3CPU.py           |  2 ++
+ src/cpu/o3/comm.hh                | 24 ++++++++++++++++
+ src/cpu/o3/commit.cc              | 22 +++++++++++++--
+ src/cpu/o3/cpu.cc                 | 13 +++++++++
+ src/cpu/o3/cpu.hh                 |  2 ++
+ src/cpu/o3/decode.cc              | 24 +++++++++++++---
+ src/cpu/o3/decode.hh              |  3 +-
+ src/cpu/o3/fetch.cc               |  8 ++++--
+ src/cpu/o3/iew.cc                 | 47 +++++++++++++++++++++++++------
+ src/cpu/o3/iew.hh                 |  1 +
+ src/cpu/o3/rename.cc              | 41 +++++++++++++++++++++------
+ src/cpu/o3/rename.hh              |  1 +
+ 14 files changed, 168 insertions(+), 27 deletions(-)
+
+diff --git a/configs/common/Options.py b/configs/common/Options.py
+index a65e43fde6..1ccf8c47a8 100644
+--- a/configs/common/Options.py
++++ b/configs/common/Options.py
+@@ -674,6 +674,8 @@ def addFSOptions(parser):
+ 
+ def addXiangshanCommonOptions(parser):
+     # Xiangshan related options
++    parser.add_argument("--smt-shared-8", action="store_true",
++                        help="Share eight pre-dispatch lanes in smt_idealkmhv3")
+     parser.add_argument("--enable-spmt", action="store_true", default=False,
+                         help="Enable strict two-thread SpMT resource partitioning")
+     parser.add_argument("--xiangshan-system", action="store_true",
+diff --git a/configs/example/smt_idealkmhv3.py b/configs/example/smt_idealkmhv3.py
+index c665694aad..732b6cb1b7 100644
+--- a/configs/example/smt_idealkmhv3.py
++++ b/configs/example/smt_idealkmhv3.py
+@@ -131,6 +131,11 @@ if __name__ == '__m5_main__':
+     setSharedLSQParams(args, test_sys)
+     setDualFrontendProbeParams(test_sys, ruby=args.ruby)
+     setTidPartitionedPredictorParams(test_sys)
++    if args.smt_shared_8:
++        for cpu in test_sys.cpu:
++            cpu.smtSharedPreDispatch = True
++            cpu.decodeWidth = 8
++            cpu.renameWidth = 8
+ 
+     root = Root(full_system=True, system=test_sys)
+ 
+diff --git a/src/cpu/o3/BaseO3CPU.py b/src/cpu/o3/BaseO3CPU.py
+index bcef138e19..1e22b7768a 100644
+--- a/src/cpu/o3/BaseO3CPU.py
++++ b/src/cpu/o3/BaseO3CPU.py
+@@ -377,6 +377,8 @@ class BaseO3CPU(BaseCPU):
+     smtNumPreDispatchThreads = Param.Unsigned(
+         1, "Maximum number of distinct SMT threads advanced per cycle from "
+            "the fetch queue through decode, rename, dispatch, and ROB insert")
++    smtSharedPreDispatch = Param.Bool(
++        False, "Share decodeWidth and renameWidth across both SMT threads")
+     smtFetchPolicy = Param.SMTFetchPolicy('RoundRobin', "SMT Fetch policy")
+     smtLSQMode = Param.SMTLSQMode('Independent',
+                                   "SMT LSQ mode: per-thread independent or shared quota")
+diff --git a/src/cpu/o3/comm.hh b/src/cpu/o3/comm.hh
+index b25aa63125..840708bb5a 100644
+--- a/src/cpu/o3/comm.hh
++++ b/src/cpu/o3/comm.hh
+@@ -42,7 +42,9 @@
+ #ifndef __CPU_O3_COMM_HH__
+ #define __CPU_O3_COMM_HH__
+ 
++#include <algorithm>
+ #include <array>
++#include <cassert>
+ #include <cstdint>
+ #include <vector>
+ 
+@@ -535,6 +537,24 @@ smtBorrowPriority(const TimeStruct::IewComm &info)
+     return score;
+ }
+ 
++// Each stage picks its usual primary. Leave the peer up to half the
++// lanes, then let it use everything the primary did not consume.
++// A late stall of the second path does not replay the first path.
++template<class Queues>
++inline unsigned
++smtLaneLimit(bool shared, unsigned width, ThreadID tid,
++             const std::vector<ThreadID> &selected, const Queues &queues,
++             unsigned used)
++{
++    if (!shared)
++        return width;
++    assert(used <= width);
++    if (selected.size() == 2 && tid == selected.front())
++        return width - std::min<unsigned>(
++            width / 2, queues[selected.back()].size());
++    return width - used;
++}
++
+ struct SmtActiveThreadFreeze
+ {
+     ThreadID previousActive = InvalidThreadID;
+@@ -601,6 +621,10 @@ struct StallSignals
+     bool blockDecode[MaxThreads];// rename to decode
+     bool blockRename[MaxThreads];// iew to rename (if iew is stalling, rename all threads would be stalled)
+     bool blockIEW[MaxThreads];// commit to iew
++    // Shared-8 may leave a tail in the ROB input while IEW drains the
++    // already allocated prefix. A trap or squash still blocks both.
++    bool allowRobDrain[MaxThreads]{};
++    unsigned lsqRenameLimit[MaxThreads]{};
+     StallReason fetchBlockReason[MaxThreads];// decode to fetch root cause
+     StallReason decodeBlockReason[MaxThreads];// rename to decode root cause
+     StallReason renameBlockReason[MaxThreads];// iew to rename root cause
+diff --git a/src/cpu/o3/commit.cc b/src/cpu/o3/commit.cc
+index 785e58bd0c..208594cafc 100644
+--- a/src/cpu/o3/commit.cc
++++ b/src/cpu/o3/commit.cc
+@@ -155,7 +155,8 @@ Commit::Commit(CPU *_cpu, branch_prediction::BPredUnit *_bp, const BaseO3CPUPara
+       enableStoreSetTrain(params.enable_storeSet_train),
+       renameWidth(params.renameWidth),
+       numPreDispatchThreads(params.smtNumPreDispatchThreads),
+-      aggregateRenameWidth(renameWidth * numPreDispatchThreads),
++      aggregateRenameWidth(params.smtSharedPreDispatch ? renameWidth :
++                           renameWidth * numPreDispatchThreads),
+       commitWidth(params.commitWidth),
+       numThreads(params.numThreads),
+       smtBorrowDonorHoldCycles(params.smtBorrowDonorHoldCycles),
+@@ -2673,8 +2674,12 @@ Commit::moveInstsToBuffer()
+     for (int i = 0; i < numThreads; i++) {
+         bool robblock = commitStatus[i] == ROBSquashing ||
+                         commitStatus[i] == TrapPending;
+-        const unsigned lanes = i == 0 ? window :
++        unsigned lanes = i == 0 ? window :
+             std::min<unsigned>(fixedbuffer[i].size(), renameWidth);
++        if (cpu->smtSharedPreDispatch) {
++            stallSig->allowRobDrain[i] = !robblock;
++            lanes = std::min(lanes, renameWidth / 2);
++        }
+         const unsigned allocation = rob->isHybrid() ? hybrid_plan.size() : lanes;
+         bool block = !rob->canAllocate(i, allocation) || robblock;
+ #if GEM5_ENABLE_MATRIX
+@@ -2748,9 +2753,18 @@ Commit::moveInstsToBuffer()
+         }
+     }
+ 
++    unsigned used = 0;
+     for (const ThreadID tid : selected_tids) {
+-        const unsigned insts_to_process = tid == 0 ? window :
++        unsigned insts_to_process = tid == 0 ? window :
+             std::min<unsigned>(fixedbuffer[tid].size(), renameWidth);
++        if (cpu->smtSharedPreDispatch) {
++            const unsigned grant = smtLaneLimit(
++                true, renameWidth, tid, selected_tids, fixedbuffer, used);
++            insts_to_process = std::min(insts_to_process, grant);
++            while (insts_to_process > renameWidth / 2 &&
++                   !rob->canAllocate(tid, insts_to_process))
++                --insts_to_process;
++        }
+         const unsigned required_groups = rob->isHybrid() ?
+             hybrid_plan.size() : insts_to_process;
+         if (!rob->canAllocate(tid, required_groups)) {
+@@ -2760,6 +2774,8 @@ Commit::moveInstsToBuffer()
+             continue;
+         }
+ 
++        used += insts_to_process;
++        panic_if(used > aggregateRenameWidth, "Exceeded ROB insert width");
+         if (rob->isHybrid()) {
+             assert(tid == 0 && insts_to_process == hybrid_window);
+             assert(commitStatus[tid] != ROBSquashing &&
+diff --git a/src/cpu/o3/cpu.cc b/src/cpu/o3/cpu.cc
+index 34bb962996..b79b51ce66 100644
+--- a/src/cpu/o3/cpu.cc
++++ b/src/cpu/o3/cpu.cc
+@@ -150,6 +150,7 @@ CPU::CPU(const BaseO3CPUParams &params)
+       perfCCT(new PerfCCT(params.arch_db && params.arch_db->dumpLifetime, params.arch_db)),
+       ipc_r("ipc", "", 1000, archDBer),
+       cpi_r("cpi", "", 1000, archDBer),
++      smtSharedPreDispatch(params.smtSharedPreDispatch),
+       issueWidth(params.decodeWidth),
+       enableMoveElimination(params.enableMoveElimination),
+       enableConstantFolding(params.enableConstantFolding),
+@@ -157,6 +158,18 @@ CPU::CPU(const BaseO3CPUParams &params)
+       cpuStats(this),
+       valuePred(params.valuePred)
+ {
++    fatal_if(smtSharedPreDispatch &&
++             (params.numThreads != 2 || params.smtNumPreDispatchThreads != 2 ||
++              params.decodeWidth != 8 || params.renameWidth != 8 ||
++              params.renameToROBDelay != 1 || params.renameToIEWDelay != 1 ||
++              params.decodeToRenameDelay != 1 || params.enableDispatchStage),
++             "Shared-8 requires two SMT paths, equal widths of eight, "
++             "one-cycle rename links and direct dispatch");
++#if GEM5_ENABLE_MATRIX
++    fatal_if(smtSharedPreDispatch && params.enableMatrixBackend,
++             "Shared-8 does not support the matrix backend");
++#endif
++
+     if (!params.switched_out) {
+         _status = Running;
+     } else {
+diff --git a/src/cpu/o3/cpu.hh b/src/cpu/o3/cpu.hh
+index 59427a4c1c..8af59eca47 100644
+--- a/src/cpu/o3/cpu.hh
++++ b/src/cpu/o3/cpu.hh
+@@ -753,6 +753,8 @@ class CPU : public BaseCPU
+     Rolling ipc_r;
+     Rolling cpi_r;
+ 
++    const bool smtSharedPreDispatch;
++
+     /** Issue Width, using for intel topdown stats */
+     int issueWidth; // issueWidth = decodeWidth = renameWidth!!!
+ 
+diff --git a/src/cpu/o3/decode.cc b/src/cpu/o3/decode.cc
+index 6cfcf1b308..dcc9d620cd 100644
+--- a/src/cpu/o3/decode.cc
++++ b/src/cpu/o3/decode.cc
+@@ -82,7 +82,8 @@ Decode::Decode(CPU *_cpu, const BaseO3CPUParams &params)
+       decodeToFetchDelay(params.decodeToFetchDelay),
+       decodeWidth(params.decodeWidth),
+       numPreDispatchThreads(params.smtNumPreDispatchThreads),
+-      aggregateDecodeWidth(decodeWidth * numPreDispatchThreads),
++      aggregateDecodeWidth(params.smtSharedPreDispatch ? decodeWidth :
++                           decodeWidth * numPreDispatchThreads),
+       numThreads(params.numThreads),
+       enableLoadFusion(params.enable_loadFusion),
+       stats(_cpu, params, aggregateDecodeWidth)
+@@ -223,6 +224,8 @@ Decode::DecodeStats::DecodeStats(CPU *cpu, const BaseO3CPUParams &params,
+                "Number of instructions handled by decode"),
+       ADD_STAT(threadsDecodedPerCycle, statistics::units::Count::get(),
+                "Distinct SMT threads decoded in one cycle"),
++      ADD_STAT(smtLaneSplit, statistics::units::Cycle::get(),
++               "Shared-8 nonempty cycles indexed by 9 * T0 lanes + T1 lanes"),
+       ADD_STAT(instsDecodedPerCycle, statistics::units::Count::get(),
+                "Instructions decoded across all SMT threads in one cycle"),
+       ADD_STAT(squashedInsts, statistics::units::Count::get(),
+@@ -290,6 +293,7 @@ Decode::DecodeStats::DecodeStats(CPU *cpu, const BaseO3CPUParams &params,
+     controlMispred.prereq(controlMispred);
+     decodedInsts.prereq(decodedInsts);
+     threadsDecodedPerCycle.init(0, MaxThreads, 1).flags(statistics::pdf);
++    smtLaneSplit.init(81).flags(statistics::nozero);
+     instsDecodedPerCycle.init(0, MaxWidth, 1).flags(statistics::pdf);
+     squashedInsts.prereq(squashedInsts);
+     mispredictedByPC.flags(statistics::total);
+@@ -860,15 +864,22 @@ Decode::tick()
+         }
+     }
+ 
++    unsigned consumed = 0;
++    unsigned t0_lanes = 0;
+     unsigned decoded_this_cycle = 0;
+     unsigned decoded_threads_this_cycle = 0;
+     for (const ThreadID tid : selected_tids) {
+         DPRINTF(Decode, "Processing [tid:%i]\n", tid);
+         setAllStalls(tid, StallReason::NoStall);
+         const unsigned before = toRenameIndex;
+-        decodeInsts(tid, decodeWidth);
++        const unsigned grant = smtLaneLimit(
++            cpu->smtSharedPreDispatch, decodeWidth, tid, selected_tids,
++            fixedbuffer, consumed);
++        consumed += decodeInsts(tid, grant);
+         const unsigned decoded = toRenameIndex - before;
+         decoded_this_cycle += decoded;
++        if (tid == 0)
++            t0_lanes = decoded;
+         decoded_threads_this_cycle += decoded != 0;
+         measureDecodeBubbles(decoded, tid);
+         if (auto *dip = cpu->getDip(); dip && fixedbuffer[tid].empty()) {
+@@ -909,6 +920,10 @@ Decode::tick()
+     ++stats.runCycles;
+ 
+     stats.threadsDecodedPerCycle.sample(decoded_threads_this_cycle);
++    if (cpu->smtSharedPreDispatch && decoded_this_cycle) {
++        panic_if(decoded_this_cycle > 8, "Exceeded shared decode width");
++        ++stats.smtLaneSplit[9 * t0_lanes + (decoded_this_cycle - t0_lanes)];
++    }
+     stats.instsDecodedPerCycle.sample(decoded_this_cycle);
+ 
+     updateActivate();
+@@ -1182,7 +1197,7 @@ Decode::tickCompaction()
+     }
+ }
+ 
+-void
++unsigned
+ Decode::decodeInsts(ThreadID tid, unsigned max_insts)
+ {
+     // Instructions can come either from the skid buffer or the list of
+@@ -1208,7 +1223,7 @@ Decode::decodeInsts(ThreadID tid, unsigned max_insts)
+             }
+         }
+         setAllStalls(tid, stall);
+-        return;
++        return 0;
+     }
+ 
+     auto& insts_to_decode = fixedbuffer[tid];
+@@ -1310,6 +1325,7 @@ Decode::decodeInsts(ThreadID tid, unsigned max_insts)
+     if (toRenameIndex) {
+         wroteToTimeBuffer = true;
+     }
++    return processed_insts;
+ }
+ 
+ StallReason
+diff --git a/src/cpu/o3/decode.hh b/src/cpu/o3/decode.hh
+index 243554249a..3c47a4deaa 100644
+--- a/src/cpu/o3/decode.hh
++++ b/src/cpu/o3/decode.hh
+@@ -143,7 +143,7 @@ class Decode
+      * fetch, so this function mostly checks if PC-relative branches are
+      * correct.
+      */
+-    void decodeInsts(ThreadID tid, unsigned max_insts);
++    unsigned decodeInsts(ThreadID tid, unsigned max_insts);
+ 
+     void setIgnoreNextFusion(Addr pc) { ignoreFusionPC = pc; lastSetIgnoreTick = curTick(); }
+ 
+@@ -351,6 +351,7 @@ class Decode
+         /** Distinct SMT threads decoded in one cycle. */
+         statistics::Distribution threadsDecodedPerCycle;
+         /** Instructions decoded across all SMT threads in one cycle. */
++        statistics::Vector smtLaneSplit;
+         statistics::Distribution instsDecodedPerCycle;
+         /** Stat for total number of squashed instructions. */
+         statistics::Scalar squashedInsts;
+diff --git a/src/cpu/o3/fetch.cc b/src/cpu/o3/fetch.cc
+index 840275e6f4..17414bd35a 100644
+--- a/src/cpu/o3/fetch.cc
++++ b/src/cpu/o3/fetch.cc
+@@ -2007,7 +2007,10 @@ Fetch::sendInstructionsToDecode()
+             }
+         }
+ 
+-        while (!insts.empty() && thread_insts < decodeWidth) {
++        const unsigned grant = smtLaneLimit(
++            cpu->smtSharedPreDispatch, decodeWidth, tid, selected_tids,
++            fetchQueue, total_insts_to_decode);
++        while (!insts.empty() && thread_insts < grant) {
+             assert(toDecode->size < MaxWidth);
+             const auto &inst = insts.front();
+             toDecode->insts[toDecode->size++] = inst;
+@@ -2069,7 +2072,8 @@ Fetch::sendInstructionsToDecode()
+         }
+     }
+ 
+-    // total_insts_to_decode is kept only for the aggregate stats sample below.
++    panic_if(cpu->smtSharedPreDispatch && total_insts_to_decode > decodeWidth,
++             "Exceeded shared FetchQueue output width");
+     fetchStats.decodeThreadsPerCycle.sample(selected_tids.size());
+     fetchStats.instsSentToDecodePerCycle.sample(total_insts_to_decode);
+ 
+diff --git a/src/cpu/o3/iew.cc b/src/cpu/o3/iew.cc
+index f9280a1e59..7dd0ab1690 100644
+--- a/src/cpu/o3/iew.cc
++++ b/src/cpu/o3/iew.cc
+@@ -99,7 +99,8 @@ IEW::IEW(CPU *_cpu, const BaseO3CPUParams &params)
+       enableDispatchStage(params.enableDispatchStage),
+       renameWidth(params.renameWidth),
+       numPreDispatchThreads(params.smtNumPreDispatchThreads),
+-      aggregateDispatchWidth(renameWidth * numPreDispatchThreads),
++      aggregateDispatchWidth(params.smtSharedPreDispatch ? renameWidth :
++                           renameWidth * numPreDispatchThreads),
+       wbNumInst(0),
+       wbCycle(0),
+       iewToCommitDelay(params.iewToCommitDelay),
+@@ -238,6 +239,8 @@ IEW::IEWStats::IEWStats(CPU *cpu)
+     ADD_STAT(branchMispredicts, statistics::units::Count::get(),
+              "Number of branch mispredicts detected at execute",
+              predictedTakenIncorrect + predictedNotTakenIncorrect),
++    ADD_STAT(smtLaneSplit, statistics::units::Cycle::get(),
++             "Shared-8 nonempty cycles indexed by 9 * T0 lanes + T1 lanes"),
+     ADD_STAT(dispDist, statistics::units::Count::get(),
+              "Number of instructions dispatched in one cycle"),
+     ADD_STAT(dispatchThreadsPerCycle, statistics::units::Count::get(),
+@@ -344,6 +347,7 @@ IEW::IEWStats::IEWStats(CPU *cpu)
+         .flags(statistics::total);
+ 
+ 
++    smtLaneSplit.init(81).flags(statistics::nozero);
+     dispDist.init(0, MaxWidth, 1).flags(statistics::pdf);
+     dispatchThreadsPerCycle.init(0, MaxThreads, 1).flags(statistics::pdf);
+ 
+@@ -1556,22 +1560,30 @@ IEW::canInsertLDSTQue(ThreadID tid)
+ 
+     int lastClockLQPopEntries = ldstQueue.getAndResetLastLQPopEntries(tid);
+     int lastClockSQPopEntries = ldstQueue.getAndResetLastSQPopEntries(tid);
++    // Check four guaranteed lanes first. Rename also needs headroom for
++    // any additional borrowed lanes. Read the pop counters only once.
++    const int reserve = cpu->smtSharedPreDispatch ? renameWidth / 2 : renameWidth;
++    if (cpu->smtSharedPreDispatch) {
++        stallSig->lsqRenameLimit[tid] = std::max(0, std::min(
++            freeLQEntries - lastClockLQPopEntries,
++            freeSQEntries - lastClockSQPopEntries));
++    }
+     if (cpu->getTea() && rob->isEmpty(tid) &&
+-        freeSQEntries < renameWidth + lastClockSQPopEntries) {
++        freeSQEntries < reserve + lastClockSQPopEntries) {
+         cpu->getRename()->markTeaStoreQueueStall(tid);
+     }
+     if (auto *dip = cpu->getDip()) {
+         uint16_t cause = 0;
+-        if (freeLQEntries < renameWidth + lastClockLQPopEntries) {
++        if (freeLQEntries < reserve + lastClockLQPopEntries) {
+             cause |= Dip::LDQ;
+         }
+-        if (freeSQEntries < renameWidth + lastClockSQPopEntries) {
++        if (freeSQEntries < reserve + lastClockSQPopEntries) {
+             cause |= Dip::STQ;
+         }
+         dip->upstreamStall(cause);
+     }
+-    if (freeLQEntries >= renameWidth + lastClockLQPopEntries &&
+-        freeSQEntries >= renameWidth + lastClockSQPopEntries) {
++    if (freeLQEntries >= reserve + lastClockLQPopEntries &&
++        freeSQEntries >= reserve + lastClockSQPopEntries) {
+         return true;
+     }
+     return false;
+@@ -1675,8 +1687,11 @@ IEW::dispatchInsts()
+         bool rename_block = stallSig->blockIEW[i] || ldst_block;
+         // LDST queue reservation gates new rename input, but the already
+         // buffered tail must still drain through per-instruction LSQ checks.
+-        bool active = !stallSig->blockIEW[i] &&
+-                      !fixedbuffer[i].empty();
++        bool active = !fixedbuffer[i].empty() &&
++            (!stallSig->blockIEW[i] ||
++             (cpu->smtSharedPreDispatch && stallSig->allowRobDrain[i] &&
++              (fixedbuffer[i].front()->isInROB() ||
++               fixedbuffer[i].front()->isSquashed())));
+         StallReason block_reason = StallReason::NoStall;
+         if (stallSig->blockIEW[i]) {
+             block_reason = stallSig->iewBlockReason[i];
+@@ -1722,15 +1737,21 @@ IEW::dispatchInsts()
+             }
+         }
+ 
++        unsigned t0_lanes = 0;
+         unsigned dispatched_total = 0;
+         unsigned threads_dispatched = 0;
+         for (const ThreadID tid : selected_tids) {
+             DPRINTF(IEW, "Processing [tid:%i]\n", tid);
+             blockReason = StallReason::NoStall;
++            const unsigned grant = smtLaneLimit(
++                cpu->smtSharedPreDispatch, renameWidth, tid, selected_tids,
++                fixedbuffer, dispatched_total);
+             const unsigned dispatched = enableDispatchStage ?
+                 classifyInstToDispQue(tid, renameWidth, dispatched_total) :
+-                dispatchInstFromRename(tid, renameWidth, dispatched_total);
++                dispatchInstFromRename(tid, grant, dispatched_total);
+             dispatched_total += dispatched;
++            if (tid == 0)
++                t0_lanes = dispatched;
+             threads_dispatched += dispatched != 0;
+ 
+             if (!fixedbuffer[tid].empty()) {
+@@ -1762,6 +1783,10 @@ IEW::dispatchInsts()
+             iew_info.robCount = rob->getThreadEntries(tid);
+             iew_info.iqCount = scheduler->getIQInsts(tid);
+         }
++        if (cpu->smtSharedPreDispatch && dispatched_total) {
++            panic_if(dispatched_total > 8, "Exceeded shared iew width");
++            ++iewStats.smtLaneSplit[9 * t0_lanes + (dispatched_total - t0_lanes)];
++        }
+         if (!enableDispatchStage) {
+             iewStats.dispDist.sample(dispatched_total);
+         }
+@@ -1813,6 +1838,10 @@ IEW::dispatchInstFromRename(ThreadID tid, unsigned max_insts,
+             continue;
+         }
+ 
++        if (cpu->smtSharedPreDispatch && !inst->isInROB()) {
++            breakDispatch = blockReason = StallReason::OtherFragStall;
++            break;
++        }
+         if (checkSerialize(inst)) {
+             if (auto *dip = cpu->getDip()) {
+                 dip->block(inst, Dip::SER);
+diff --git a/src/cpu/o3/iew.hh b/src/cpu/o3/iew.hh
+index 277d6ade35..7d57b8887a 100644
+--- a/src/cpu/o3/iew.hh
++++ b/src/cpu/o3/iew.hh
+@@ -652,6 +652,7 @@ class IEW
+          *  execute. */
+         statistics::Formula branchMispredicts;
+ 
++        statistics::Vector smtLaneSplit;
+         statistics::Distribution dispDist;
+         /** Distinct SMT threads dispatched in one cycle. */
+         statistics::Distribution dispatchThreadsPerCycle;
+diff --git a/src/cpu/o3/rename.cc b/src/cpu/o3/rename.cc
+index 98c913df86..2bbd4a702d 100644
+--- a/src/cpu/o3/rename.cc
++++ b/src/cpu/o3/rename.cc
+@@ -69,7 +69,8 @@ Rename::Rename(CPU *_cpu, const BaseO3CPUParams &params)
+       commitToRenameDelay(params.commitToRenameDelay),
+       renameWidth(params.renameWidth),
+       numPreDispatchThreads(params.smtNumPreDispatchThreads),
+-      aggregateRenameWidth(renameWidth * numPreDispatchThreads),
++      aggregateRenameWidth(params.smtSharedPreDispatch ? renameWidth :
++                           renameWidth * numPreDispatchThreads),
+       releaseWidth(params.phyregReleaseWidth),
+       numThreads(params.numThreads),
+       rab(params.numThreads == 1 ? params.numRABEntries : 0, renameWidth),
+@@ -135,6 +136,8 @@ Rename::RenameStats::RenameStats(CPU *cpu, Rename *rename)
+                "Number of instructions processed by rename per thread"),
+       ADD_STAT(threadsRenamedPerCycle, statistics::units::Count::get(),
+                "Distinct SMT threads renamed in one cycle"),
++      ADD_STAT(smtLaneSplit, statistics::units::Cycle::get(),
++               "Shared-8 nonempty cycles indexed by 9 * T0 lanes + T1 lanes"),
+       ADD_STAT(instsRenamedPerCycle, statistics::units::Count::get(),
+                "Instructions renamed across all SMT threads in one cycle"),
+       ADD_STAT(squashedInsts, statistics::units::Count::get(),
+@@ -205,6 +208,7 @@ Rename::RenameStats::RenameStats(CPU *cpu, Rename *rename)
+     threadsRenamedPerCycle
+         .init(0, rename->numPreDispatchThreads, 1)
+         .flags(statistics::pdf);
++    smtLaneSplit.init(81).flags(statistics::nozero);
+     instsRenamedPerCycle
+         .init(0, rename->aggregateRenameWidth, 1)
+         .flags(statistics::pdf);
+@@ -474,8 +478,9 @@ Rename::tick()
+             stallSig->decodeBlockReason[tid];
+     };
+     regFullThisCycle = false;
++    const unsigned base = cpu->smtSharedPreDispatch ? renameWidth / 2 : group.slots;
+     for (int i = 0; i < numThreads; i++) {
+-        bool can_rename = canRename(i, group.slots);
++        bool can_rename = canRename(i, base);
+         const bool rab_full = !rab.canReserve(group.mappings);
+         bool block = stallSig->blockRename[i] || !can_rename || rab_full;
+         bool active = !block && !fixedbuffer[i].empty();
+@@ -583,6 +588,8 @@ Rename::tick()
+         }
+     }
+ 
++    unsigned consumed = 0;
++    unsigned t0_lanes = 0;
+     unsigned renamed_this_cycle = 0;
+     unsigned threads_renamed = 0;
+     for (const ThreadID tid : selected_tids) {
+@@ -594,7 +601,17 @@ Rename::tick()
+ 
+         // The first thread may consume shared physical registers, so recheck
+         // the next thread against the updated free-list state.
+-        if (!canRename(tid, group.slots)) {
++        auto grant = group;
++        if (cpu->smtSharedPreDispatch) {
++            grant.slots = std::min<unsigned>({
++                smtLaneLimit(true, renameWidth, tid, selected_tids,
++                             fixedbuffer, consumed),
++                stallSig->lsqRenameLimit[tid],
++                static_cast<unsigned>(fixedbuffer[tid].size())});
++            while (grant.slots > base && !canRename(tid, grant.slots))
++                --grant.slots;
++        }
++        if (!canRename(tid, grant.slots)) {
+             stallSig->blockDecode[tid] = true;
+             stallSig->decodeBlockReason[tid] = StallReason::RegFull;
+             toDecode->renameInfo[tid].blockReason = StallReason::RegFull;
+@@ -603,8 +620,12 @@ Rename::tick()
+         }
+ 
+         DPRINTF(Rename, "Processing [tid:%i]\n", tid);
+-        const unsigned renamed = renameInsts(tid, group);
++        const unsigned queued = fixedbuffer[tid].size();
++        const unsigned renamed = renameInsts(tid, grant);
++        consumed += queued - fixedbuffer[tid].size();
+         renamed_this_cycle += renamed;
++        if (tid == 0)
++            t0_lanes = renamed;
+         threads_renamed += renamed != 0;
+ 
+         if (stallSig->blockRename[tid]) {
+@@ -627,6 +648,10 @@ Rename::tick()
+     }
+ 
+     stats.threadsRenamedPerCycle.sample(threads_renamed);
++    if (cpu->smtSharedPreDispatch && renamed_this_cycle) {
++        panic_if(renamed_this_cycle > 8, "Exceeded shared rename width");
++        ++stats.smtLaneSplit[9 * t0_lanes + (renamed_this_cycle - t0_lanes)];
++    }
+     stats.instsRenamedPerCycle.sample(renamed_this_cycle);
+ 
+     toIEW->renameStallReason = renameStalls;
+@@ -719,8 +744,8 @@ Rename::canRename(ThreadID tid, unsigned slots)
+         }
+     }
+ 
+-    // if total demand registers are less than renameWidth,
+-    // then set it to renameWidth.
++    // Reserve the worst case for the granted lanes, not both full paths.
++    const int reserve = cpu->smtSharedPreDispatch ? slots : renameWidth;
+     // In actual hardware, due to timing constraints,
+     // we can only evaluate whether rename can be down in the worst-case scenario.
+     for (int i = 0; i < RMiscRegClass + 1; i++) {
+@@ -729,7 +754,7 @@ Rename::canRename(ThreadID tid, unsigned slots)
+             case FloatRegClass:
+             case VecRegClass:
+             case RMiscRegClass:
+-                demand_phy_regs[i] = std::max(demand_phy_regs[i], (int)renameWidth);
++                demand_phy_regs[i] = std::max(demand_phy_regs[i], reserve);
+                 break;
+             default:
+                 break;
+@@ -878,7 +903,7 @@ Rename::renameInsts(ThreadID tid, const RABGroup &group)
+     if (!fixedbuffer[tid].empty()) {
+         stallSig->blockDecode[tid] = true;
+         if (breakRename == StallReason::NoStall) {
+-            if (group.slots < renameWidth) {
++            if (rab.capacity() && group.slots < renameWidth) {
+                 breakRename = StallReason::RABFull;
+                 ++stats.stallEvents[RABFull];
+                 stats.smtStallEvents[RABFull].sample(tid);
+diff --git a/src/cpu/o3/rename.hh b/src/cpu/o3/rename.hh
+index 7a08a4f33b..1a3300289f 100644
+--- a/src/cpu/o3/rename.hh
++++ b/src/cpu/o3/rename.hh
+@@ -494,6 +494,7 @@ class Rename
+         /** Distinct SMT threads renamed in one cycle. */
+         statistics::Distribution threadsRenamedPerCycle;
+         /** Instructions renamed across all SMT threads in one cycle. */
++        statistics::Vector smtLaneSplit;
+         statistics::Distribution instsRenamedPerCycle;
+         /** Stat for total number of squashed instructions that rename
+          * discards. */
+-- 
+2.43.0
+

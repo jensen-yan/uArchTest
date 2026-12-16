@@ -1,0 +1,86 @@
+{
+  "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+  "ticks": 333,
+  "warm": 8192,
+  "cycles": 262144,
+  "pairs": [
+    "weight-hash",
+    "hash-weight"
+  ],
+  "policies": {
+    "r64": [
+      64,
+      64
+    ],
+    "r68": [
+      68,
+      68
+    ],
+    "r72": [
+      72,
+      72
+    ],
+    "r76": [
+      76,
+      76
+    ],
+    "r80": [
+      80,
+      80
+    ],
+    "r96": [
+      96,
+      96
+    ],
+    "r112": [
+      112,
+      112
+    ],
+    "r128": [
+      128,
+      128
+    ],
+    "r144": [
+      144,
+      144
+    ],
+    "r160": [
+      160,
+      160
+    ],
+    "r176": [
+      176,
+      176
+    ],
+    "borrow": [
+      72,
+      64
+    ]
+  },
+  "pcs": {
+    "hash": {
+      "done_work": 526140,
+      "loop": 525376,
+      "loop_end": 526144
+    },
+    "weight": {
+      "done_work": 65896,
+      "loop": 65856,
+      "loop_end": 65900
+    }
+  },
+  "seed": 4427,
+  "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "qemu": "qemu-riscv64 version 9.1.1",
+  "sha256": {
+    "vanilla-75a7284.opt": "500999f5b308dc819d9e2c54c4a1148f5df4bbe98fda9dfbd44b5d96f0726699",
+    "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+    "kernels.S": "ac4d133e52412a941a366ec81d8994322eb194556f89e0ccd894f6af94bb5a08",
+    "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+    "graph.bin": "e83c4791f76505e75ce75d35c82534db9db45031e58223060edaacf45d95a077",
+    "key.bin": "cf1a1e8436bde6bbe781b7164e3a93af7b2748d9a661daff9bc8ab0449328bbb",
+    "values.bin": "3e02c001def161ec4fbca4747e3a15b558e53b5c23fde4dc808d439c2326d628",
+    "hash.elf": "c8c70147c79dbbedac0e8f39e3140373812af0c4caded2b9998d2f22ed7e43e6",
+    "weight.elf": "955ecfb5e299efcc68c1575891dcf759e4a77fa5e8fe0e7d0d0f404c22b1769b"
+  }
+}

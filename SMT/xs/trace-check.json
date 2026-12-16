@@ -1,0 +1,32 @@
+{
+  "added": {
+    "system.cpu.fetch.splitLineJoins": {
+      "0": 830
+    },
+    "system.cpu.fetch.splitPageJoins": {
+      "0": 830
+    }
+  },
+  "binary_sha256": "500999f5b308dc819d9e2c54c4a1148f5df4bbe98fda9dfbd44b5d96f0726699",
+  "changed": {
+    "system.cpu.dcache.mshrinsert": 93,
+    "system.cpu.dcache.totalWayPreSuccesses": 51,
+    "system.cpu.dcache.wayPreHitTimes": 51
+  },
+  "groups": {
+    "fastmem": 30,
+    "long": 16,
+    "lsq": 181,
+    "matched": 16,
+    "recovery": 97,
+    "rob": 490
+  },
+  "matching_cpu_stats": 4757539,
+  "original_binary_sha256": "c27eb8ce58ac446b5fc1cc18654aa92f1a4a994deace79d508e1a49876394360",
+  "original_trace_sha256": "c74bfd02643afffdcccc85e5ad917f74f7909214b518ba3a8bae1a516beb58eb",
+  "removed": {},
+  "rerun_trace_sha256": "c74bfd02643afffdcccc85e5ad917f74f7909214b518ba3a8bae1a516beb58eb",
+  "runs": 830,
+  "runs_with_cpu_changes": 93,
+  "trace_changes": []
+}

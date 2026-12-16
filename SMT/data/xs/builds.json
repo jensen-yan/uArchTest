@@ -1,0 +1,35 @@
+{
+  "revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+  "tree": "987a577fb15b91371c117e08f3b65d2ab04cb245",
+  "stages": [
+    {
+      "name": "vanilla",
+      "commit_cc": "4ff734ec0ba3a50a5e6e6d02ca7086cc34769319fef575b480a567186867fb25",
+      "measured_elf": "500999f5b308dc819d9e2c54c4a1148f5df4bbe98fda9dfbd44b5d96f0726699"
+    },
+    {
+      "name": "arb",
+      "patch": "xs_arb/rob-admission.patch",
+      "commit_cc": "3b07de1391bc106675efac7fc789bbc98abe2848d061146cfd8a439f0850b2ef",
+      "measured_elf": "dcd3a587b3700ddf5036b42e5b1a933221fa86016b8776044abf62f72142f0c1"
+    },
+    {
+      "name": "local",
+      "patch": "xs_local/priority.patch",
+      "commit_cc": "23a61b8252c2604bafe7a60ed208a6195be0d771113b6be737114f178283d804",
+      "measured_elf": "6d5b22a60d86758e720f0d94349303f64da4e21b3cb7c336a6a4e05c9aaddf29"
+    },
+    {
+      "name": "phase",
+      "patch": "xs_phase/first.patch",
+      "commit_cc": "76dd41d44810816fa08df210d869271acaac7a465fd32c773f0e78f5daad0717",
+      "measured_elf": "7f168c2149db26c35df3aef8f6acc2de18ba707f034537a123dd79ee4ccf2b26"
+    },
+    {
+      "name": "admit",
+      "patch": "rtl/admit.patch",
+      "commit_cc": "65e89303ab7422c11a2e1b3e4a358797fb13dadce8246b0caeab395ffa753250",
+      "measured_elf": "a92e0bd60a94a6bdf2fa4df4d06a0583bbc73450cc07b21c11d23e37208244c7"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+  "config_sha256": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+  "binary_sha256": "c27eb8ce58ac446b5fc1cc18654aa92f1a4a994deace79d508e1a49876394360",
+  "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "guest_source_sha256": "b5a7351d3bdee3c26839859a50caecbd1084c9bf9c9580fe616830efad8e78aa",
+  "warm": 24,
+  "iters": 96,
+  "latency_ns": 60,
+  "cases": {
+    "fixed176": [
+      170,
+      175,
+      192,
+      274,
+      278,
+      280,
+      282,
+      284,
+      286,
+      287
+    ],
+    "fixed72": [
+      170,
+      175,
+      192,
+      274,
+      278,
+      280,
+      282,
+      284,
+      286,
+      287
+    ],
+    "borrow": [
+      170,
+      175,
+      192,
+      274,
+      278,
+      280,
+      282,
+      284,
+      286,
+      287
+    ]
+  }
+}

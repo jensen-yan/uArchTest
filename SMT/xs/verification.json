@@ -1,0 +1,125 @@
+{
+  "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+  "original_binary_sha256": "c27eb8ce58ac446b5fc1cc18654aa92f1a4a994deace79d508e1a49876394360",
+  "binary_sha256": "500999f5b308dc819d9e2c54c4a1148f5df4bbe98fda9dfbd44b5d96f0726699",
+  "inputs": {
+    "rob": {
+      "original_manifest_sha256": "b32ac54faf465b352af1d619ede4a0979761987e17dccbcd5c666bfb3fed976c",
+      "rerun_manifest_sha256": "31da166c4b110829a43f0e67898510aff43ec5d92a0e8d84a6d47af3be95ba0f"
+    },
+    "long": {
+      "original_manifest_sha256": "debb7697ee7d26dbf27cdbb257195911e3ef18323ba285a9c38baa5487b60ea9",
+      "rerun_manifest_sha256": "75f44a49fbcf705dfd57bf973a1c1583ff0242ce0b006257b1c2fe48798f6482"
+    },
+    "matched": {
+      "original_manifest_sha256": "51071816c9da106d46b2cd64d84b59e03622fb3418b31d771826ecef56222db9",
+      "rerun_manifest_sha256": "e6442f67afb2a1b605a323f63c6725095934f2a47390cc839bbc18fdd9603041"
+    },
+    "fastmem": {
+      "original_manifest_sha256": "d5c419129fb6fcaaa2d30ebaef35103e089abc48d3aa0d9a3b726f207398b757",
+      "rerun_manifest_sha256": "808cdbe87457ab795f0a0c01c2132766148947a11ae56df114a6f85d902dd525"
+    },
+    "recovery": {
+      "original_manifest_sha256": "5fc1a41b48960e89faff5d5d89331f1ac761769fc09d017bef4298b7742a7a18",
+      "rerun_manifest_sha256": "f73d118a3261d7b11cd2656cf11f329b40231fba3e1bdb69fb37e6f9372fb726"
+    },
+    "lsq": {
+      "original_manifest_sha256": "4a046d1dad722f64b203fb47213b22c054ecfbef4f14a272618f647676d8f69a",
+      "rerun_manifest_sha256": "dbd2ffc7e453bd688fbbfd4ddaa073ddefa631dd3d82c82a64450932f65ac861"
+    }
+  },
+  "tables": {
+    "rob/points.csv": {
+      "rows": 490,
+      "columns": 37,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "da97ef85a39791916f0a59b1cf8bbe9d84d23af52df616e68db652dc2af02641",
+      "rerun_sha256": "da97ef85a39791916f0a59b1cf8bbe9d84d23af52df616e68db652dc2af02641"
+    },
+    "long/points.csv": {
+      "rows": 16,
+      "columns": 37,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "1f527fbd0340c6fd36efcd9e64c7f0d5df42b78e38b526e4ce52bb4a677d3162",
+      "rerun_sha256": "1f527fbd0340c6fd36efcd9e64c7f0d5df42b78e38b526e4ce52bb4a677d3162"
+    },
+    "matched/points.csv": {
+      "rows": 16,
+      "columns": 37,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "3ff99c7db50592d06e4b74d5834c9772889425d5e0b6fdf33e5cf4af864444b1",
+      "rerun_sha256": "3ff99c7db50592d06e4b74d5834c9772889425d5e0b6fdf33e5cf4af864444b1"
+    },
+    "fastmem/points.csv": {
+      "rows": 30,
+      "columns": 37,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "16c1b3a963057bfe5cab0cda4a5da3cb8bb9253d509848ffb20fff91e681897a",
+      "rerun_sha256": "16c1b3a963057bfe5cab0cda4a5da3cb8bb9253d509848ffb20fff91e681897a"
+    },
+    "recovery/summary.csv": {
+      "rows": 96,
+      "columns": 18,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "0b67ef0d9269ea6dc584c88b1d70275d43da6b80486bfac5c2f52a780439b3be",
+      "rerun_sha256": "0b67ef0d9269ea6dc584c88b1d70275d43da6b80486bfac5c2f52a780439b3be"
+    },
+    "recovery/by-gap.csv": {
+      "rows": 12,
+      "columns": 12,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "a6b37d374811b15c13d97954c8c38d61676fb7f68b2255ffaa8698be2ae55414",
+      "rerun_sha256": "a6b37d374811b15c13d97954c8c38d61676fb7f68b2255ffaa8698be2ae55414"
+    },
+    "recovery/events.csv": {
+      "rows": 2304,
+      "columns": 29,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "99eae9fd0a688793c15e71c0a4b13899f78d5113b682335c2406c8d645e45c55",
+      "rerun_sha256": "99eae9fd0a688793c15e71c0a4b13899f78d5113b682335c2406c8d645e45c55"
+    },
+    "recovery/commit-audit.csv": {
+      "rows": 204,
+      "columns": 7,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "42dc1bac3c601532dca0317a7563901a2d5d62498ed66bb348828c9980b1c0ae",
+      "rerun_sha256": "42dc1bac3c601532dca0317a7563901a2d5d62498ed66bb348828c9980b1c0ae"
+    },
+    "lsq/points.csv": {
+      "rows": 181,
+      "columns": 34,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "d924d18e192d79a3b04d74e83d5037c27d7c4434b60a3fba8515316d61bf280c",
+      "rerun_sha256": "d924d18e192d79a3b04d74e83d5037c27d7c4434b60a3fba8515316d61bf280c"
+    },
+    "lsq/events.csv": {
+      "rows": 1448,
+      "columns": 26,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "48ccc4bd9a1759db0f9ce972c6281b659417bed9a2b158423a97a890aa4a63f8",
+      "rerun_sha256": "48ccc4bd9a1759db0f9ce972c6281b659417bed9a2b158423a97a890aa4a63f8"
+    },
+    "lsq/gate-audit.csv": {
+      "rows": 697,
+      "columns": 17,
+      "changed_rows": 0,
+      "changed_fields": {},
+      "original_sha256": "9c82bbb880e4bebad21dfadcd58c7a2c3cd502ef2862ba944ed6efcbf3812dc8",
+      "rerun_sha256": "9c82bbb880e4bebad21dfadcd58c7a2c3cd502ef2862ba944ed6efcbf3812dc8"
+    }
+  },
+  "points": 829,
+  "commit_replays": 1,
+  "gem5 compiled": "Dec 15 2026 13:26:39",
+  "gem5 version": "[DEVELOP-FOR-22.1]"
+}

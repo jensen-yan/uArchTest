@@ -1,0 +1,130 @@
+--- a/src/cpu/o3/commit.cc
++++ b/src/cpu/o3/commit.cc
+@@ -43,6 +43,7 @@
+ 
+ #include <algorithm>
+ #include <array>
++#include <cstdlib>
+ #include <cstring>
+ #include <set>
+ #include <string>
+@@ -82,6 +83,7 @@
+ #include "debug/HtmCpu.hh"
+ #include "debug/InstCommited.hh"
+ #include "debug/O3PipeView.hh"
++#include "debug/ROB.hh"
+ #include "params/BaseO3CPU.hh"
+ #include "sim/core.hh"
+ #include "sim/cur_tick.hh"
+@@ -94,6 +96,15 @@
+ 
+ namespace o3
+ {
++
++// Standalone single-CPU SE experiment. The constructor rejects a second
++// Commit instance. No checkpoint or CPU switching is supported by this probe.
++namespace
++{
++enum class RobTrial { Off, Orig, Tie, RR };
++RobTrial robTrial = RobTrial::Off;
++ThreadID robTurn = 0;
++}
+ 
+ void
+ Commit::processTrapEvent(ThreadID tid)
+@@ -169,6 +180,26 @@
+       archDBer(params.arch_db),
+       mlpPredictor(nullptr)
+ {
++    if (const char *setting = std::getenv("XS_ROB_ARB")) {
++        fatal_if(robTrial != RobTrial::Off || FullSystem || numThreads != 2 ||
++                 numPreDispatchThreads != 2 || params.numRABEntries ||
++                 params.CROB_instPerGroup != 1 ||
++                 params.RobCompressPolicy != ROBCompressPolicy::none ||
++                 params.smtROBPolicy != SMTQueuePolicy::DynamicBorrowing,
++                 "XS_ROB_ARB needs one SE SMT2 CPU with uncompressed ROB");
++        const std::string policy(setting);
++        if (policy == "orig") {
++            robTrial = RobTrial::Orig;
++        } else if (policy == "tie") {
++            robTrial = RobTrial::Tie;
++        } else if (policy == "rr") {
++            robTrial = RobTrial::RR;
++        } else {
++            fatal("Invalid XS_ROB_ARB policy: %s", setting);
++        }
++        inform("XS_ROB_ARB_v1=%s\n", setting);
++    }
++
+     if (commitWidth > MaxWidth)
+         fatal("commitWidth (%d) is larger than compiled limit (%d),\n"
+              "\tincrease MaxWidth in src/cpu/o3/limits.hh\n",
+@@ -2663,6 +2694,17 @@
+                 hybrid_window, hybrid_insts.size(), hybrid_plan.size());
+     }
+ 
++    // Only change the order when both SMT2 windows cannot fit together.
++    // Preserve both existing canAllocate checks, including per-thread quotas.
++    bool trialPressure = false;
++    if (robTrial != RobTrial::Off) {
++        const unsigned lanes1 =
++            std::min<unsigned>(fixedbuffer[1].size(), renameWidth);
++        trialPressure = window && lanes1 &&
++            rob->getThreadEntries(0) + rob->getThreadEntries(1) +
++            window + lanes1 > rob->getTotalEntries();
++    }
++
+     // check threads stall & status
+     SmtActiveThreadArbiter active_arbiter;
+     std::vector<ThreadID> active_tids;
+@@ -2716,8 +2758,9 @@
+         stallSig->iewBlockReason[i] = block ? block_reason : StallReason::NoStall;
+         if (active) {
+             active_tids.push_back(i);
+-            const auto freeze = active_arbiter.observe(
+-                i, smtBorrowPriority(robInfoFromIEW->iewInfo[i]));
++            const auto score = trialPressure && robTrial == RobTrial::RR ?
++                0ULL : smtBorrowPriority(robInfoFromIEW->iewInfo[i]);
++            const auto freeze = active_arbiter.observe(i, score);
+             if (numPreDispatchThreads == 1) {
+                 if (freeze.previousActive != InvalidThreadID) {
+                     freezeActiveThread(freeze.previousActive);
+@@ -2728,7 +2771,18 @@
+             }
+         }
+     }
+-    const ThreadID primary_tid = active_arbiter.selected();
++    ThreadID primary_tid = active_arbiter.selected();
++    bool rotateOnLoss = false;
++    const bool trialContested = trialPressure && active_tids.size() == 2;
++    if (trialContested) {
++        const auto &info = robInfoFromIEW->iewInfo;
++        rotateOnLoss = robTrial == RobTrial::RR ||
++            (robTrial == RobTrial::Tie &&
++             smtBorrowPriority(info[0]) == smtBorrowPriority(info[1]));
++        if (rotateOnLoss) {
++            primary_tid = robTurn;
++        }
++    }
+     if (primary_tid == InvalidThreadID) {
+         DPRINTF(Commit, "No instructions from Rename stage.\n");
+         return;
+@@ -2754,6 +2808,18 @@
+         const unsigned required_groups = rob->isHybrid() ?
+             hybrid_plan.size() : insts_to_process;
+         if (!rob->canAllocate(tid, required_groups)) {
++            // Both passed alone. Only an actual failed retry advances the bit.
++            if (trialContested) {
++                // Under RR these scores are diagnostic only.
++                const auto &info = robInfoFromIEW->iewInfo;
++                DPRINTFV(debug::Commit || debug::ROB,
++                         "XSARB p0=%llu p1=%llu next=%u first=%u rotate=%u\n",
++                         smtBorrowPriority(info[0]), smtBorrowPriority(info[1]),
++                         robTurn, primary_tid, static_cast<unsigned>(rotateOnLoss));
++                if (rotateOnLoss) {
++                    robTurn = tid;
++                }
++            }
+             stallSig->blockIEW[tid] = true;
+             stallSig->iewBlockReason[tid] = StallReason::ROBFull;
+             stats.ROBFull[tid]++;

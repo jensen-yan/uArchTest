@@ -1,0 +1,93 @@
+{
+  "utc": "2026-12-15T05:44:23.037675+00:00",
+  "argv": [
+    "state.py",
+    "state_data",
+    "--seed",
+    "92213",
+    "--reps",
+    "2"
+  ],
+  "reps": 2,
+  "seed": 92213,
+  "controller": 103,
+  "socket": 1,
+  "pool": [
+    [
+      [
+        96,
+        288
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        97,
+        289
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        98,
+        290
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        99,
+        291
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        100,
+        292
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        101,
+        293
+      ],
+      "96-103,288-295"
+    ],
+    [
+      [
+        102,
+        294
+      ],
+      "96-103,288-295"
+    ]
+  ],
+  "smoke": false,
+  "hostname": "node037.bosccluster.com",
+  "kernel": "6.8.0-149-generic",
+  "cpuinfo": "processor\t: 96\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC 9684X 96-Core Processor\nstepping\t: 2\nmicrocode\t: 0xa101248\ncpu MHz\t\t: 3625.019\ncache size\t: 1024 KB\nphysical id\t: 1\nsiblings\t: 192\ncore id\t\t: 0\ncpu cores\t: 96\napicid\t\t: 256\ninitial apicid\t: 256\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin cppc amd_ibpb_ret arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid overflow_recov succor smca fsrm flush_l1d debug_swap ibpb_exit_to_user\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso tsa vmscape\nbogomips\t: 5099.98\nTLB size\t: 3584 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 52 bits physical, 57 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "nmi_watchdog": "1",
+  "source_sha256": {
+    "activation.patch": "3796a456c75e91399756fc20883e680dc0d52d1b2f7b575243ff636fd5833608",
+    "../activation/activation.c": "e81441de0aa0ab48fcdb4e828be69081587bc4f96c738643a02537d1c8279dab",
+    "Makefile": "04a11e1a03dd7ac588ea567e52504f359cdd817ebc4030b3aa23ad21768fe78e",
+    "plan.py": "2236241ff28bb92c790c3f72a2250fea68fd51aefbf5961769aa2edc1f457ed7",
+    "quality.py": "1b46ad4829e032ff5cdc9fa6d912be70e1c4106205a8bef2a90233f1bde08341",
+    "collect.py": "03367e758c26740cc50e2e788365145d76d357c94d761fd37e6b37c36aaa0a9e",
+    "verify.py": "d101ea5eabbccd1e0ff659cd02ce643222e8b7bfb0487a896fbae1a6555e9a96",
+    "../native/generate.py": "2ec372677e0a7f264dbfde7cc686dbddf1a2fef294fd3635f741557d301962e7",
+    "../native/probe.c": "eb9794263cdb6117051d6c78efc17b62fc9ee819fe3963d923fbe9f1a8c8a3c4",
+    "../scripts/run.py": "d729cae1634da1a61089378b8bdbbf14a4852444b4da35625ad468e13cf3e393",
+    "state.mk": "9263c558a9ce8704bb361c9210567efb8889a9e3378400e99d3c165bd8dcbdbe",
+    "state.patch": "dae124ce6f4e98791527cbb29bc16f3adadbb4d8808371b3e1a5219bcfdf2744",
+    "state.py": "22d4ee8418d99d57fa775833a105166ef5177c0967053ccb835ebcf6dce9178d",
+    "state.S": "3006091917bba474a6c42e2a372cba008d3c8b2d8bb076f18cc31dd5c083643e"
+  },
+  "binary_sha256": "4081532a58a2d37a6394e6c357824275cb9a437e8d6a4dc9f5bd5f766fb3bd9a",
+  "pre_ms": 20,
+  "ticks_per_sec": 100,
+  "pmu": "reg",
+  "group_field": "T1 treatments immediately before the first and second sleep"
+}

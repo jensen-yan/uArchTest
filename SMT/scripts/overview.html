@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMT 结构对比 · Zen 4 / Zen 5 / 香山</title>
+<style>
+:root{--ink:#172e40;--sub:#475d6c;--rule:#d8e2e5;--green:#076f65;--amber:#a34c1b;--blue:#3767a0;--pale:#ecf5f3;--bg:#f4f7f8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.7 system-ui,"Source Han Sans CN","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,nav,footer{width:min(1392px,94%);margin:auto}header{background:#122e40;color:white}nav,.flex,.controls,.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{padding:13px 0;gap:24px}nav b{margin-right:auto;letter-spacing:1px}a{color:var(--green);text-underline-offset:4px}nav a{color:#e0eeee;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.025em}h1{font-size:clamp(28px,3.2vw,48px);margin:10px 0 16px}h2{font-size:27px}h3{font-size:19px}p+p{margin-top:10px}small,.muted,.note,figcaption{font-size:13px;color:var(--sub)}.kicker{font:700 13px ui-monospace,monospace;letter-spacing:1.6px;color:var(--green)}.intro{padding:34px 0 22px}.intro p{font-size:17px;max-width:1000px}
+button,select,input{font:inherit;font-size:14px;color:inherit;border:1px solid #b8ccd1;border-radius:7px;background:white;padding:6px 12px;cursor:pointer}select{font-weight:600}input{cursor:text;min-width:0;width:206px}button:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.legend{font-size:14px;gap:9px;margin:12px 0}.tag,.note strong,.key{display:inline-block;font-size:12px;line-height:1.6;font-weight:650;padding:1px 6px;border-radius:4px;background:#def3ee;color:#086155;vertical-align:1px}.tag[data-tag="外测"],.tag[data-tag="AMD 演讲"]{color:#275380;background:#e6eef9}.tag[data-tag="截图"]{background:#f1eafa;color:#764597}.tag[data-tag="推算"],.note strong{color:#8b4616;background:#fff0d9}
+.sectionHead{margin:33px 0 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.sectionHead small{margin-left:auto}.controls{gap:7px;position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--rule)}.controls output{margin-left:auto;font-size:14px}.controls a{padding:4px 6px;font-weight:650;font-size:14px}.controls a:first-of-type{margin-left:5px}
+section{scroll-margin-top:75px}table{width:100%;border-spacing:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:white;table-layout:fixed;font-size:14px}td,th{padding:14px 15px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th{font-weight:700}thead{background:var(--ink);color:white}thead th:first-child{width:14%}thead th:nth-child(2),thead th:nth-child(3){width:24%}td+td,th+td{border-left:1px solid #eef2f4}tbody th{color:#153d55}tbody+tbody tr:first-child>*{border-top:1px solid #cddade}tbody:hover tr:first-child{background:#fbfdfc}.note{padding:8px 15px 10px 14%;background:#f7fafa}.note strong{margin:0 4px}.note:before{content:"↳";color:var(--green);margin-right:5px}details{margin:20px 0;background:white;border:1px solid var(--rule);border-radius:10px;padding:14px 20px}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}footer{padding:25px 0 50px}footer p{margin:12px 0}.back{float:right}#empty{padding:20px} [hidden]{display:none!important}
+@media(max-width:1060px){.controls{position:static}section{scroll-margin-top:12px}.walk a,td,th{padding:12px}.walk strong{font-size:17px}.feature,.panel{gap:16px;padding:18px}}
+@media(max-width:840px){.walk,.feature,.panel,.reading{grid-template-columns:1fr}.walk a+a{border-left:0}.walk a{padding:14px 18px}.intro p{font-size:16px}nav{gap:12px}nav b{width:100%}.chart{padding:13px}.sectionHead small{margin-left:0}.controls input{width:100%}table,tbody,tr,td,th{display:block}thead{display:none}tbody th{background:var(--ink);color:white;font-size:16px}td:not(.note){display:block;border-bottom:1px solid #e6edef}td:not(.note):before{content:attr(data-label);display:block;color:var(--sub);font-size:13px;font-weight:650}.note{padding:12px}.bar{grid-template-columns:78px 1fr 51px;gap:6px}.reading{gap:10px}.feature,.panel{padding:14px}h2{font-size:23px}}
+@media print{body{background:white;font-size:10pt}main,footer{width:100%}header,.controls,.back,button{display:none}.sectionHead{break-after:avoid}tbody,.feature,.panel,.walk,.reading{break-inside:avoid}table{font-size:9pt}td,th{padding:6px}.note{font-size:8pt;padding:4px}*{print-color-adjust:exact}a{text-decoration:none;color:inherit}thead{display:table-header-group}table{display:table}tbody{display:table-row-group}tr{display:table-row}td:not(.note),td,th{display:table-cell}td:not(.note):before{content:none}}
+.intro{padding:22px 0 0}.intro h1{font-size:clamp(24px,2.7vw,38px);margin:0 0 8px}.intro p{font-size:15px}
+.sectionHead{margin:15px 0 10px}.sectionHead h2{font-size:21px}
+.controls{padding:8px 0}.controls input[type=checkbox]{width:auto;accent-color:var(--green)}
+.controls label{white-space:nowrap;font-size:14px}#matrix{scroll-margin-top:8px}
+body:not(.notes) tr.evidence{display:none}td,th{padding:11px 14px}
+
+</style>
+<header id="top"><nav><b>uArchTest　/　SMT</b><a href="experiments.html">实验图解</a><a href="docs/matrix.md">Markdown 表格</a><a href="docs/sources.md">资料与版本</a></nav></header>
+<main id="matrix">
+<div class="intro"><h1>Zen 4、Zen 5 与香山的 SMT 结构对比</h1>
+<p>AMD 两列默认取自优化手册。XS-GEM5 为普通 SMT2 模型，香山 RTL 尚未实现 SMT，仅列单线程参数。窗口 N 表示首次持续变慢的填充条数，默认按单跑 → 同核 PAUSE 排列。</p></div>
+<div class="legend"><span class="tag">实测</span> 本机 EPYC 9684X <span class="tag" data-tag="外测">外测</span> 第三方不同机型 <span class="tag" data-tag="截图">截图</span> 同事 EPYC 9T25，未复跑 <span class="tag" data-tag="推算">推算</span> 算术参照</div>
+<div class="controls"><input id="query" type="search" placeholder="搜索 ROB、ITLB、4+4…" aria-label="搜索部件和证据">
+<button data-f="" aria-pressed="true">全部</button><button data-f="实测">本机实测</button><button data-f="外测">公开外测</button><button data-f="截图">同事截图</button><button data-f="待定">待定问题</button>
+<a href="#front">前端</a><a href="#mid">Midcore</a><a href="#lsu">LSU</a><label><input id="notes" type="checkbox"> 展开依据与待定项</label><output id="count" aria-live="polite"></output><button id="reset">重置</button></div>
+<div id="empty" hidden>没有匹配项，请更换关键词或重置筛选。</div>
+<section id="front"><div class="sectionHead"><span class="kicker">01</span><h2>前端 · 预测、翻译与解码</h2><small>取指 → Decoder 或 Op Cache → Op Queue</small></div>
+@@TABLE0@@</section>
+<section id="mid"><div class="sectionHead"><span class="kicker">02</span><h2>Midcore · 重命名、分发、执行与退休</h2><small>分配 PRF 和 ROB → 进入调度器 → 就绪发射 → 顺序退休</small></div>
+@@TABLE1@@</section>
+<section id="lsu"><div class="sectionHead"><span class="kicker">03</span><h2>LSU · 读写队列、地址翻译与缓存</h2><small>地址就绪 → 访问数据 → 完成及顺序检查</small></div>
+@@TABLE2@@</section>
+</main>
+<footer id="refs"><a class="back" href="#top">回到顶部 ↑</a>AMD #57647 / #58455　·　XS-GEM5 75a7284　·　香山 RTL b2e4568f　·　<a href="docs/sources.md">版本和页码</a>　·　<a href="experiments.html">查看实验</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function showNotes(on){el('notes').checked=on;document.body.classList.toggle('notes',on)}
+el('notes').onchange=()=>{showNotes(el('notes').checked);apply()};
+let filter='';
+const rows=[...document.querySelectorAll('tbody')],buttons=[...document.querySelectorAll('[data-f]')];
+function apply(){
+ let n=0,q=el('query').value.toLowerCase().replace(/\s+/g,'');
+ for(const r of rows){
+   r.hidden=!r.dataset.filter.includes(filter)||!(el('notes').checked?r:r.firstElementChild).textContent.toLowerCase().replace(/\s+/g,'').includes(q);
+   if(!r.hidden)n++
+ }
+ for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.f===filter);
+ for(const s of document.querySelectorAll('section')){
+    s.hidden=!s.querySelector('tbody:not([hidden])');
+    document.querySelector('.controls a[href="#'+s.id+'"]').hidden=s.hidden
+ }
+ el('count').textContent=n+' / '+rows.length+' 项';el('empty').hidden=n>0
+}
+function change(){apply();if(el('matrix').getBoundingClientRect().top<0)el('matrix').scrollIntoView()}
+for(const b of buttons)b.onclick=()=>{filter=b.dataset.f;if(filter==='待定')showNotes(true);change()};
+el('query').oninput=change;
+el('reset').onclick=()=>{filter='';el('query').value='';showNotes(false);change()};
+apply();
+</script>
+</html>

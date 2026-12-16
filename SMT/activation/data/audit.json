@@ -1,0 +1,115 @@
+{
+  "accepted": 480,
+  "attempts": 581,
+  "between_boundaries": {
+    "check": {
+      "both_changes_as_expected": 160,
+      "maximum_first_to_last_ns": 89.559814453125,
+      "minimum_single_change_ns": 17.516082763671875,
+      "triples": 160
+    },
+    "rob": {
+      "both_changes_as_expected": 80,
+      "maximum_first_to_last_ns": 12.56494140625,
+      "minimum_single_change_ns": 98.538330078125,
+      "triples": 80
+    }
+  },
+  "check_first_high": {
+    "A": {
+      "158": 24
+    },
+    "S": {
+      "318": 24
+    }
+  },
+  "min_median_max": {
+    "active_peer_blocks": [
+      925,
+      1697.0,
+      2397
+    ],
+    "active_peer_cpu_over_observation": [
+      0.9985919836528201,
+      0.9999562144018369,
+      1.0009178152442781
+    ],
+    "dram_fills_per_pair": [
+      1.998809814453125,
+      2.000030517578125,
+      2.00018310546875
+    ],
+    "fp_token_stall": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ghz": [
+      3.2125138659729515,
+      3.6270132097444474,
+      3.656858943646105
+    ],
+    "insns_excess": [
+      250,
+      254.0,
+      260
+    ],
+    "int_token_stall": [
+      0.0,
+      1.3291626568357625e-05,
+      0.1276920087483354
+    ],
+    "ns_per_pair": [
+      132.84146118164062,
+      230.6371612548828,
+      348.005859375
+    ],
+    "settled_to_target_ms": [
+      3.647113,
+      4.940136,
+      6.807977
+    ],
+    "sleep_peer_busy_ns": [
+      0,
+      0.0,
+      0
+    ]
+  },
+  "peer_states": {
+    "A": 720,
+    "S": 720
+  },
+  "phases": 1440,
+  "physical_cores": {
+    "96": 68,
+    "97": 74,
+    "98": 64,
+    "99": 62,
+    "100": 66,
+    "101": 72,
+    "102": 74
+  },
+  "reasons": {
+    "cpu_busy": 4,
+    "peer_busy": 18,
+    "peer_switch": 5,
+    "sibling_not_idle": 30,
+    "target_switch_or_fault": 15,
+    "unpaired": 36
+  },
+  "rejected": 101,
+  "reversed_pairs": 240,
+  "rob_first_high": {
+    "A": {
+      "158": 24
+    },
+    "S": {
+      "318": 24
+    }
+  },
+  "sha256": {
+    "host.json": "bdf99f21856a2067b64011c322b7fb5ff4e76a7c722a9faa92ecd5b6e9cb632f",
+    "objdump.txt.gz": "b2e44899237c63e5e5edbd9dbca8ff6a0f96c7031859b8da3c10498f0c829240",
+    "samples.jsonl.gz": "2b60d26aebaa2b56b0601118be1b5dfe84892b99d7a1caa4d7b7dc2eca9d3e3f"
+  }
+}

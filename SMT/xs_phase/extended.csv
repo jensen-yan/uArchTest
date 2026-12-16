@@ -1,0 +1,10 @@
+case,delta,latency,layout,mode
+a192-b192,0,100,same,orig
+a192-b192,0,100,same,rr
+a192-b192,0,100,same,first
+a192-b192,0,100,same,flip4
+a192-b192,0,100,same,flip8
+a184-b192,0,100,same,orig
+a184-b192,0,100,same,flip256
+b192-a184,0,100,same,orig
+b192-a184,0,100,same,first

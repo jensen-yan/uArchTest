@@ -1,0 +1,54 @@
+{
+  "binary_sha256": "c27eb8ce58ac446b5fc1cc18654aa92f1a4a994deace79d508e1a49876394360",
+  "same_binary_as_xs": true,
+  "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+  "config_sha256": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+  "guest_source_sha256": "dd0239be09e822317e8eaa1941250319f79b8245c39846d7064cd321c695d98f",
+  "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "phases": [
+    8,
+    16,
+    24,
+    36
+  ],
+  "gaps": [
+    48,
+    66,
+    80
+  ],
+  "policies": {
+    "half": [
+      176,
+      176
+    ],
+    "fixed72": [
+      72,
+      72
+    ],
+    "fixed64": [
+      64,
+      64
+    ],
+    "borrow": [
+      72,
+      64
+    ]
+  },
+  "iterations": 32,
+  "skipped": 8,
+  "image_sha256": {
+    "p8-g48": "a4d2424880519125c3cbafbfdeccc4be95d72742fd845966a663281427690588",
+    "peer": "d0ff35d3cc4fed55ff181a80a51910e2a6fbe91e92af0db0dbb9d65b0f8bce46",
+    "p16-g48": "25ea21fdac5f682d53ddf5fee367828275227f67a42f437f02a5ff852d66dfba",
+    "p24-g48": "d4d5b00f2f3c40800887afcc6266c47624ae3382d0943f930a8eef07a767e454",
+    "p36-g48": "0f43ddc82b4697bc541c5c7516c2cc1d24cea741074fdf596c66dbb99d9a7755",
+    "p8-g66": "940265e29641bad195ed0ef17951e72ffbfe058ed4f5e63fc85f300d3559ab77",
+    "p16-g66": "7be17967962243f04d2b832b7cac6225b3a31acb6687841e833700fb2d61871a",
+    "p24-g66": "7873a7549c33a834a351a9adb016321049f9d5f67583c9812445540c0e7ffee3",
+    "p36-g66": "2e0d6d0af0d1cbb67936824dc526316fe23cc1c7bae3819a309c2d5f72a190fb",
+    "p8-g80": "45be23e60575fbb45ac9d184af80e31fd056525ffa77dcd9859cfdecf59f3da3",
+    "p16-g80": "4e041c97e24345d8beb436175f5ce66d569965bb2d9c6d7a90510f225ce3de98",
+    "p24-g80": "9848b8a4f565095d33cbea33661b9b45bf0868906127d29582db0009024d7087",
+    "p36-g80": "832d282f9522413a45160f2b5ee77ad070b312ab6aef5925c1517ceeb7bcc693"
+  }
+}

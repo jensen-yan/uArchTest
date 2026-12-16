@@ -1,0 +1,23 @@
+{
+  "batch": "long",
+  "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+  "original_binary_sha256": "c27eb8ce58ac446b5fc1cc18654aa92f1a4a994deace79d508e1a49876394360",
+  "binary_sha256": "500999f5b308dc819d9e2c54c4a1148f5df4bbe98fda9dfbd44b5d96f0726699",
+  "cases": 16,
+  "tables": {
+    "points": {
+      "rows": 32,
+      "changed": 0,
+      "first": [],
+      "original_sha256": "17a3e14b26c4998011ae1fcd09eaa3f0fe7efa186c4787d5a3b5aaa64c2f702e",
+      "rerun_sha256": "17a3e14b26c4998011ae1fcd09eaa3f0fe7efa186c4787d5a3b5aaa64c2f702e"
+    },
+    "changes": {
+      "rows": 12,
+      "changed": 0,
+      "first": [],
+      "original_sha256": "ea43c5687edd9bfada6f36dc4e8ddb186c0ad3051ebfbe4dc872147485ce2cc3",
+      "rerun_sha256": "ea43c5687edd9bfada6f36dc4e8ddb186c0ad3051ebfbe4dc872147485ce2cc3"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XS-GEM5 · 两路共享 8 宽与 5+5</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f8;color:#142d41;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:3vw 2vw 5vw}a{color:#126357}h1{font-size:clamp(25px,3.2vw,40px);line-height:1.25;margin:20px 0 12px}
+small,p{color:#435968}p{max-width:78em}#cards{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}article{background:white;border:1px solid #d7e3e5;flex:1 1 190px;border-radius:10px;padding:14px 20px}
+strong{font-size:26px;margin:0 10px}label{display:inline-block;margin-right:18px}select{font:inherit;padding:4px 8px;border:1px solid #adc3ca;border-radius:6px;background:white;color:inherit}
+.panel{background:white;overflow:auto;border-radius:10px;border:1px solid #d7e3e5;margin-top:15px}
+table{width:100%;text-align:right;font-size:14px;border-spacing:0;white-space:nowrap}td,th{padding:8px 10px;border-bottom:1px solid #e2eaec}
+thead{color:#425c6e;background:#ecf3f5}th:first-child{text-align:left;position:sticky;left:0;background:#f5f9fa}
+tr:hover td{background:#eff8f5}.gain{color:#006859}.loss{color:#a43c12}.scale{width:9vw;min-width:65px;display:inline-block;vertical-align:middle;position:relative;height:10px;background:linear-gradient(90deg,transparent 49.5%,#92a5b4 49.5%,#92a5b4 50.5%,transparent 50.5%);margin-right:6px}
+i{display:block;position:absolute;height:100%;background:currentColor}td b{display:inline-block;width:72px}
+
+.distribution{padding:15px 20px;margin:12px 0 24px;background:white;border:1px solid #d7e3e5;border-radius:10px}
+#parts{display:flex;height:24px;border-radius:4px;overflow:hidden;background:#eef2f5}
+#parts span{display:block}#legend{display:flex;gap:5px 20px;flex-wrap:wrap;margin:9px 0}
+#legend span:before{content:'';background:var(--tone);display:inline-block;width:11px;height:11px;margin-right:6px}
+.distribution p{margin:5px 0 9px}
+</style>
+<main>
+<a href="../index.html">← SMT 总览</a>　/　XS-GEM5　/　SPEC CPU2006 SMT 0.3c　·　148 个切片
+<h1>两路可以互借，合计 8 条够用吗？</h1>
+<p>基线每路最多 5 条，双路可达 10。候选两路都可推进，合计最多 8 条，一路减少需求时另一路可以用到 6、7 或 8 条。以下均为模拟器结果。</p>
+<div id="cards"></div>
+<p><b>这次没有追平 5+5。</b> 148 个切片里，128 个两路 IPC 一起下降。基线整核 IPC 超过 8 的 11 个切片全部变慢。看下面的 Dispatch 分布，最常见的满宽组合仍是 4+4。<a href="results/progress.csv">查看两路进度</a></p>
+<details><summary>同样经常超过 8，为什么 gamess 和 hmmer 的降幅差这么多？</summary>
+<p>gamess 基线每拍平均分发 8.096 条，已经超过新上限。新配置有 80.69% 的拍用满 8 条，平均仍降到 7.398 条，分数下降 8.36%。hmmer 的平均值从 7.195 降到 7.119，分数只降 0.85%。它的空拍从 9.37% 降到 4.04%，更多周期能用于分发。</p>
+<p>策略先为另一路保留最多 4 条，再按先处理的一路实际消耗分配余量。后一路遇到 IQ 阻塞时不会回头补发。4+1、4+2、4+3 共占 14.44% 的 Dispatch 周期。还缺少第一路是否有更多指令可发的记录，不能把这些空位都算成可追回的带宽。</p>
+<p>本次比较覆盖 FetchQueue 出口、Decode、Rename、ROB 写入和直接 Dispatch，保持 IQ 到执行单元的发射配置和提交宽度不变。每路宽度参数变化也会影响部分缓冲和资源预检，结果反映整套配置。未重跑固定 4+4 或每拍仅选一路的方案。</p>
+</details><br>
+<label>观察级别　<select id="stage"><option value="dispatch">Dispatch</option><option value="rename">Rename</option><option value="decode">Decode</option></select></label>
+<label>集合　<select id="set"><option>全部</option><option>INT</option><option>FP</option></select></label>
+<label>排序　<select id="sort"><option>分数变化从低到高</option><option>基线超过 8 条的周期最多</option><option>候选单路超过 5 条的周期最多</option></select></label>
+<p id="hint" aria-live="polite"></p>
+<div class="distribution">
+<b>用满 8 条时，两路怎么分？</b>
+<p id="caption"></p>
+<div id="parts"></div><div id="legend"></div>
+<small>图中以各组合平均占比除以满宽平均占比。两种方向合并，例如 6+2 也包含 2+6。条形图只看满宽周期，下面的表格看所有周期。切换级别或集合可以比较各自的分配。</small>
+</div>
+<div class="panel"><table><thead><tr><th>程序</th><th>分数变化</th><th>每拍通过条数<br>基线 → 候选</th><th>基线合计<br>超过 8 条</th><th>候选两路<br>都有输出</th><th>候选<br>4+4</th><th>候选<br>8+0 或 0+8</th><th>候选单路<br>超过 5 条</th><th>其中对侧<br>也有输出</th></tr></thead><tbody id="body"></tbody></table></div>
+<p>各占比的分母均为该程序加权后的总周期数。最后一列包含 6+1、6+2、7+1 及反向组合，是前一列的子集。单路超过 5 的周期说明确实用到了额外带宽。基线和候选的执行进度不同，两边的占比不能逐拍相减来算收益。</p>
+<p>分数按整核吞吐计算，汇总分采用几何平均。阶段统计先按切片权重合计，再除以周期数，跨程序用算术平均。仿真由先到指令上限的 hart 触发结束。仅做一次配对运行，小幅波动应结合切片进度理解。</p>
+<a href="README.md">实验说明</a> · <a href="results/score-delta.csv">完整分数</a> · <a href="results/lanes/metrics.csv">带宽分配</a> · <a href="results/config-diff.json">配置差异</a> · <a href="https://github.com/OpenXiangShan/GEM5/actions/runs/49489701267">基线 CI</a> · <a href="https://github.com/OpenXiangShan/GEM5/actions/runs/49516303739">候选 CI</a>
+</main>
+<script>
+const data=@@ROWS@@,el=id=>document.getElementById(id), group={overall_avg:'总体',int_avg:'INT',fp_avg:'FP'};
+const cases=data.filter(r=>!group[r.name]), max=Math.max(...cases.map(r=>Math.abs(r.score[2])),0.01);
+const pct=v=>v.toFixed(2)+'%',delta=v=>(v>0?'+':'')+pct(v),color=v=>v<0?'loss':'gain';
+for(const [k,title] of Object.entries(group)){
+ const [a,b,v]=data.find(r=>r.name===k).score;
+ el('cards').innerHTML+='<article>'+title+'<strong class="'+color(v)+'">'+delta(v)+'</strong><br><small>'+a.toFixed(4)+' → '+b.toFixed(4)+' / GHz</small></article>';
+}
+function render(){
+ const g=el('set').value,s=el('stage').value,i=el('sort').selectedIndex;
+ const rows=cases.filter(r=>g==='全部'||g===r.group), val=r=>i===0?r.score[2]:-r.stages[s][i===1?1:6];
+ rows.sort((a,b)=>val(a)-val(b));
+ const m=data.find(r=>group[r.name]===(g==='全部'?'总体':g)).stages[s];
+ el('hint').textContent=rows.length+' 个程序中有 '+rows.filter(r=>r.score[2]>0).length+' 个分数上升。所选级别平均每拍通过 '+m[0].toFixed(3)+' → '+m[2].toFixed(3)+' 条。候选有 '+pct(m[6])+' 的周期单路超过 5 条，其中两路都有输出的占总周期 '+pct(m[7])+'。';
+ const full=m[11], parts=[['4+4',m[4],'#136b64'],['5+3',m[10],'#d18835'],['6+2',m[8],'#c75538'],['7+1',m[9],'#89568f'],['8+0',m[5],'#476b9e']];
+ el('caption').textContent='所有周期里，'+pct(full)+' 用满 8 条。下图给出这些满宽周期的组成。';
+ el('parts').innerHTML=parts.map(([label,v,c])=>'<span style="width:'+v*100/full+'%;background:'+c+'"></span>').join('');
+ el('legend').innerHTML=parts.map(([label,v,c])=>'<span style="--tone:'+c+'">'+label+'　'+pct(v*100/full)+'</span>').join('');
+ el('body').innerHTML=rows.map(r=>{
+  const v=r.score[2],w=Math.abs(v)*50/max,[a,over,b,...rest]=r.stages[s];
+  return '<tr><th scope="row">'+r.name+'</th><td class="'+color(v)+'"><span class="scale"><i style="width:'+w+'%;left:'+(v<0?50-w:50)+'%"></i></span><b>'+delta(v)+'</b></td><td>'+a.toFixed(2)+' → '+b.toFixed(2)+'</td>'+[over,...rest.slice(0,5)].map(x=>'<td>'+pct(x)+'</td>').join('')+'</tr>';
+ }).join('');
+}
+for(const id of ['stage','set','sort'])el(id).onchange=render;
+render();
+</script></html>

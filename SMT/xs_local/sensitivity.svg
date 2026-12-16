@@ -1,0 +1,1030 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 714">
+<rect width="1040" height="714" fill="white"/>
+<g font-family="Source Han Sans CN, sans-serif" fill="#18354b">
+<text x="24" y="36" font-size="23" text-anchor="start" font-weight="700">相同 ROB 预留下，改变 LD 间隔就可能翻转仲裁收益</text>
+<text x="24" y="64" font-size="15" text-anchor="start" font-weight="400">固定 72/72  ·  前 65,536 拍总 IPC 相对原评分的变化  ·  每格一个程序对</text>
+<rect x="706" y="21" width="41" height="16" rx="2" fill="#b83f14"/>
+<text x="726" y="56" font-size="13" text-anchor="middle" font-weight="400">-35%</text>
+<rect x="749" y="21" width="41" height="16" rx="2" fill="#d08c75"/>
+<text x="769" y="56" font-size="13" text-anchor="middle" font-weight="400">-20%</text>
+<rect x="792" y="21" width="41" height="16" rx="2" fill="#e0c0b5"/>
+<text x="812" y="56" font-size="13" text-anchor="middle" font-weight="400">-10%</text>
+<rect x="835" y="21" width="41" height="16" rx="2" fill="#f0f3f6"/>
+<text x="855" y="56" font-size="13" text-anchor="middle" font-weight="400">0</text>
+<rect x="878" y="21" width="41" height="16" rx="2" fill="#abced1"/>
+<text x="898" y="56" font-size="13" text-anchor="middle" font-weight="400">+10%</text>
+<rect x="921" y="21" width="41" height="16" rx="2" fill="#67a9ac"/>
+<text x="941" y="56" font-size="13" text-anchor="middle" font-weight="400">+20%</text>
+<rect x="964" y="21" width="41" height="16" rx="2" fill="#007175"/>
+<text x="984" y="56" font-size="13" text-anchor="middle" font-weight="400">+35%</text>
+<text x="24" y="100" font-size="16" text-anchor="start" font-weight="700">A(N) / B(N)</text>
+<text x="156" y="100" font-size="13" text-anchor="middle" font-weight="400">152</text>
+<text x="123" y="128" font-size="16" text-anchor="end" font-weight="400">local</text>
+<g><title>a152-b152-fixed local -18.66%</title>
+<rect x="144" y="109" width="24" height="26" rx="2" fill="#d2937e"/>
+</g>
+<text x="123" y="156" font-size="16" text-anchor="end" font-weight="400">bucket</text>
+<g><title>a152-b152-fixed bucket -19.37%</title>
+<rect x="144" y="137" width="24" height="26" rx="2" fill="#d18f79"/>
+</g>
+<text x="123" y="184" font-size="16" text-anchor="end" font-weight="400">rr</text>
+<g><title>a152-b152-fixed rr +0.00%</title>
+<rect x="144" y="165" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a154-b154-fixed local -19.14%</title>
+<rect x="170" y="109" width="24" height="26" rx="2" fill="#d1917a"/>
+</g>
+<g><title>a154-b154-fixed bucket +0.86%</title>
+<rect x="170" y="137" width="24" height="26" rx="2" fill="#eaf0f3"/>
+</g>
+<g><title>a154-b154-fixed rr +0.29%</title>
+<rect x="170" y="165" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<text x="208" y="100" font-size="13" text-anchor="middle" font-weight="400">156</text>
+<g><title>a156-b156-fixed local -19.05%</title>
+<rect x="196" y="109" width="24" height="26" rx="2" fill="#d2917b"/>
+</g>
+<g><title>a156-b156-fixed bucket -19.05%</title>
+<rect x="196" y="137" width="24" height="26" rx="2" fill="#d2917b"/>
+</g>
+<g><title>a156-b156-fixed rr -0.17%</title>
+<rect x="196" y="165" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>a158-b158-fixed local -19.34%</title>
+<rect x="222" y="109" width="24" height="26" rx="2" fill="#d19079"/>
+</g>
+<g><title>a158-b158-fixed bucket -19.34%</title>
+<rect x="222" y="137" width="24" height="26" rx="2" fill="#d19079"/>
+</g>
+<g><title>a158-b158-fixed rr +0.00%</title>
+<rect x="222" y="165" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<text x="260" y="100" font-size="13" text-anchor="middle" font-weight="400">160</text>
+<g><title>a160-b160-fixed local -19.09%</title>
+<rect x="248" y="109" width="24" height="26" rx="2" fill="#d1917b"/>
+</g>
+<g><title>a160-b160-fixed bucket -19.23%</title>
+<rect x="248" y="137" width="24" height="26" rx="2" fill="#d1907a"/>
+</g>
+<g><title>a160-b160-fixed rr -0.17%</title>
+<rect x="248" y="165" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>a162-b162-fixed local -18.94%</title>
+<rect x="274" y="109" width="24" height="26" rx="2" fill="#d2927c"/>
+</g>
+<g><title>a162-b162-fixed bucket -18.94%</title>
+<rect x="274" y="137" width="24" height="26" rx="2" fill="#d2927c"/>
+</g>
+<g><title>a162-b162-fixed rr -0.29%</title>
+<rect x="274" y="165" width="24" height="26" rx="2" fill="#f0f2f4"/>
+</g>
+<text x="312" y="100" font-size="13" text-anchor="middle" font-weight="400">164</text>
+<g><title>a164-b164-fixed local +0.18%</title>
+<rect x="300" y="109" width="24" height="26" rx="2" fill="#eff2f5"/>
+</g>
+<g><title>a164-b164-fixed bucket +0.18%</title>
+<rect x="300" y="137" width="24" height="26" rx="2" fill="#eff2f5"/>
+</g>
+<g><title>a164-b164-fixed rr +22.98%</title>
+<rect x="300" y="165" width="24" height="26" rx="2" fill="#529ea1"/>
+</g>
+<g><title>a166-b166-fixed local +0.00%</title>
+<rect x="326" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a166-b166-fixed bucket -0.08%</title>
+<rect x="326" y="137" width="24" height="26" rx="2" fill="#f0f3f5"/>
+</g>
+<g><title>a166-b166-fixed rr +18.71%</title>
+<rect x="326" y="165" width="24" height="26" rx="2" fill="#70adb1"/>
+</g>
+<text x="364" y="100" font-size="13" text-anchor="middle" font-weight="400">168</text>
+<g><title>a168-b168-fixed local +0.00%</title>
+<rect x="352" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a168-b168-fixed bucket +0.00%</title>
+<rect x="352" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a168-b168-fixed rr +1.67%</title>
+<rect x="352" y="165" width="24" height="26" rx="2" fill="#e5edf0"/>
+</g>
+<g><title>a170-b170-fixed local +0.36%</title>
+<rect x="378" y="109" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>a170-b170-fixed bucket +0.36%</title>
+<rect x="378" y="137" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>a170-b170-fixed rr +7.41%</title>
+<rect x="378" y="165" width="24" height="26" rx="2" fill="#bdd7db"/>
+</g>
+<text x="416" y="100" font-size="13" text-anchor="middle" font-weight="400">172</text>
+<g><title>a172-b172-fixed local +0.03%</title>
+<rect x="404" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a172-b172-fixed bucket +0.00%</title>
+<rect x="404" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a172-b172-fixed rr +3.09%</title>
+<rect x="404" y="165" width="24" height="26" rx="2" fill="#dbe8eb"/>
+</g>
+<g><title>a174-b174-fixed local -0.07%</title>
+<rect x="430" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a174-b174-fixed bucket -0.05%</title>
+<rect x="430" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a174-b174-fixed rr -0.30%</title>
+<rect x="430" y="165" width="24" height="26" rx="2" fill="#f0f1f4"/>
+</g>
+<text x="468" y="100" font-size="13" text-anchor="middle" font-weight="400">176</text>
+<g><title>a176-b176-fixed local +0.00%</title>
+<rect x="456" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a176-b176-fixed bucket -0.33%</title>
+<rect x="456" y="137" width="24" height="26" rx="2" fill="#eff1f4"/>
+</g>
+<g><title>a176-b176-fixed rr -1.08%</title>
+<rect x="456" y="165" width="24" height="26" rx="2" fill="#eeedef"/>
+</g>
+<g><title>a178-b178-fixed local -0.11%</title>
+<rect x="482" y="109" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>a178-b178-fixed bucket +0.00%</title>
+<rect x="482" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a178-b178-fixed rr -5.13%</title>
+<rect x="482" y="165" width="24" height="26" rx="2" fill="#e8d9d5"/>
+</g>
+<text x="520" y="100" font-size="13" text-anchor="middle" font-weight="400">180</text>
+<g><title>a180-b180-fixed local +0.00%</title>
+<rect x="508" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a180-b180-fixed bucket +0.00%</title>
+<rect x="508" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a180-b180-fixed rr -4.53%</title>
+<rect x="508" y="165" width="24" height="26" rx="2" fill="#e9dcd9"/>
+</g>
+<g><title>a182-b182-fixed local +0.00%</title>
+<rect x="534" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a182-b182-fixed bucket +0.00%</title>
+<rect x="534" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a182-b182-fixed rr -11.82%</title>
+<rect x="534" y="165" width="24" height="26" rx="2" fill="#ddb6aa"/>
+</g>
+<text x="572" y="100" font-size="13" text-anchor="middle" font-weight="400">184</text>
+<g><title>a184-b184-fixed local +0.00%</title>
+<rect x="560" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a184-b184-fixed bucket +0.00%</title>
+<rect x="560" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a184-b184-fixed rr -30.95%</title>
+<rect x="560" y="165" width="24" height="26" rx="2" fill="#be542e"/>
+</g>
+<g><title>a186-b186-fixed local -0.27%</title>
+<rect x="586" y="109" width="24" height="26" rx="2" fill="#f0f2f4"/>
+</g>
+<g><title>a186-b186-fixed bucket +0.05%</title>
+<rect x="586" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a186-b186-fixed rr -30.91%</title>
+<rect x="586" y="165" width="24" height="26" rx="2" fill="#bf542e"/>
+</g>
+<text x="624" y="100" font-size="13" text-anchor="middle" font-weight="400">188</text>
+<g><title>a188-b188-fixed local +44.28%</title>
+<rect x="612" y="109" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a188-b188-fixed bucket +44.02%</title>
+<rect x="612" y="137" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a188-b188-fixed rr +4.24%</title>
+<rect x="612" y="165" width="24" height="26" rx="2" fill="#d3e3e6"/>
+</g>
+<g><title>a190-b190-fixed local -0.03%</title>
+<rect x="638" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a190-b190-fixed bucket -0.40%</title>
+<rect x="638" y="137" width="24" height="26" rx="2" fill="#eff1f3"/>
+</g>
+<g><title>a190-b190-fixed rr -30.95%</title>
+<rect x="638" y="165" width="24" height="26" rx="2" fill="#be542e"/>
+</g>
+<text x="676" y="100" font-size="13" text-anchor="middle" font-weight="400">192</text>
+<g><title>a192-b192-fixed local +0.00%</title>
+<rect x="664" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a192-b192-fixed bucket +0.00%</title>
+<rect x="664" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a192-b192-fixed rr -30.79%</title>
+<rect x="664" y="165" width="24" height="26" rx="2" fill="#bf552f"/>
+</g>
+<g><title>a194-b194-fixed local -0.19%</title>
+<rect x="690" y="109" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>a194-b194-fixed bucket -0.19%</title>
+<rect x="690" y="137" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>a194-b194-fixed rr -30.90%</title>
+<rect x="690" y="165" width="24" height="26" rx="2" fill="#bf542e"/>
+</g>
+<text x="728" y="100" font-size="13" text-anchor="middle" font-weight="400">196</text>
+<g><title>a196-b196-fixed local +0.00%</title>
+<rect x="716" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a196-b196-fixed bucket +0.00%</title>
+<rect x="716" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a196-b196-fixed rr -30.40%</title>
+<rect x="716" y="165" width="24" height="26" rx="2" fill="#bf5732"/>
+</g>
+<g><title>a198-b198-fixed local -0.37%</title>
+<rect x="742" y="109" width="24" height="26" rx="2" fill="#eff1f4"/>
+</g>
+<g><title>a198-b198-fixed bucket -0.13%</title>
+<rect x="742" y="137" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>a198-b198-fixed rr -30.77%</title>
+<rect x="742" y="165" width="24" height="26" rx="2" fill="#bf552f"/>
+</g>
+<text x="780" y="100" font-size="13" text-anchor="middle" font-weight="400">200</text>
+<g><title>a200-b200-fixed local +0.00%</title>
+<rect x="768" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a200-b200-fixed bucket +0.00%</title>
+<rect x="768" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a200-b200-fixed rr -30.49%</title>
+<rect x="768" y="165" width="24" height="26" rx="2" fill="#bf5631"/>
+</g>
+<g><title>a202-b202-fixed local +35.99%</title>
+<rect x="794" y="109" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a202-b202-fixed bucket +35.99%</title>
+<rect x="794" y="137" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a202-b202-fixed rr -5.29%</title>
+<rect x="794" y="165" width="24" height="26" rx="2" fill="#e8d8d4"/>
+</g>
+<text x="832" y="100" font-size="13" text-anchor="middle" font-weight="400">204</text>
+<g><title>a204-b204-fixed local +43.04%</title>
+<rect x="820" y="109" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a204-b204-fixed bucket +43.04%</title>
+<rect x="820" y="137" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a204-b204-fixed rr +0.00%</title>
+<rect x="820" y="165" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a206-b206-fixed local +42.77%</title>
+<rect x="846" y="109" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a206-b206-fixed bucket +22.74%</title>
+<rect x="846" y="137" width="24" height="26" rx="2" fill="#549fa2"/>
+</g>
+<g><title>a206-b206-fixed rr -0.54%</title>
+<rect x="846" y="165" width="24" height="26" rx="2" fill="#eff0f3"/>
+</g>
+<text x="884" y="100" font-size="13" text-anchor="middle" font-weight="400">208</text>
+<g><title>a208-b208-fixed local +0.00%</title>
+<rect x="872" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a208-b208-fixed bucket +0.00%</title>
+<rect x="872" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a208-b208-fixed rr +0.00%</title>
+<rect x="872" y="165" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a210-b210-fixed local +0.00%</title>
+<rect x="898" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a210-b210-fixed bucket +0.00%</title>
+<rect x="898" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a210-b210-fixed rr -0.54%</title>
+<rect x="898" y="165" width="24" height="26" rx="2" fill="#eff0f2"/>
+</g>
+<text x="936" y="100" font-size="13" text-anchor="middle" font-weight="400">212</text>
+<g><title>a212-b212-fixed local +0.07%</title>
+<rect x="924" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a212-b212-fixed bucket +0.07%</title>
+<rect x="924" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a212-b212-fixed rr -0.48%</title>
+<rect x="924" y="165" width="24" height="26" rx="2" fill="#eff1f3"/>
+</g>
+<g><title>a214-b214-fixed local -0.55%</title>
+<rect x="950" y="109" width="24" height="26" rx="2" fill="#eff0f2"/>
+</g>
+<g><title>a214-b214-fixed bucket +0.00%</title>
+<rect x="950" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a214-b214-fixed rr +0.00%</title>
+<rect x="950" y="165" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<text x="988" y="100" font-size="13" text-anchor="middle" font-weight="400">216</text>
+<g><title>a216-b216-fixed local -0.05%</title>
+<rect x="976" y="109" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a216-b216-fixed bucket +0.00%</title>
+<rect x="976" y="137" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a216-b216-fixed rr -0.08%</title>
+<rect x="976" y="165" width="24" height="26" rx="2" fill="#f0f3f5"/>
+</g>
+<text x="24" y="222" font-size="16" text-anchor="start" font-weight="700">A(N) / B(192)</text>
+<text x="156" y="222" font-size="13" text-anchor="middle" font-weight="400">152</text>
+<text x="123" y="250" font-size="16" text-anchor="end" font-weight="400">local</text>
+<g><title>a152-b192-fixed local +0.09%</title>
+<rect x="144" y="231" width="24" height="26" rx="2" fill="#eff3f6"/>
+</g>
+<text x="123" y="278" font-size="16" text-anchor="end" font-weight="400">bucket</text>
+<g><title>a152-b192-fixed bucket +2.00%</title>
+<rect x="144" y="259" width="24" height="26" rx="2" fill="#e2ecef"/>
+</g>
+<text x="123" y="306" font-size="16" text-anchor="end" font-weight="400">rr</text>
+<g><title>a152-b192-fixed rr -0.17%</title>
+<rect x="144" y="287" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>a154-b192-fixed local +0.00%</title>
+<rect x="170" y="231" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a154-b192-fixed bucket -0.14%</title>
+<rect x="170" y="259" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>a154-b192-fixed rr -0.57%</title>
+<rect x="170" y="287" width="24" height="26" rx="2" fill="#eff0f2"/>
+</g>
+<text x="208" y="222" font-size="13" text-anchor="middle" font-weight="400">156</text>
+<g><title>a156-b192-fixed local -0.37%</title>
+<rect x="196" y="231" width="24" height="26" rx="2" fill="#eff1f4"/>
+</g>
+<g><title>a156-b192-fixed bucket +0.00%</title>
+<rect x="196" y="259" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a156-b192-fixed rr +0.04%</title>
+<rect x="196" y="287" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a158-b192-fixed local +0.28%</title>
+<rect x="222" y="231" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>a158-b192-fixed bucket +0.26%</title>
+<rect x="222" y="259" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>a158-b192-fixed rr +0.50%</title>
+<rect x="222" y="287" width="24" height="26" rx="2" fill="#edf1f4"/>
+</g>
+<text x="260" y="222" font-size="13" text-anchor="middle" font-weight="400">160</text>
+<g><title>a160-b192-fixed local +0.48%</title>
+<rect x="248" y="231" width="24" height="26" rx="2" fill="#edf1f4"/>
+</g>
+<g><title>a160-b192-fixed bucket -0.25%</title>
+<rect x="248" y="259" width="24" height="26" rx="2" fill="#f0f2f4"/>
+</g>
+<g><title>a160-b192-fixed rr +1.65%</title>
+<rect x="248" y="287" width="24" height="26" rx="2" fill="#e5edf0"/>
+</g>
+<g><title>a162-b192-fixed local -2.04%</title>
+<rect x="274" y="231" width="24" height="26" rx="2" fill="#ede9e9"/>
+</g>
+<g><title>a162-b192-fixed bucket -2.13%</title>
+<rect x="274" y="259" width="24" height="26" rx="2" fill="#ede8e8"/>
+</g>
+<g><title>a162-b192-fixed rr +0.62%</title>
+<rect x="274" y="287" width="24" height="26" rx="2" fill="#ecf1f4"/>
+</g>
+<text x="312" y="222" font-size="13" text-anchor="middle" font-weight="400">164</text>
+<g><title>a164-b192-fixed local -1.99%</title>
+<rect x="300" y="231" width="24" height="26" rx="2" fill="#ede9e9"/>
+</g>
+<g><title>a164-b192-fixed bucket -1.40%</title>
+<rect x="300" y="259" width="24" height="26" rx="2" fill="#eeeced"/>
+</g>
+<g><title>a164-b192-fixed rr +1.35%</title>
+<rect x="300" y="287" width="24" height="26" rx="2" fill="#e7eef1"/>
+</g>
+<g><title>a166-b192-fixed local -0.72%</title>
+<rect x="326" y="231" width="24" height="26" rx="2" fill="#efeff1"/>
+</g>
+<g><title>a166-b192-fixed bucket +0.35%</title>
+<rect x="326" y="259" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>a166-b192-fixed rr +2.30%</title>
+<rect x="326" y="287" width="24" height="26" rx="2" fill="#e0eaee"/>
+</g>
+<text x="364" y="222" font-size="13" text-anchor="middle" font-weight="400">168</text>
+<g><title>a168-b192-fixed local +2.29%</title>
+<rect x="352" y="231" width="24" height="26" rx="2" fill="#e0ebee"/>
+</g>
+<g><title>a168-b192-fixed bucket +7.19%</title>
+<rect x="352" y="259" width="24" height="26" rx="2" fill="#bfd8db"/>
+</g>
+<g><title>a168-b192-fixed rr +3.38%</title>
+<rect x="352" y="287" width="24" height="26" rx="2" fill="#d9e6ea"/>
+</g>
+<g><title>a170-b192-fixed local +3.96%</title>
+<rect x="378" y="231" width="24" height="26" rx="2" fill="#d5e4e7"/>
+</g>
+<g><title>a170-b192-fixed bucket +6.84%</title>
+<rect x="378" y="259" width="24" height="26" rx="2" fill="#c1dadd"/>
+</g>
+<g><title>a170-b192-fixed rr +3.04%</title>
+<rect x="378" y="287" width="24" height="26" rx="2" fill="#dbe8eb"/>
+</g>
+<text x="416" y="222" font-size="13" text-anchor="middle" font-weight="400">172</text>
+<g><title>a172-b192-fixed local +2.39%</title>
+<rect x="404" y="231" width="24" height="26" rx="2" fill="#e0eaed"/>
+</g>
+<g><title>a172-b192-fixed bucket +0.25%</title>
+<rect x="404" y="259" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>a172-b192-fixed rr -2.60%</title>
+<rect x="404" y="287" width="24" height="26" rx="2" fill="#ece6e5"/>
+</g>
+<g><title>a174-b192-fixed local -6.78%</title>
+<rect x="430" y="231" width="24" height="26" rx="2" fill="#e5d0ca"/>
+</g>
+<g><title>a174-b192-fixed bucket +3.65%</title>
+<rect x="430" y="259" width="24" height="26" rx="2" fill="#d7e5e9"/>
+</g>
+<g><title>a174-b192-fixed rr -8.22%</title>
+<rect x="430" y="287" width="24" height="26" rx="2" fill="#e3c9c1"/>
+</g>
+<text x="468" y="222" font-size="13" text-anchor="middle" font-weight="400">176</text>
+<g><title>a176-b192-fixed local -0.25%</title>
+<rect x="456" y="231" width="24" height="26" rx="2" fill="#f0f2f4"/>
+</g>
+<g><title>a176-b192-fixed bucket +0.31%</title>
+<rect x="456" y="259" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>a176-b192-fixed rr -12.96%</title>
+<rect x="456" y="287" width="24" height="26" rx="2" fill="#dbb0a2"/>
+</g>
+<g><title>a178-b192-fixed local +4.72%</title>
+<rect x="482" y="231" width="24" height="26" rx="2" fill="#d0e1e5"/>
+</g>
+<g><title>a178-b192-fixed bucket +6.67%</title>
+<rect x="482" y="259" width="24" height="26" rx="2" fill="#c2dadd"/>
+</g>
+<g><title>a178-b192-fixed rr -8.14%</title>
+<rect x="482" y="287" width="24" height="26" rx="2" fill="#e3c9c1"/>
+</g>
+<text x="520" y="222" font-size="13" text-anchor="middle" font-weight="400">180</text>
+<g><title>a180-b192-fixed local +3.21%</title>
+<rect x="508" y="231" width="24" height="26" rx="2" fill="#dae7ea"/>
+</g>
+<g><title>a180-b192-fixed bucket +3.02%</title>
+<rect x="508" y="259" width="24" height="26" rx="2" fill="#dbe8eb"/>
+</g>
+<g><title>a180-b192-fixed rr -11.08%</title>
+<rect x="508" y="287" width="24" height="26" rx="2" fill="#debaae"/>
+</g>
+<g><title>a182-b192-fixed local +0.70%</title>
+<rect x="534" y="231" width="24" height="26" rx="2" fill="#ebf0f3"/>
+</g>
+<g><title>a182-b192-fixed bucket +1.06%</title>
+<rect x="534" y="259" width="24" height="26" rx="2" fill="#e9eff2"/>
+</g>
+<g><title>a182-b192-fixed rr -13.49%</title>
+<rect x="534" y="287" width="24" height="26" rx="2" fill="#daae9f"/>
+</g>
+<text x="572" y="222" font-size="13" text-anchor="middle" font-weight="400">184</text>
+<g><title>a184-b192-fixed local +43.35%</title>
+<rect x="560" y="231" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a184-b192-fixed bucket +43.34%</title>
+<rect x="560" y="259" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a184-b192-fixed rr +10.59%</title>
+<rect x="560" y="287" width="24" height="26" rx="2" fill="#a7cccf"/>
+</g>
+<g><title>a186-b192-fixed local +0.75%</title>
+<rect x="586" y="231" width="24" height="26" rx="2" fill="#ebf0f3"/>
+</g>
+<g><title>a186-b192-fixed bucket +1.13%</title>
+<rect x="586" y="259" width="24" height="26" rx="2" fill="#e8eff2"/>
+</g>
+<g><title>a186-b192-fixed rr -26.87%</title>
+<rect x="586" y="287" width="24" height="26" rx="2" fill="#c56949"/>
+</g>
+<text x="624" y="222" font-size="13" text-anchor="middle" font-weight="400">188</text>
+<g><title>a188-b192-fixed local +0.00%</title>
+<rect x="612" y="231" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a188-b192-fixed bucket +0.00%</title>
+<rect x="612" y="259" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a188-b192-fixed rr +0.00%</title>
+<rect x="612" y="287" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a190-b192-fixed local +0.00%</title>
+<rect x="638" y="231" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a190-b192-fixed bucket +0.00%</title>
+<rect x="638" y="259" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>a190-b192-fixed rr -0.09%</title>
+<rect x="638" y="287" width="24" height="26" rx="2" fill="#f0f3f5"/>
+</g>
+<text x="676" y="222" font-size="13" text-anchor="middle" font-weight="400">192</text>
+<text x="676" y="276" font-size="14" text-anchor="middle" font-weight="400">—</text>
+<g><title>a194-b192-fixed local +0.54%</title>
+<rect x="690" y="231" width="24" height="26" rx="2" fill="#ecf1f4"/>
+</g>
+<g><title>a194-b192-fixed bucket +42.60%</title>
+<rect x="690" y="259" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a194-b192-fixed rr +0.00%</title>
+<rect x="690" y="287" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<text x="728" y="222" font-size="13" text-anchor="middle" font-weight="400">196</text>
+<g><title>a196-b192-fixed local +43.92%</title>
+<rect x="716" y="231" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a196-b192-fixed bucket +43.51%</title>
+<rect x="716" y="259" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a196-b192-fixed rr +0.32%</title>
+<rect x="716" y="287" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>a198-b192-fixed local +43.94%</title>
+<rect x="742" y="231" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a198-b192-fixed bucket +43.67%</title>
+<rect x="742" y="259" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a198-b192-fixed rr +6.16%</title>
+<rect x="742" y="287" width="24" height="26" rx="2" fill="#c6dcdf"/>
+</g>
+<text x="780" y="222" font-size="13" text-anchor="middle" font-weight="400">200</text>
+<g><title>a200-b192-fixed local +42.65%</title>
+<rect x="768" y="231" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a200-b192-fixed bucket +42.11%</title>
+<rect x="768" y="259" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>a200-b192-fixed rr +0.20%</title>
+<rect x="768" y="287" width="24" height="26" rx="2" fill="#eff2f5"/>
+</g>
+<g><title>a202-b192-fixed local +1.71%</title>
+<rect x="794" y="231" width="24" height="26" rx="2" fill="#e4edf0"/>
+</g>
+<g><title>a202-b192-fixed bucket +30.61%</title>
+<rect x="794" y="259" width="24" height="26" rx="2" fill="#1e8185"/>
+</g>
+<g><title>a202-b192-fixed rr +0.91%</title>
+<rect x="794" y="287" width="24" height="26" rx="2" fill="#eaf0f3"/>
+</g>
+<text x="832" y="222" font-size="13" text-anchor="middle" font-weight="400">204</text>
+<g><title>a204-b192-fixed local +1.23%</title>
+<rect x="820" y="231" width="24" height="26" rx="2" fill="#e8eef1"/>
+</g>
+<g><title>a204-b192-fixed bucket +0.70%</title>
+<rect x="820" y="259" width="24" height="26" rx="2" fill="#ebf0f3"/>
+</g>
+<g><title>a204-b192-fixed rr +0.44%</title>
+<rect x="820" y="287" width="24" height="26" rx="2" fill="#edf1f4"/>
+</g>
+<g><title>a206-b192-fixed local +0.53%</title>
+<rect x="846" y="231" width="24" height="26" rx="2" fill="#ecf1f4"/>
+</g>
+<g><title>a206-b192-fixed bucket +27.14%</title>
+<rect x="846" y="259" width="24" height="26" rx="2" fill="#368e92"/>
+</g>
+<g><title>a206-b192-fixed rr +2.86%</title>
+<rect x="846" y="287" width="24" height="26" rx="2" fill="#dce8eb"/>
+</g>
+<text x="884" y="222" font-size="13" text-anchor="middle" font-weight="400">208</text>
+<g><title>a208-b192-fixed local -1.59%</title>
+<rect x="872" y="231" width="24" height="26" rx="2" fill="#edebec"/>
+</g>
+<g><title>a208-b192-fixed bucket -0.27%</title>
+<rect x="872" y="259" width="24" height="26" rx="2" fill="#f0f2f4"/>
+</g>
+<g><title>a208-b192-fixed rr +7.02%</title>
+<rect x="872" y="287" width="24" height="26" rx="2" fill="#c0d9dc"/>
+</g>
+<g><title>a210-b192-fixed local -9.52%</title>
+<rect x="898" y="231" width="24" height="26" rx="2" fill="#e1c2b9"/>
+</g>
+<g><title>a210-b192-fixed bucket -8.32%</title>
+<rect x="898" y="259" width="24" height="26" rx="2" fill="#e3c8c0"/>
+</g>
+<g><title>a210-b192-fixed rr -6.19%</title>
+<rect x="898" y="287" width="24" height="26" rx="2" fill="#e6d3ce"/>
+</g>
+<text x="936" y="222" font-size="13" text-anchor="middle" font-weight="400">212</text>
+<g><title>a212-b192-fixed local -0.69%</title>
+<rect x="924" y="231" width="24" height="26" rx="2" fill="#efeff2"/>
+</g>
+<g><title>a212-b192-fixed bucket -1.67%</title>
+<rect x="924" y="259" width="24" height="26" rx="2" fill="#edeaeb"/>
+</g>
+<g><title>a212-b192-fixed rr -1.72%</title>
+<rect x="924" y="287" width="24" height="26" rx="2" fill="#edeaeb"/>
+</g>
+<g><title>a214-b192-fixed local -2.32%</title>
+<rect x="950" y="231" width="24" height="26" rx="2" fill="#ece7e7"/>
+</g>
+<g><title>a214-b192-fixed bucket -2.55%</title>
+<rect x="950" y="259" width="24" height="26" rx="2" fill="#ece6e6"/>
+</g>
+<g><title>a214-b192-fixed rr +3.06%</title>
+<rect x="950" y="287" width="24" height="26" rx="2" fill="#dbe8eb"/>
+</g>
+<text x="988" y="222" font-size="13" text-anchor="middle" font-weight="400">216</text>
+<g><title>a216-b192-fixed local +1.63%</title>
+<rect x="976" y="231" width="24" height="26" rx="2" fill="#e5edf0"/>
+</g>
+<g><title>a216-b192-fixed bucket +2.40%</title>
+<rect x="976" y="259" width="24" height="26" rx="2" fill="#e0eaed"/>
+</g>
+<g><title>a216-b192-fixed rr +3.96%</title>
+<rect x="976" y="287" width="24" height="26" rx="2" fill="#d5e4e7"/>
+</g>
+<text x="24" y="344" font-size="16" text-anchor="start" font-weight="700">B(192) / A(N)</text>
+<text x="156" y="344" font-size="13" text-anchor="middle" font-weight="400">152</text>
+<text x="123" y="372" font-size="16" text-anchor="end" font-weight="400">local</text>
+<g><title>b192-a152-fixed local +0.50%</title>
+<rect x="144" y="353" width="24" height="26" rx="2" fill="#edf1f4"/>
+</g>
+<text x="123" y="400" font-size="16" text-anchor="end" font-weight="400">bucket</text>
+<g><title>b192-a152-fixed bucket +0.20%</title>
+<rect x="144" y="381" width="24" height="26" rx="2" fill="#eff2f5"/>
+</g>
+<text x="123" y="428" font-size="16" text-anchor="end" font-weight="400">rr</text>
+<g><title>b192-a152-fixed rr -0.20%</title>
+<rect x="144" y="409" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>b192-a154-fixed local +0.00%</title>
+<rect x="170" y="353" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a154-fixed bucket +0.00%</title>
+<rect x="170" y="381" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a154-fixed rr -0.04%</title>
+<rect x="170" y="409" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<text x="208" y="344" font-size="13" text-anchor="middle" font-weight="400">156</text>
+<g><title>b192-a156-fixed local +0.37%</title>
+<rect x="196" y="353" width="24" height="26" rx="2" fill="#edf2f5"/>
+</g>
+<g><title>b192-a156-fixed bucket +0.37%</title>
+<rect x="196" y="381" width="24" height="26" rx="2" fill="#edf2f5"/>
+</g>
+<g><title>b192-a156-fixed rr +0.24%</title>
+<rect x="196" y="409" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>b192-a158-fixed local -0.50%</title>
+<rect x="222" y="353" width="24" height="26" rx="2" fill="#eff0f3"/>
+</g>
+<g><title>b192-a158-fixed bucket -0.34%</title>
+<rect x="222" y="381" width="24" height="26" rx="2" fill="#eff1f4"/>
+</g>
+<g><title>b192-a158-fixed rr +0.54%</title>
+<rect x="222" y="409" width="24" height="26" rx="2" fill="#ecf1f4"/>
+</g>
+<text x="260" y="344" font-size="13" text-anchor="middle" font-weight="400">160</text>
+<g><title>b192-a160-fixed local +0.03%</title>
+<rect x="248" y="353" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a160-fixed bucket -0.20%</title>
+<rect x="248" y="381" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>b192-a160-fixed rr +1.47%</title>
+<rect x="248" y="409" width="24" height="26" rx="2" fill="#e6eef1"/>
+</g>
+<g><title>b192-a162-fixed local -1.48%</title>
+<rect x="274" y="353" width="24" height="26" rx="2" fill="#eeebec"/>
+</g>
+<g><title>b192-a162-fixed bucket -1.96%</title>
+<rect x="274" y="381" width="24" height="26" rx="2" fill="#ede9e9"/>
+</g>
+<g><title>b192-a162-fixed rr +1.17%</title>
+<rect x="274" y="409" width="24" height="26" rx="2" fill="#e8eff2"/>
+</g>
+<text x="312" y="344" font-size="13" text-anchor="middle" font-weight="400">164</text>
+<g><title>b192-a164-fixed local +0.00%</title>
+<rect x="300" y="353" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a164-fixed bucket -1.40%</title>
+<rect x="300" y="381" width="24" height="26" rx="2" fill="#eeeced"/>
+</g>
+<g><title>b192-a164-fixed rr +2.98%</title>
+<rect x="300" y="409" width="24" height="26" rx="2" fill="#dce8eb"/>
+</g>
+<g><title>b192-a166-fixed local -0.10%</title>
+<rect x="326" y="353" width="24" height="26" rx="2" fill="#f0f3f5"/>
+</g>
+<g><title>b192-a166-fixed bucket +0.27%</title>
+<rect x="326" y="381" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>b192-a166-fixed rr +2.30%</title>
+<rect x="326" y="409" width="24" height="26" rx="2" fill="#e0eaee"/>
+</g>
+<text x="364" y="344" font-size="13" text-anchor="middle" font-weight="400">168</text>
+<g><title>b192-a168-fixed local +4.87%</title>
+<rect x="352" y="353" width="24" height="26" rx="2" fill="#cfe1e4"/>
+</g>
+<g><title>b192-a168-fixed bucket +1.77%</title>
+<rect x="352" y="381" width="24" height="26" rx="2" fill="#e4ecef"/>
+</g>
+<g><title>b192-a168-fixed rr +3.81%</title>
+<rect x="352" y="409" width="24" height="26" rx="2" fill="#d6e5e8"/>
+</g>
+<g><title>b192-a170-fixed local +4.72%</title>
+<rect x="378" y="353" width="24" height="26" rx="2" fill="#d0e1e5"/>
+</g>
+<g><title>b192-a170-fixed bucket +9.08%</title>
+<rect x="378" y="381" width="24" height="26" rx="2" fill="#b2d1d5"/>
+</g>
+<g><title>b192-a170-fixed rr +2.22%</title>
+<rect x="378" y="409" width="24" height="26" rx="2" fill="#e1ebee"/>
+</g>
+<text x="416" y="344" font-size="13" text-anchor="middle" font-weight="400">172</text>
+<g><title>b192-a172-fixed local +6.32%</title>
+<rect x="404" y="353" width="24" height="26" rx="2" fill="#c5dcdf"/>
+</g>
+<g><title>b192-a172-fixed bucket +7.46%</title>
+<rect x="404" y="381" width="24" height="26" rx="2" fill="#bdd7db"/>
+</g>
+<g><title>b192-a172-fixed rr +3.78%</title>
+<rect x="404" y="409" width="24" height="26" rx="2" fill="#d6e5e8"/>
+</g>
+<g><title>b192-a174-fixed local -6.07%</title>
+<rect x="430" y="353" width="24" height="26" rx="2" fill="#e6d4cf"/>
+</g>
+<g><title>b192-a174-fixed bucket -5.87%</title>
+<rect x="430" y="381" width="24" height="26" rx="2" fill="#e7d5d0"/>
+</g>
+<g><title>b192-a174-fixed rr -7.41%</title>
+<rect x="430" y="409" width="24" height="26" rx="2" fill="#e4cdc6"/>
+</g>
+<text x="468" y="344" font-size="13" text-anchor="middle" font-weight="400">176</text>
+<g><title>b192-a176-fixed local +9.72%</title>
+<rect x="456" y="353" width="24" height="26" rx="2" fill="#adcfd2"/>
+</g>
+<g><title>b192-a176-fixed bucket +8.89%</title>
+<rect x="456" y="381" width="24" height="26" rx="2" fill="#b3d2d5"/>
+</g>
+<g><title>b192-a176-fixed rr -3.48%</title>
+<rect x="456" y="409" width="24" height="26" rx="2" fill="#eae1e0"/>
+</g>
+<g><title>b192-a178-fixed local +0.75%</title>
+<rect x="482" y="353" width="24" height="26" rx="2" fill="#ebf0f3"/>
+</g>
+<g><title>b192-a178-fixed bucket +0.75%</title>
+<rect x="482" y="381" width="24" height="26" rx="2" fill="#ebf0f3"/>
+</g>
+<g><title>b192-a178-fixed rr -11.78%</title>
+<rect x="482" y="409" width="24" height="26" rx="2" fill="#ddb6aa"/>
+</g>
+<text x="520" y="344" font-size="13" text-anchor="middle" font-weight="400">180</text>
+<g><title>b192-a180-fixed local +9.41%</title>
+<rect x="508" y="353" width="24" height="26" rx="2" fill="#afd0d3"/>
+</g>
+<g><title>b192-a180-fixed bucket +8.61%</title>
+<rect x="508" y="381" width="24" height="26" rx="2" fill="#b5d3d6"/>
+</g>
+<g><title>b192-a180-fixed rr -8.13%</title>
+<rect x="508" y="409" width="24" height="26" rx="2" fill="#e3c9c2"/>
+</g>
+<g><title>b192-a182-fixed local +0.00%</title>
+<rect x="534" y="353" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a182-fixed bucket +0.00%</title>
+<rect x="534" y="381" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a182-fixed rr -15.13%</title>
+<rect x="534" y="409" width="24" height="26" rx="2" fill="#d8a594"/>
+</g>
+<text x="572" y="344" font-size="13" text-anchor="middle" font-weight="400">184</text>
+<g><title>b192-a184-fixed local +4.35%</title>
+<rect x="560" y="353" width="24" height="26" rx="2" fill="#d2e3e6"/>
+</g>
+<g><title>b192-a184-fixed bucket +4.35%</title>
+<rect x="560" y="381" width="24" height="26" rx="2" fill="#d2e3e6"/>
+</g>
+<g><title>b192-a184-fixed rr -16.13%</title>
+<rect x="560" y="409" width="24" height="26" rx="2" fill="#d6a08e"/>
+</g>
+<g><title>b192-a186-fixed local -0.49%</title>
+<rect x="586" y="353" width="24" height="26" rx="2" fill="#eff1f3"/>
+</g>
+<g><title>b192-a186-fixed bucket -0.19%</title>
+<rect x="586" y="381" width="24" height="26" rx="2" fill="#f0f2f5"/>
+</g>
+<g><title>b192-a186-fixed rr -20.10%</title>
+<rect x="586" y="409" width="24" height="26" rx="2" fill="#d08c74"/>
+</g>
+<text x="624" y="344" font-size="13" text-anchor="middle" font-weight="400">188</text>
+<g><title>b192-a188-fixed local +43.22%</title>
+<rect x="612" y="353" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>b192-a188-fixed bucket +42.43%</title>
+<rect x="612" y="381" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>b192-a188-fixed rr +1.74%</title>
+<rect x="612" y="409" width="24" height="26" rx="2" fill="#e4edf0"/>
+</g>
+<g><title>b192-a190-fixed local +42.31%</title>
+<rect x="638" y="353" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>b192-a190-fixed bucket +42.31%</title>
+<rect x="638" y="381" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>b192-a190-fixed rr +0.11%</title>
+<rect x="638" y="409" width="24" height="26" rx="2" fill="#eff3f6"/>
+</g>
+<text x="676" y="344" font-size="13" text-anchor="middle" font-weight="400">192</text>
+<text x="676" y="398" font-size="14" text-anchor="middle" font-weight="400">—</text>
+<g><title>b192-a194-fixed local +0.00%</title>
+<rect x="690" y="353" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a194-fixed bucket +0.08%</title>
+<rect x="690" y="381" width="24" height="26" rx="2" fill="#eff3f6"/>
+</g>
+<g><title>b192-a194-fixed rr +0.00%</title>
+<rect x="690" y="409" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<text x="728" y="344" font-size="13" text-anchor="middle" font-weight="400">196</text>
+<g><title>b192-a196-fixed local +0.00%</title>
+<rect x="716" y="353" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a196-fixed bucket +0.00%</title>
+<rect x="716" y="381" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a196-fixed rr +0.00%</title>
+<rect x="716" y="409" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a198-fixed local +0.00%</title>
+<rect x="742" y="353" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a198-fixed bucket +0.00%</title>
+<rect x="742" y="381" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a198-fixed rr +0.45%</title>
+<rect x="742" y="409" width="24" height="26" rx="2" fill="#edf1f4"/>
+</g>
+<text x="780" y="344" font-size="13" text-anchor="middle" font-weight="400">200</text>
+<g><title>b192-a200-fixed local +40.08%</title>
+<rect x="768" y="353" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>b192-a200-fixed bucket +41.95%</title>
+<rect x="768" y="381" width="24" height="26" rx="2" fill="#007175"/>
+</g>
+<g><title>b192-a200-fixed rr +0.00%</title>
+<rect x="768" y="409" width="24" height="26" rx="2" fill="#f0f3f6"/>
+</g>
+<g><title>b192-a202-fixed local +5.54%</title>
+<rect x="794" y="353" width="24" height="26" rx="2" fill="#cadee2"/>
+</g>
+<g><title>b192-a202-fixed bucket +1.86%</title>
+<rect x="794" y="381" width="24" height="26" rx="2" fill="#e3ecef"/>
+</g>
+<g><title>b192-a202-fixed rr +2.01%</title>
+<rect x="794" y="409" width="24" height="26" rx="2" fill="#e2ecef"/>
+</g>
+<text x="832" y="344" font-size="13" text-anchor="middle" font-weight="400">204</text>
+<g><title>b192-a204-fixed local +0.26%</title>
+<rect x="820" y="353" width="24" height="26" rx="2" fill="#eef2f5"/>
+</g>
+<g><title>b192-a204-fixed bucket +1.86%</title>
+<rect x="820" y="381" width="24" height="26" rx="2" fill="#e3ecef"/>
+</g>
+<g><title>b192-a204-fixed rr +7.25%</title>
+<rect x="820" y="409" width="24" height="26" rx="2" fill="#bed8db"/>
+</g>
+<g><title>b192-a206-fixed local +0.41%</title>
+<rect x="846" y="353" width="24" height="26" rx="2" fill="#edf1f5"/>
+</g>
+<g><title>b192-a206-fixed bucket +0.81%</title>
+<rect x="846" y="381" width="24" height="26" rx="2" fill="#eaf0f3"/>
+</g>
+<g><title>b192-a206-fixed rr +4.24%</title>
+<rect x="846" y="409" width="24" height="26" rx="2" fill="#d3e3e6"/>
+</g>
+<text x="884" y="344" font-size="13" text-anchor="middle" font-weight="400">208</text>
+<g><title>b192-a208-fixed local -3.31%</title>
+<rect x="872" y="353" width="24" height="26" rx="2" fill="#ebe2e1"/>
+</g>
+<g><title>b192-a208-fixed bucket -1.78%</title>
+<rect x="872" y="381" width="24" height="26" rx="2" fill="#edeaeb"/>
+</g>
+<g><title>b192-a208-fixed rr +5.52%</title>
+<rect x="872" y="409" width="24" height="26" rx="2" fill="#cadee2"/>
+</g>
+<g><title>b192-a210-fixed local -6.93%</title>
+<rect x="898" y="353" width="24" height="26" rx="2" fill="#e5cfc9"/>
+</g>
+<g><title>b192-a210-fixed bucket -7.39%</title>
+<rect x="898" y="381" width="24" height="26" rx="2" fill="#e4cdc6"/>
+</g>
+<g><title>b192-a210-fixed rr -2.87%</title>
+<rect x="898" y="409" width="24" height="26" rx="2" fill="#ebe4e3"/>
+</g>
+<text x="936" y="344" font-size="13" text-anchor="middle" font-weight="400">212</text>
+<g><title>b192-a212-fixed local -6.36%</title>
+<rect x="924" y="353" width="24" height="26" rx="2" fill="#e6d2cd"/>
+</g>
+<g><title>b192-a212-fixed bucket -3.08%</title>
+<rect x="924" y="381" width="24" height="26" rx="2" fill="#ebe3e2"/>
+</g>
+<g><title>b192-a212-fixed rr -1.70%</title>
+<rect x="924" y="409" width="24" height="26" rx="2" fill="#edeaeb"/>
+</g>
+<g><title>b192-a214-fixed local -3.25%</title>
+<rect x="950" y="353" width="24" height="26" rx="2" fill="#ebe2e1"/>
+</g>
+<g><title>b192-a214-fixed bucket -2.79%</title>
+<rect x="950" y="381" width="24" height="26" rx="2" fill="#ece5e4"/>
+</g>
+<g><title>b192-a214-fixed rr -3.46%</title>
+<rect x="950" y="409" width="24" height="26" rx="2" fill="#eae1e0"/>
+</g>
+<text x="988" y="344" font-size="13" text-anchor="middle" font-weight="400">216</text>
+<g><title>b192-a216-fixed local -2.79%</title>
+<rect x="976" y="353" width="24" height="26" rx="2" fill="#ece5e4"/>
+</g>
+<g><title>b192-a216-fixed bucket -2.56%</title>
+<rect x="976" y="381" width="24" height="26" rx="2" fill="#ece6e6"/>
+</g>
+<g><title>b192-a216-fixed rr -1.10%</title>
+<rect x="976" y="409" width="24" height="26" rx="2" fill="#eeedef"/>
+</g>
+<text x="24" y="467" font-size="14" text-anchor="start" font-weight="400">N 为相邻 LD 间指令数，步长 2。横线表示网格未单列 N=192 的交叉组合。色阶在 ±35% 截断。</text>
+<text x="24" y="512" font-size="21" text-anchor="start" font-weight="700">同样是分档仲裁，首段收益有时无法持续</text>
+<text x="24" y="540" font-size="15" text-anchor="start" font-weight="400">下表为长窗每 65,536 拍两线程退休 LD 总量相对原评分的变化</text>
+<text x="355" y="570" font-size="15" text-anchor="middle" font-weight="400">第 1 段</text>
+<text x="498" y="570" font-size="15" text-anchor="middle" font-weight="400">第 2 段</text>
+<text x="641" y="570" font-size="15" text-anchor="middle" font-weight="400">第 3 段</text>
+<text x="784" y="570" font-size="15" text-anchor="middle" font-weight="400">第 4 段</text>
+<text x="927" y="570" font-size="15" text-anchor="middle" font-weight="400">完整长窗</text>
+<text x="24" y="597" font-size="15" text-anchor="start" font-weight="400">a202-b192  /  bucket</text>
+<rect x="287" y="578" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="290" y="581" width="6" height="21" rx="2" fill="#1f8286"/>
+<text x="355" y="597" font-size="15" text-anchor="middle" font-weight="400">+30.48%</text>
+<rect x="430" y="578" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="433" y="581" width="6" height="21" rx="2" fill="#f0f2f4"/>
+<text x="498" y="597" font-size="15" text-anchor="middle" font-weight="400">-0.27%</text>
+<rect x="573" y="578" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="576" y="581" width="6" height="21" rx="2" fill="#eff0f3"/>
+<text x="641" y="597" font-size="15" text-anchor="middle" font-weight="400">-0.53%</text>
+<rect x="716" y="578" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="719" y="581" width="6" height="21" rx="2" fill="#eeeeef"/>
+<text x="784" y="597" font-size="15" text-anchor="middle" font-weight="400">-1.06%</text>
+<rect x="859" y="578" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="862" y="581" width="6" height="21" rx="2" fill="#bfd9dc"/>
+<text x="927" y="597" font-size="15" text-anchor="middle" font-weight="700">+7.10%</text>
+<text x="24" y="628" font-size="15" text-anchor="start" font-weight="400">a206-b206  /  bucket</text>
+<rect x="287" y="609" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="290" y="612" width="6" height="21" rx="2" fill="#549ea2"/>
+<text x="355" y="628" font-size="15" text-anchor="middle" font-weight="400">+22.76%</text>
+<rect x="430" y="609" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="433" y="612" width="6" height="21" rx="2" fill="#ecf1f4"/>
+<text x="498" y="628" font-size="15" text-anchor="middle" font-weight="400">+0.53%</text>
+<rect x="573" y="609" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="576" y="612" width="6" height="21" rx="2" fill="#f0f3f6"/>
+<text x="641" y="628" font-size="15" text-anchor="middle" font-weight="400">+0.00%</text>
+<rect x="716" y="609" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="719" y="612" width="6" height="21" rx="2" fill="#eef2f5"/>
+<text x="784" y="628" font-size="15" text-anchor="middle" font-weight="400">+0.27%</text>
+<rect x="859" y="609" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="862" y="612" width="6" height="21" rx="2" fill="#c8dde1"/>
+<text x="927" y="628" font-size="15" text-anchor="middle" font-weight="700">+5.83%</text>
+<text x="24" y="659" font-size="15" text-anchor="start" font-weight="400">a206-b206  /  local</text>
+<rect x="287" y="640" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="290" y="643" width="6" height="21" rx="2" fill="#007175"/>
+<text x="355" y="659" font-size="15" text-anchor="middle" font-weight="400">+42.82%</text>
+<rect x="430" y="640" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="433" y="643" width="6" height="21" rx="2" fill="#007175"/>
+<text x="498" y="659" font-size="15" text-anchor="middle" font-weight="400">+44.12%</text>
+<rect x="573" y="640" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="576" y="643" width="6" height="21" rx="2" fill="#007175"/>
+<text x="641" y="659" font-size="15" text-anchor="middle" font-weight="400">+43.58%</text>
+<rect x="716" y="640" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="719" y="643" width="6" height="21" rx="2" fill="#007175"/>
+<text x="784" y="659" font-size="15" text-anchor="middle" font-weight="400">+44.00%</text>
+<rect x="859" y="640" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="862" y="643" width="6" height="21" rx="2" fill="#007175"/>
+<text x="927" y="659" font-size="15" text-anchor="middle" font-weight="700">+43.63%</text>
+<text x="24" y="690" font-size="15" text-anchor="start" font-weight="400">a160-b160  /  local</text>
+<rect x="287" y="671" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="290" y="674" width="6" height="21" rx="2" fill="#d1917a"/>
+<text x="355" y="690" font-size="15" text-anchor="middle" font-weight="400">-19.14%</text>
+<rect x="430" y="671" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="433" y="674" width="6" height="21" rx="2" fill="#d2927c"/>
+<text x="498" y="690" font-size="15" text-anchor="middle" font-weight="400">-18.85%</text>
+<rect x="573" y="671" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="576" y="674" width="6" height="21" rx="2" fill="#d1907a"/>
+<text x="641" y="690" font-size="15" text-anchor="middle" font-weight="400">-19.25%</text>
+<rect x="716" y="671" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="719" y="674" width="6" height="21" rx="2" fill="#d1917b"/>
+<text x="784" y="690" font-size="15" text-anchor="middle" font-weight="400">-19.11%</text>
+<rect x="859" y="671" width="135" height="27" rx="2" fill="#f1f4f6"/>
+<rect x="862" y="674" width="6" height="21" rx="2" fill="#d1917b"/>
+<text x="927" y="690" font-size="15" text-anchor="middle" font-weight="700">-19.09%</text>
+</g></svg>

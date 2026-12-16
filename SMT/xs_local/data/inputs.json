@@ -1,0 +1,132 @@
+{
+  "inputs": {
+    "config_revision": "75a728493db9849fbc2efb26d82d9e2a7af7c9b0",
+    "ticks": 333,
+    "warm": 8192,
+    "cycles": 262144,
+    "pairs": [
+      "a192-b192",
+      "a184-b192",
+      "b192-a184",
+      "a176-b176",
+      "a200-b192",
+      "b192-a200",
+      "a160-b160",
+      "b192-a192"
+    ],
+    "policies": {
+      "borrow": [
+        72,
+        64
+      ],
+      "fixed": [
+        72,
+        72
+      ]
+    },
+    "pcs": {
+      "a160": {
+        "list_a": 4194304,
+        "list_b": 4329472,
+        "load_b": 66500,
+        "loop": 65856,
+        "loop_end": 67140
+      },
+      "a176": {
+        "list_a": 4194304,
+        "list_b": 4329472,
+        "load_b": 66564,
+        "loop": 65856,
+        "loop_end": 67268
+      },
+      "a184": {
+        "list_a": 4194304,
+        "list_b": 4329472,
+        "load_b": 66596,
+        "loop": 65856,
+        "loop_end": 67332
+      },
+      "a192": {
+        "list_a": 4194304,
+        "list_b": 4329472,
+        "load_b": 66628,
+        "loop": 65856,
+        "loop_end": 67396
+      },
+      "a200": {
+        "list_a": 4194304,
+        "list_b": 4329472,
+        "load_b": 66660,
+        "loop": 65856,
+        "loop_end": 67460
+      },
+      "b160": {
+        "list_a": 4194304,
+        "list_b": 4329472,
+        "load_b": 265924,
+        "loop": 265280,
+        "loop_end": 266564
+      },
+      "b176": {
+        "list_a": 4194304,
+        "list_b": 4329472,
+        "load_b": 265988,
+        "loop": 265280,
+        "loop_end": 266692
+      },
+      "b192": {
+        "list_a": 4194304,
+        "list_b": 4329472,
+        "load_b": 266052,
+        "loop": 265280,
+        "loop_end": 266820
+      }
+    },
+    "compiler": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-riscv64 version 9.1.1",
+    "sha256": {
+      "local-75a7284.opt": "6d5b22a60d86758e720f0d94349303f64da4e21b3cb7c336a6a4e05c9aaddf29",
+      "pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+      "pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+      "run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2",
+      "se.py": "98caac0a169234f9744c113d538a52ba5fcde9e4099f8940c5e1e9bd4dc3b159",
+      "a160.elf": "b4710a744b2216c2212c2b9304c76f67b8b112d78be966157d9b9c8419c341e7",
+      "a176.elf": "ff9bcc8e506caee63c2548b88b8108d4e8395974f390b0f243a0f613e99be0e8",
+      "a184.elf": "89f21de3c930c7722a8a81998fb6fa1c44839bc635e28f18b215f42affeaaf91",
+      "a192.elf": "9c71fe7643a27a80a571b1f344a52a0b762773b04ea901a9db3a9952434afa26",
+      "a200.elf": "0404f63371f51cdf370826b0c18e89ec7cf27292a3ebddfc647c7e498e32fe0a",
+      "b160.elf": "efc7a164bbd4806bdc486b9b4875d642586d3006b57e7f3f2efcaa3e22a34638",
+      "b176.elf": "34fcc1f76792b6d74437415f3bcc57c9abdd587b4402e2cf27e905da5d41026e",
+      "b192.elf": "300ba2ffdb9ef9e8a560cb55c4686a8f3f2b905807861099ead44004792dc19c"
+    }
+  },
+  "modes": [
+    "orig",
+    "local",
+    "bucket",
+    "lag",
+    "gated",
+    "flags",
+    "rr",
+    "tie",
+    "burst4",
+    "burst8",
+    "burst16",
+    "burst32"
+  ],
+  "checked_cases": 192,
+  "prior_matches": 33,
+  "points_sha256": "09f9f1f1875ad1ea8d4733281c9bfc16a12843fcf8ad40a22a177d1c43e4cd41",
+  "source_sha256": {
+    "xs_local/run_local.py": "240f33a9b627b3a44ff5c09eb2c69795dee18ca36b11c399a0fc4b2748b43345",
+    "xs_local/check_local.py": "64a576ed2c7d10a331e99ce8f48722f45e0013145562a6badb15a7052c8ef575",
+    "xs_local/priority.patch": "b5000d3266f34b61668192e538c74875f57b573b0d27f15cfed5230e274b3730",
+    "xs_arb/pressure.py": "55094545449c72437e7c5e4a9964b7291bf16e56c22d8be38cb2aaa6e7896bba",
+    "xs_arb/pressure.S": "85b9f2275bed3956d72f757bb1889b9d98ae2b5775f324c8d8af71ee6903acd8",
+    "xs_arb/run.py": "d3402fa2c8eeef6040635fd9c7a8054d81249076abfe8e31b4177f05fbfcfd42",
+    "xs_arb/analyze.py": "22c69f669970ece325c5929d06d96daed0d7c11e94d8864f94d8f9e1f6923e37",
+    "xs_arb/collect.py": "7d62294fcee3451c267a2adbd12aa3d07c432cc032262d7150dcf43acdf28cd4",
+    "xs_arb/rob-admission.patch": "0d6697e710c9053b720a05859050017f32ac9a3c9c2b674a98379d18f71a695d",
+    "xs_policy/run.py": "b8c4492a2a09a77b9c49aa3bd69b00cc06e34c9138ba47be1ee0ce08692262b2"
+  }
+}

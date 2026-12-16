@@ -1,0 +1,354 @@
+{
+  "utc": "2026-12-15T05:17:30.274735+00:00",
+  "argv": [
+    "short.py",
+    "build/short-final",
+    "--reps",
+    "4",
+    "--socket",
+    "1",
+    "--seed",
+    "12091",
+    "--exclude",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "111",
+    "112",
+    "113",
+    "114",
+    "115",
+    "120",
+    "121",
+    "122",
+    "123",
+    "124",
+    "125",
+    "126",
+    "127",
+    "130",
+    "131",
+    "133"
+  ],
+  "options": {
+    "name": "short",
+    "output": "build/short-final",
+    "socket": 1,
+    "ops": 8000000,
+    "quiet_ms": 20,
+    "min_ns": 1000000,
+    "reps": 4,
+    "seed": 12091,
+    "exclude": [
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      130,
+      131,
+      133
+    ]
+  },
+  "hostname": "node037.bosccluster.com",
+  "kernel": "6.8.0-149-generic",
+  "cpuinfo": "processor\t: 96\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC 9684X 96-Core Processor\nstepping\t: 2\nmicrocode\t: 0xa101248\ncpu MHz\t\t: 3575.004\ncache size\t: 1024 KB\nphysical id\t: 1\nsiblings\t: 192\ncore id\t\t: 0\ncpu cores\t: 96\napicid\t\t: 256\ninitial apicid\t: 256\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin cppc amd_ibpb_ret arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid overflow_recov succor smca fsrm flush_l1d debug_swap ibpb_exit_to_user\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso tsa vmscape\nbogomips\t: 5099.98\nTLB size\t: 3584 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 52 bits physical, 57 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]",
+  "topology": {
+    "96,288": 16,
+    "97,289": 16,
+    "98,290": 16,
+    "99,291": 16,
+    "100,292": 16,
+    "101,293": 16,
+    "102,294": 16,
+    "103,295": 16,
+    "116,308": 24,
+    "117,309": 24,
+    "118,310": 24,
+    "119,311": 24,
+    "128,320": 22,
+    "129,321": 22,
+    "132,324": 22,
+    "134,326": 22,
+    "135,327": 22,
+    "136,328": 26,
+    "137,329": 26,
+    "138,330": 26,
+    "139,331": 26,
+    "140,332": 26,
+    "141,333": 26,
+    "142,334": 26,
+    "143,335": 26,
+    "144,336": 19,
+    "145,337": 19,
+    "146,338": 19,
+    "147,339": 19,
+    "148,340": 19,
+    "149,341": 19,
+    "150,342": 19,
+    "151,343": 19,
+    "152,344": 23,
+    "153,345": 23,
+    "154,346": 23,
+    "155,347": 23,
+    "156,348": 23,
+    "157,349": 23,
+    "158,350": 23,
+    "159,351": 23,
+    "160,352": 27,
+    "161,353": 27,
+    "162,354": 27,
+    "163,355": 27,
+    "164,356": 27,
+    "165,357": 27,
+    "166,358": 27,
+    "167,359": 27,
+    "168,360": 17,
+    "169,361": 17,
+    "170,362": 17,
+    "171,363": 17,
+    "172,364": 17,
+    "173,365": 17,
+    "174,366": 17,
+    "175,367": 17,
+    "176,368": 21,
+    "177,369": 21,
+    "178,370": 21,
+    "179,371": 21,
+    "180,372": 21,
+    "181,373": 21,
+    "182,374": 21,
+    "183,375": 21,
+    "184,376": 25,
+    "185,377": 25,
+    "186,378": 25,
+    "187,379": 25,
+    "188,380": 25,
+    "189,381": 25,
+    "190,382": 25,
+    "191,383": 25
+  },
+  "binary_sha256": "9ee1be858b3e7a0b36c8aafdb803bbd4e1645cc11a059bc1883e9e9e66e01bf2",
+  "sources": {
+    "short.py": "7192287302f0527814891624a1a41aa1b649158ad0a8872a3916ff83272ef05c",
+    "short.c": "5c83736a2ec90e67fd77c4378bceeff0c52201307df35a75745ca90deba62936",
+    "frontend.c": "44597dc5e34acb55a4aec542557274ef48790de994f414562fd8167748dab2c7",
+    "generate.py": "a4fe8ad7a7ff2613a5f31a1c38958e788931c6b8d17a66d331990c32ae0ec44f",
+    "verify.py": "2e0a5da59cfca12c0d70bf7a3d500ab3d50a7968300e4aca823b6d069c37c91a",
+    "run.py": "0aca9440b97dd28cc01d13d0ed80b9772ba10cf4621180ffae3b9016dccba457",
+    "analyze.py": "8419d46817dab991c884745760db5012732546a7bcdd83347567c79788b1368d"
+  },
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "nmi_watchdog": "1",
+  "cases": [
+    [
+      "jmp",
+      -8,
+      8
+    ],
+    [
+      "jmp",
+      -8,
+      32
+    ],
+    [
+      "jmp",
+      -4,
+      8
+    ],
+    [
+      "jmp",
+      -4,
+      32
+    ],
+    [
+      "jmp",
+      -2,
+      8
+    ],
+    [
+      "jmp",
+      -2,
+      32
+    ],
+    [
+      "jmp",
+      2,
+      8
+    ],
+    [
+      "jmp",
+      2,
+      32
+    ],
+    [
+      "jmp",
+      3,
+      8
+    ],
+    [
+      "jmp",
+      3,
+      32
+    ],
+    [
+      "jmp",
+      4,
+      8
+    ],
+    [
+      "jmp",
+      4,
+      32
+    ],
+    [
+      "jmp",
+      5,
+      8
+    ],
+    [
+      "jmp",
+      5,
+      32
+    ],
+    [
+      "jmp",
+      6,
+      8
+    ],
+    [
+      "jmp",
+      6,
+      32
+    ],
+    [
+      "jmp",
+      8,
+      8
+    ],
+    [
+      "jmp",
+      8,
+      32
+    ],
+    [
+      "jnz",
+      -8,
+      8
+    ],
+    [
+      "jnz",
+      -8,
+      32
+    ],
+    [
+      "jnz",
+      -4,
+      8
+    ],
+    [
+      "jnz",
+      -4,
+      32
+    ],
+    [
+      "jnz",
+      -2,
+      8
+    ],
+    [
+      "jnz",
+      -2,
+      32
+    ],
+    [
+      "jnz",
+      2,
+      8
+    ],
+    [
+      "jnz",
+      2,
+      32
+    ],
+    [
+      "jnz",
+      3,
+      8
+    ],
+    [
+      "jnz",
+      3,
+      32
+    ],
+    [
+      "jnz",
+      4,
+      8
+    ],
+    [
+      "jnz",
+      4,
+      32
+    ],
+    [
+      "jnz",
+      5,
+      8
+    ],
+    [
+      "jnz",
+      5,
+      32
+    ],
+    [
+      "jnz",
+      6,
+      8
+    ],
+    [
+      "jnz",
+      6,
+      32
+    ],
+    [
+      "jnz",
+      8,
+      8
+    ],
+    [
+      "jnz",
+      8,
+      32
+    ],
+    [
+      "jmp",
+      16,
+      128
+    ],
+    [
+      "jnz",
+      16,
+      128
+    ]
+  ]
+}

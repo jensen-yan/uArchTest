@@ -1,0 +1,40 @@
+{
+  "plan": "pressure",
+  "host": "node037.bosccluster.com",
+  "started": "2026-12-15T05:47:42.681265+00:00",
+  "last": "2026-12-15T06:25:15.618177+00:00",
+  "cases": 2415,
+  "repeats": 6,
+  "expected": 14490,
+  "accepted": 14490,
+  "attempts": 15346,
+  "reject_flags": {
+    "a_switch": 147,
+    "sibling": 286,
+    "busy": 407,
+    "b_switch": 97,
+    "sibling_ticks": 129,
+    "a_freq": 32,
+    "a_offcpu": 14,
+    "b_freq": 29,
+    "b_offcpu": 1
+  },
+  "target_cores": 90,
+  "llcs": 12,
+  "same_core_swaps": 6677,
+  "swap_pairs": 7245,
+  "ghz_min_med_max": [
+    3.20306,
+    3.62622,
+    3.68025
+  ],
+  "sha256": {
+    "build/probe": "3acf31196bbb7df2c6ccb02ca22f132cf653e7ab62277c7e12adc4a81f40de23",
+    "native/generate.py": "2ec372677e0a7f264dbfde7cc686dbddf1a2fef294fd3635f741557d301962e7",
+    "native/probe.c": "eb9794263cdb6117051d6c78efc17b62fc9ee819fe3963d923fbe9f1a8c8a3c4"
+  },
+  "archive_sha256": {
+    "manifest.json.gz": "cc68a8b2d125fdaff09381e756915d990384d78164f28e4102c93f2d4adb6d78",
+    "samples.jsonl.gz": "24e29e732b519597c690d254d5db95e97d3a6b0df407e2e1f060bffa7f34576b"
+  }
+}

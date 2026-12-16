@@ -1,0 +1,76 @@
+perf version 6.8.12
+node037, AMD EPYC 9684X (family 19h, model 11h, stepping 2)
+LC_ALL=C perf list --details --json
+Extracted fields: EventName, Encoding, BriefDescription
+
+de_dis_dispatch_token_stalls1.fp_flush_recovery_stall
+    default_core/event=0xae,umask=0x80/
+    Number of cycles dispatch is stalled for floating-point flush recovery
+de_dis_dispatch_token_stalls1.fp_reg_file_rsrc_stall
+    default_core/event=0xae,umask=0x20/
+    Number of cycles dispatch is stalled for floating-point register file tokens
+de_dis_dispatch_token_stalls1.fp_sch_rsrc_stall
+    default_core/event=0xae,umask=0x40/
+    Number of cycles dispatch is stalled for floating-point scheduler tokens
+de_dis_dispatch_token_stalls1.int_phy_reg_file_rsrc_stall
+    default_core/event=0xae,umask=0x1/
+    Number of cycles dispatch is stalled for integer physical register file tokens
+de_dis_dispatch_token_stalls1.load_queue_rsrc_stall
+    default_core/event=0xae,umask=0x2/
+    Number of cycles dispatch is stalled for Load queue token
+de_dis_dispatch_token_stalls1.store_queue_rsrc_stall
+    default_core/event=0xae,umask=0x4/
+    Number of cycles dispatch is stalled for store queue tokens
+de_dis_dispatch_token_stalls1.taken_brnch_buffer_rsrc
+    default_core/event=0xae,umask=0x10/
+    Number of cycles dispatch is stalled for taken branch buffer tokens
+de_dis_dispatch_token_stalls2.int_sch0_token_stall
+    default_core/event=0xaf,umask=0x1/
+    Number of cycles dispatch is stalled for integer scheduler queue 0 tokens
+de_dis_dispatch_token_stalls2.int_sch1_token_stall
+    default_core/event=0xaf,umask=0x2/
+    Number of cycles dispatch is stalled for integer scheduler queue 1 tokens
+de_dis_dispatch_token_stalls2.int_sch2_token_stall
+    default_core/event=0xaf,umask=0x4/
+    Number of cycles dispatch is stalled for integer scheduler queue 2 tokens
+de_dis_dispatch_token_stalls2.int_sch3_token_stall
+    default_core/event=0xaf,umask=0x8/
+    Number of cycles dispatch is stalled for integer scheduler queue 3 tokens
+de_dis_dispatch_token_stalls2.retire_token_stall
+    default_core/event=0xaf,umask=0x20/
+    Number of cycles dispatch is stalled for retire queue tokens
+de_dis_ops_from_decoder.any_fp_dispatch
+    default_core/event=0xab,umask=0x4/
+    Number of ops dispatched to the floating-point unit
+de_dis_ops_from_decoder.disp_op_type.any_integer_dispatch
+    default_core/event=0xab,umask=0x8/
+    Number of ops dispatched to the integer execution unit
+de_no_dispatch_per_slot.smt_contention
+    default_core/event=0x1a0,umask=0x60/
+    In each cycle counts ops unable to dispatch because the dispatch cycle was granted to the other SMT thread
+de_src_op_disp.all
+    default_core/event=0xaa,umask=0x7/
+    Ops dispatched from any source
+de_src_op_disp.decoder
+    default_core/event=0xaa,umask=0x1/
+    Ops fetched from instruction cache and dispatched
+de_src_op_disp.loop_buffer
+    default_core/event=0xaa,umask=0x4/
+    Ops dispatched from loop buffer
+de_src_op_disp.op_cache
+    default_core/event=0xaa,umask=0x2/
+    Ops fetched from op cache and dispatched
+ex_ret_ops
+    default_core/event=0xc1/
+    Retired macro-ops
+ls_dmnd_fills_from_sys.dram_io_far
+    default_core/event=0x43,umask=0x40/
+    Demand data cache fills from either DRAM or MMIO in a different NUMA node (same or different socket)
+ls_dmnd_fills_from_sys.dram_io_near
+    default_core/event=0x43,umask=0x8/
+    Demand data cache fills from either DRAM or MMIO in the same NUMA node
+/sys/bus/event_source/devices/cpu/format/cmask = config:24-31
+/sys/bus/event_source/devices/cpu/format/edge = config:18
+/sys/bus/event_source/devices/cpu/format/event = config:0-7,32-35
+/sys/bus/event_source/devices/cpu/format/inv = config:23
+/sys/bus/event_source/devices/cpu/format/umask = config:8-15
